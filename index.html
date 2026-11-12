@@ -87,7 +87,10 @@
               <div class="console-card">
                 <div class="event-filter"><select id="scenario-picker" aria-label="Choose attack scenario"></select><button class="console-btn" id="scenario-new">Generate scenario ↻</button></div>
                 <h3 id="scenario-title">Scenario briefing</h3><p id="scenario-brief"></p>
-                <div class="eyebrow" style="margin:14px 0 8px">ATTACK TIMELINE / SIMULATED UTC</div>
+                <div class="eyebrow" style="margin:14px 0 8px">INVESTIGATION WORKFLOW / COLLECT EVIDENCE</div>
+                <div id="scenario-stage-buttons" class="event-filter"></div>
+                <div id="scenario-stage-status" class="console-help" aria-live="polite" style="margin:8px 0 12px">Inspect all four consoles to build the incident timeline. Evidence is revealed as you investigate.</div>
+                <div class="eyebrow" style="margin:14px 0 8px">DISCOVERED ATTACK TIMELINE / SIMULATED UTC</div>
                 <div id="scenario-timeline" class="case-list"></div>
                 <div class="eyebrow" style="margin:16px 0 8px">CORRELATED EVIDENCE</div>
                 <div class="event-filter"><button class="console-btn scenario-source active" data-source="all">All sources</button><button class="console-btn scenario-source" data-source="SIEM">SIEM</button><button class="console-btn scenario-source" data-source="EDR">EDR</button><button class="console-btn scenario-source" data-source="Windows">Windows</button><button class="console-btn scenario-source" data-source="Network">Network</button></div>
@@ -98,7 +101,7 @@
                 <label class="console-help" for="scenario-classification">Classification</label><select class="console-select" id="scenario-classification"><option value="">Select classification…</option><option>True Positive</option><option>False Positive</option><option>Needs Further Investigation</option></select>
                 <label class="console-help" for="scenario-notes" style="display:block;margin-top:12px">Evidence and reasoning (minimum 40 characters)</label><textarea class="console-textarea" id="scenario-notes" rows="6" placeholder="Describe the sequence, evidence, affected asset, impact and recommended response…"></textarea>
                 <label class="console-help" for="scenario-response" style="display:block;margin-top:12px">Recommended response</label><select class="console-select" id="scenario-response"><option value="">Select response…</option><option>Isolate endpoint and preserve evidence</option><option>Disable account, revoke sessions and block source</option><option>Isolate server and initiate incident response</option><option>Monitor only; no containment</option><option>Escalate for further investigation</option></select>
-                <div class="console-actions"><button class="btn btn-primary" id="scenario-submit">Submit investigation ✓</button><button class="console-btn" id="scenario-reset">Reset attempt</button></div>
+                <div class="console-actions"><button class="btn btn-primary" id="scenario-submit">Submit investigation ✓</button><button class="console-btn" id="scenario-reset">Reset attempt</button><button class="console-btn" id="scenario-report" disabled>Export incident report ↓</button></div>
                 <div id="scenario-feedback" class="console-help" aria-live="polite" style="margin-top:12px"></div>
               </aside>
             </div>
@@ -193,16 +196,16 @@ document.getElementById('edr-view-events').addEventListener('click',()=>{activat
 document.getElementById('export-cases').addEventListener('click',()=>{const rows=Object.values(state.investigationRecords||{});if(!rows.length){toast('No investigations to export yet.');return}const csv=['id,title,classification,expected,score,correct,submittedAt,notes',...rows.map(r=>[r.id,r.title,r.classification,r.expected,r.score,r.correct,r.submittedAt,r.notes].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(','))].join('\n');const blob=new Blob([csv],{type:'text/csv'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='cyvanta-investigation-report.csv';a.click();URL.revokeObjectURL(url)});
 
 
-/* CYVANTA ATTACK SCENARIO ENGINE 3.0 — fictional, browser-local training data */
+/* CYVANTA ATTACK SCENARIO ENGINE 3.1 — staged, fictional, browser-local investigation */
 const attackScenarios = [
- {id:'CYV-RANGE-001',title:'Phishing to PowerShell execution',difficulty:'BEGINNER',brief:'A finance employee reports opening an unexpected invoice. The SOC receives a suspicious process alert. Determine whether the endpoint is compromised and recommend a proportionate response.',host:'FINANCE-LT-22',expected:'True Positive',response:'Isolate endpoint and preserve evidence',events:[
+ {id:'CYV-RANGE-001',title:'Phishing to PowerShell execution',difficulty:'BEGINNER',brief:'A finance employee reports opening an unexpected invoice. The SOC receives a suspicious process alert. Investigate each console, connect the evidence and recommend a proportionate response.',host:'FINANCE-LT-22',expected:'True Positive',response:'Isolate endpoint and preserve evidence',events:[
   {time:'09:14:02',source:'SIEM',title:'Email security alert',detail:'An external sender delivered an invoice-themed message with an unexpected attachment to finance.user.'},
   {time:'09:16:41',source:'Windows',title:'Event ID 4688 — process creation',detail:'WINWORD.EXE launched powershell.exe on FINANCE-LT-22 under finance.user.'},
   {time:'09:16:42',source:'EDR',title:'Encoded PowerShell command',detail:'powershell.exe started with a hidden window and encoded command-line argument. Parent process: WINWORD.EXE.'},
   {time:'09:16:49',source:'Network',title:'Unusual outbound connection',detail:'The same endpoint initiated an outbound HTTPS connection to update-check.example-training.invalid shortly after script execution.'},
   {time:'09:17:03',source:'EDR',title:'Suspicious child process',detail:'A script interpreter spawned an unfamiliar executable in the user profile temporary directory.'}
  ],explain:'The sequence connects a suspicious email, Office spawning PowerShell, encoded execution and a subsequent outbound connection. Together these are strong indicators of compromise. Preserve evidence and isolate the affected endpoint using the approved response process.'},
- {id:'CYV-RANGE-002',title:'Password spray and account compromise',difficulty:'INTERMEDIATE',brief:'Identity monitoring detects failures across multiple accounts followed by a successful sign-in to a privileged account from an unfamiliar source. Correlate authentication and identity telemetry.',host:'IDENTITY / FINANCE',expected:'True Positive',response:'Disable account, revoke sessions and block source',events:[
+ {id:'CYV-RANGE-002',title:'Password spray and account compromise',difficulty:'INTERMEDIATE',brief:'Identity monitoring detects failures across multiple accounts followed by a successful sign-in to a privileged account from an unfamiliar source. Correlate authentication and identity telemetry across all consoles.',host:'IDENTITY / FINANCE',expected:'True Positive',response:'Disable account, revoke sessions and block source',events:[
   {time:'14:02:11',source:'SIEM',title:'Authentication failure burst',detail:'Event ID 4625 failures appear against 18 user accounts from one external source over four minutes.'},
   {time:'14:04:32',source:'Windows',title:'Event ID 4624 — successful logon',detail:'A successful network logon is recorded for finance.admin shortly after repeated failures.'},
   {time:'14:04:35',source:'SIEM',title:'New source and unusual sign-in',detail:'Identity telemetry shows a source and device not previously associated with finance.admin.'},
@@ -217,13 +220,108 @@ const attackScenarios = [
   {time:'02:42:19',source:'Network',title:'Unexpected server egress',detail:'OPS-SRV-02 initiates a new outbound connection not present in its baseline.'}
  ],explain:'Untrusted execution, LSASS process access, new service installation and unusual egress form a high-risk sequence consistent with credential access and possible persistence. Escalate immediately, isolate under the server containment procedure and preserve volatile and disk evidence.'}
 ];
-let activeScenario=0, activeScenarioSource='all', scenarioAttempt=null;
+const scenarioSources=['SIEM','EDR','Windows','Network'];
+const scenarioTasks={
+ SIEM:'Search authentication, email and detection events. Identify the initial signal and affected identity or host.',
+ EDR:'Inspect endpoint detections, process ancestry, command lines and file reputation.',
+ Windows:'Correlate Windows Security and Sysmon events. Check logon, process and service activity.',
+ Network:'Review DNS, outbound connections and remote sessions. Compare the activity with the host or user baseline.'
+};
+let activeScenario=0, activeScenarioSource='all', scenarioAttempt=null, scenarioDiscovered=[];
 function scenarioStore(){try{return JSON.parse(localStorage.getItem('cyvanta-scenario-attempts')||'[]')}catch(e){return []}}
-function saveScenarioStore(rows){localStorage.setItem('cyvanta-scenario-attempts',JSON.stringify(rows))}
-function renderScenario(){const s=attackScenarios[activeScenario];document.getElementById('scenario-number').textContent=String(activeScenario+1).padStart(2,'0');document.getElementById('scenario-difficulty').textContent=s.difficulty;document.getElementById('scenario-title').textContent=s.id+' · '+s.title;document.getElementById('scenario-brief').textContent=s.brief;document.getElementById('scenario-timeline').innerHTML=s.events.map((e,i)=>`<div class="case-row"><strong>${String(i+1).padStart(2,'0')} · ${e.time} · ${e.title}</strong><p>${e.source} / ${s.host}</p><p>${e.detail}</p></div>`).join('');renderScenarioEvidence();const attempts=scenarioStore();const last=attempts.filter(a=>a.scenarioId===s.id).slice(-1)[0];document.getElementById('scenario-score').textContent=last?last.score+'/100':'—';document.getElementById('scenario-feedback').textContent='';document.getElementById('scenario-classification').value='';document.getElementById('scenario-notes').value='';document.getElementById('scenario-response').value='';scenarioAttempt=null;}
-function renderScenarioEvidence(){const s=attackScenarios[activeScenario];const rows=s.events.filter(e=>activeScenarioSource==='all'||e.source===activeScenarioSource);document.getElementById('scenario-evidence').innerHTML=rows.map(e=>`<div class="case-row"><strong>${e.source} · ${e.time} · ${e.title}</strong><p>${e.detail}</p></div>`).join('');document.querySelectorAll('.scenario-source').forEach(b=>b.classList.toggle('active',b.dataset.source===activeScenarioSource));}
-function submitScenario(){const s=attackScenarios[activeScenario],classification=document.getElementById('scenario-classification').value,notes=document.getElementById('scenario-notes').value.trim(),response=document.getElementById('scenario-response').value,feedback=document.getElementById('scenario-feedback');if(!classification){feedback.textContent='Select an incident classification before submitting.';return}if(notes.length<40){feedback.textContent='Add at least 40 characters explaining the evidence and reasoning.';return}if(!response){feedback.textContent='Select a recommended response before submitting.';return}const correct=classification===s.expected;const responseCorrect=response===s.response;const evidenceScore=Math.min(30,Math.floor(notes.length/8));const score=(correct?50:10)+evidenceScore+(responseCorrect?20:0);const record={scenarioId:s.id,title:s.title,classification,expected:s.expected,response,expectedResponse:s.response,score,correct,responseCorrect,notes,submittedAt:new Date().toISOString()};const rows=scenarioStore();rows.push(record);saveScenarioStore(rows);document.getElementById('scenario-score').textContent=score+'/100';feedback.innerHTML=`<strong>${correct?'Classification correct.':'Classification needs review.'}</strong> Score: ${score}/100. ${responseCorrect?'Response choice is appropriate.':'Review the recommended containment strategy.'}<br><br>${s.explain}<br><br><strong>Expected classification:</strong> ${s.expected}<br><strong>Recommended response:</strong> ${s.response}`;scenarioAttempt=record;}
-document.getElementById('scenario-picker').innerHTML=attackScenarios.map((s,i)=>`<option value="${i}">${s.id} · ${s.title}</option>`).join('');document.getElementById('scenario-picker').addEventListener('change',e=>{activeScenario=Number(e.target.value);renderScenario()});document.getElementById('scenario-new').addEventListener('click',()=>{const choices=attackScenarios.map((_,i)=>i).filter(i=>i!==activeScenario);activeScenario=choices[Math.floor(Math.random()*choices.length)];document.getElementById('scenario-picker').value=String(activeScenario);renderScenario();toast('New training scenario loaded.')});document.querySelectorAll('.scenario-source').forEach(b=>b.addEventListener('click',()=>{activeScenarioSource=b.dataset.source;renderScenarioEvidence()}));document.getElementById('scenario-submit').addEventListener('click',submitScenario);document.getElementById('scenario-reset').addEventListener('click',renderScenario);renderScenario();
+function saveScenarioStore(rows){try{localStorage.setItem('cyvanta-scenario-attempts',JSON.stringify(rows))}catch(e){console.warn('Local training storage is unavailable.');}}
+function renderScenario(){
+ const s=attackScenarios[activeScenario];
+ document.getElementById('scenario-number').textContent=String(activeScenario+1).padStart(2,'0');
+ document.getElementById('scenario-difficulty').textContent=s.difficulty;
+ document.getElementById('scenario-title').textContent=s.id+' · '+s.title;
+ document.getElementById('scenario-brief').textContent=s.brief;
+ scenarioDiscovered=[];activeScenarioSource='all';scenarioAttempt=null;
+ document.getElementById('scenario-stage-status').textContent='Inspect all four consoles to build the incident timeline. Evidence is revealed as you investigate.';
+ document.getElementById('scenario-stage-buttons').innerHTML=scenarioSources.map(src=>`<button class="console-btn scenario-stage" data-stage="${src}">＋ Inspect ${src}</button>`).join('');
+ document.querySelectorAll('.scenario-stage').forEach(b=>b.addEventListener('click',()=>collectScenarioSource(b.dataset.stage)));
+ renderScenarioEvidence();
+ const attempts=scenarioStore();const last=attempts.filter(a=>a.scenarioId===s.id).slice(-1)[0];
+ document.getElementById('scenario-score').textContent=last?last.score+'/100':'—';
+ document.getElementById('scenario-feedback').textContent='';
+ document.getElementById('scenario-classification').value='';
+ document.getElementById('scenario-notes').value='';
+ document.getElementById('scenario-response').value='';
+ document.getElementById('scenario-report').disabled=true;
+}
+function collectScenarioSource(source){
+ if(!scenarioSources.includes(source)||scenarioDiscovered.includes(source))return;
+ scenarioDiscovered.push(source);
+ const btn=document.querySelector(`.scenario-stage[data-stage="${source}"]`);
+ if(btn){btn.textContent='✓ '+source+' inspected';btn.classList.add('active');}
+ activeScenarioSource=source;
+ renderScenarioEvidence();
+ const count=scenarioDiscovered.length;
+ document.getElementById('scenario-stage-status').textContent=`${count}/4 consoles inspected. ${count===4?'All evidence sources collected — correlate the timeline and submit your assessment.':'Continue pivoting across the remaining consoles. You can inspect them in any order.'}`;
+}
+function renderScenarioEvidence(){
+ const s=attackScenarios[activeScenario];
+ const rows=s.events.filter(e=>scenarioDiscovered.includes(e.source));
+ document.getElementById('scenario-timeline').innerHTML=rows.length?rows.map((e,i)=>`<div class="case-row"><strong>${String(i+1).padStart(2,'0')} · ${e.time} · ${e.title}</strong><p>${e.source} / ${s.host}</p><p>${e.detail}</p></div>`).join(''):'<div class="case-row"><p>No evidence collected yet. Start by inspecting the SIEM console.</p></div>';
+ const filtered=rows.filter(e=>activeScenarioSource==='all'||e.source===activeScenarioSource);
+ document.getElementById('scenario-evidence').innerHTML=filtered.length?filtered.map(e=>`<div class="case-row"><strong>${e.source} · ${e.time} · ${e.title}</strong><p>${e.detail}</p></div>`).join(''):'<div class="case-row"><p>Inspect this console to reveal its evidence.</p></div>';
+ document.querySelectorAll('.scenario-source').forEach(b=>{const available=b.dataset.source==='all'||scenarioDiscovered.includes(b.dataset.source);b.disabled=!available;b.classList.toggle('active',b.dataset.source===activeScenarioSource);});
+}
+function submitScenario(){
+ const s=attackScenarios[activeScenario],classification=document.getElementById('scenario-classification').value,notes=document.getElementById('scenario-notes').value.trim(),response=document.getElementById('scenario-response').value,feedback=document.getElementById('scenario-feedback');
+ if(scenarioDiscovered.length<4){feedback.textContent='Inspect all four consoles before submitting. This ensures your assessment is based on correlated evidence.';return}
+ if(!classification){feedback.textContent='Select an incident classification before submitting.';return}
+ if(notes.length<40){feedback.textContent='Add at least 40 characters explaining the evidence and reasoning.';return}
+ if(!response){feedback.textContent='Select a recommended response before submitting.';return}
+ const correct=classification===s.expected,responseCorrect=response===s.response;
+ const terms=['siem','edr','windows','network','powershell','lsass','4625','4624','4688','7045','dns','outbound','process','logon','email','credential','session','service'];
+ const lower=notes.toLowerCase(),matched=terms.filter(t=>lower.includes(t));
+ const evidenceScore=Math.min(25,matched.length*5);
+ const hostScore=lower.includes(s.host.toLowerCase())?5:0;
+ const correlationScore=Math.min(15,Math.max(0,scenarioDiscovered.length-1)*5);
+ const score=(correct?35:0)+evidenceScore+hostScore+correlationScore+(responseCorrect?20:0);
+ const record={scenarioId:s.id,title:s.title,classification,expected:s.expected,response,expectedResponse:s.response,score,correct,responseCorrect,notes,consolesInspected:[...scenarioDiscovered],submittedAt:new Date().toISOString()};
+ const rows=scenarioStore();rows.push(record);saveScenarioStore(rows);
+ document.getElementById('scenario-score').textContent=score+'/100';
+ document.getElementById('scenario-report').disabled=false;
+ feedback.innerHTML=`<strong>${correct?'Classification correct.':'Classification needs review.'}</strong> Score: ${score}/100.<br><br><strong>Scoring breakdown:</strong> Classification ${correct?35:0}/35 · Evidence ${evidenceScore+hostScore}/30 · Cross-console review ${correlationScore}/15 · Response ${responseCorrect?20:0}/20.<br><br>${responseCorrect?'Response choice is appropriate.':'Review the recommended containment strategy.'}<br><br>${s.explain}<br><br><strong>Expected classification:</strong> ${s.expected}<br><strong>Recommended response:</strong> ${s.response}`;
+ scenarioAttempt=record;
+}
+function exportScenarioReport(){
+ if(!scenarioAttempt)return;
+ const s=attackScenarios[activeScenario],r=scenarioAttempt;
+ const report=`CYVANTA ACADEMY — INCIDENT INVESTIGATION REPORT
+Scenario: ${r.scenarioId} — ${r.title}
+Affected asset: ${s.host}
+Submitted: ${r.submittedAt}
+Score: ${r.score}/100
+
+ANALYST CLASSIFICATION: ${r.classification}
+EXPECTED CLASSIFICATION: ${r.expected}
+RECOMMENDED RESPONSE: ${r.response}
+EXPECTED RESPONSE: ${r.expectedResponse}
+
+CONSOLES INSPECTED: ${r.consolesInspected.join(', ')}
+
+ANALYST EVIDENCE AND REASONING:
+${r.notes}
+
+TRAINING FEEDBACK:
+${s.explain}
+
+DISCLAIMER: Fictional training data only. No real systems were accessed or changed.
+`;
+ const blob=new Blob([report],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=`${r.scenarioId}-investigation-report.txt`;a.click();URL.revokeObjectURL(url);
+}
+document.getElementById('scenario-picker').innerHTML=attackScenarios.map((s,i)=>`<option value="${i}">${s.id} · ${s.title}</option>`).join('');
+document.getElementById('scenario-picker').addEventListener('change',e=>{activeScenario=Number(e.target.value);renderScenario()});
+document.getElementById('scenario-new').addEventListener('click',()=>{const choices=attackScenarios.map((_,i)=>i).filter(i=>i!==activeScenario);activeScenario=choices[Math.floor(Math.random()*choices.length)];document.getElementById('scenario-picker').value=String(activeScenario);renderScenario();toast('New training scenario loaded.')});
+document.querySelectorAll('.scenario-source').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.source==='all'){activeScenarioSource='all'}else if(scenarioDiscovered.includes(b.dataset.source)){activeScenarioSource=b.dataset.source}renderScenarioEvidence()}));
+document.getElementById('scenario-submit').addEventListener('click',submitScenario);
+document.getElementById('scenario-reset').addEventListener('click',renderScenario);
+document.getElementById('scenario-report').addEventListener('click',exportScenarioReport);
+renderScenario();
 
 function updateClock(){document.getElementById('lab-clock').textContent=new Date().toLocaleTimeString('en-GB')}setInterval(updateClock,1000);updateClock();updateProgress();renderModules();renderAlerts();runSiem();renderEndpoint();renderWindows();renderWorkbench();
 
