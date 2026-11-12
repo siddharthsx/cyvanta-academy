@@ -42,6 +42,110 @@
 @media(max-width:1100px){.learning-studio{grid-template-columns:155px minmax(0,1fr);gap:18px}.learning-guide{display:none}}
 @media(max-width:700px){.learning-studio{display:block;padding:17px 14px 25px}.learning-rail{position:static;border:0;border-bottom:1px solid #20334a;padding:0 0 12px;margin-bottom:20px;display:flex;overflow:auto;gap:4px}.rail-label{display:none}.rail-link{white-space:nowrap;flex:0 0 auto;padding:8px}.learning-main{padding:0}.lesson-mentor{align-items:flex-start}.lesson-mentor p{font-size:10px}.lesson-section p{font-size:12px}.lesson-bottom-nav{flex-wrap:wrap}.lesson-tabs{gap:6px}.lesson-tabs a{font-size:9px}}
 
+
+/* CYVANTA LEARNING STUDIO — final classroom layout override */
+#page-learning{max-width:none!important;width:100%!important;padding:28px clamp(14px,2.6vw,42px)!important}
+#page-learning .page-intro{max-width:1440px;margin:0 auto 24px}
+#page-learning .lesson-panel{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#0b1524!important;border:1px solid #263d56!important;border-radius:16px!important;overflow:visible!important;box-shadow:0 18px 55px rgba(0,0,0,.22)}
+#page-learning #lesson-content{width:100%!important;max-width:none!important}
+#page-learning .learning-studio{width:100%;max-width:1700px;margin:0 auto;display:grid;grid-template-columns:minmax(185px,220px) minmax(0,1fr) minmax(220px,270px);gap:clamp(18px,2.2vw,36px);padding:clamp(18px,2.3vw,34px);align-items:start}
+#page-learning .learning-main{width:100%;max-width:none!important;min-width:0;padding:0!important}
+#page-learning .learning-main .lesson-head{max-width:none!important}
+#page-learning .learning-main .lesson-head h2{font-size:clamp(27px,2.4vw,38px)!important;max-width:1000px}
+#page-learning .lesson-intro,#page-learning .lesson-section p{max-width:1000px!important}
+#page-learning .lesson-section{padding:0 0 26px!important;margin:0 0 24px!important}
+#page-learning .lesson-section p{font-size:14px!important;line-height:1.95!important}
+#page-learning .lesson-example,#page-learning .quiz-box{max-width:none!important}
+#page-learning .learning-rail{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}
+#page-learning .learning-guide{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow:auto}
+#page-learning .classroom-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:8px 11px;border:1px solid #294963;border-radius:8px;background:#102238;color:#9ed8ff;font-size:11px;cursor:pointer}
+#page-learning .classroom-back:hover{background:#173550;color:#fff}
+#page-learning .lesson-mentor{padding:18px 20px!important}
+#page-learning .mentor-avatar{width:64px!important;height:64px!important;flex-basis:64px!important;font-size:36px!important}
+#page-learning .lesson-tabs{position:sticky;top:0;z-index:5;padding:10px 0;background:linear-gradient(#0b1524 75%,transparent);}
+#page-learning .lesson-tabs a{font-size:11px!important;padding:9px 13px!important}
+#page-learning .lesson-section h3{font-size:19px!important}
+#page-learning .lesson-example p{font-size:13px!important;line-height:1.85!important}
+#page-learning .guide-mascot{height:150px!important;font-size:76px!important}
+#page-learning .guide-term{font-size:11px!important}
+@media(max-width:1050px){#page-learning .learning-studio{grid-template-columns:175px minmax(0,1fr)!important;gap:18px!important}#page-learning .learning-guide{display:none!important}}
+@media(max-width:700px){#page-learning{padding:14px 10px!important}#page-learning .learning-studio{display:block!important;padding:16px 13px!important}#page-learning .learning-rail{position:static;max-height:none;display:flex;overflow-x:auto;gap:5px;border:0;border-bottom:1px solid #20334a;padding:0 0 12px;margin-bottom:18px}#page-learning .rail-link{white-space:nowrap;flex:0 0 auto}#page-learning .lesson-section p{font-size:13px!important}}
+
+
+/* CYVANTA EDITORIAL CLASSROOM REFINEMENT */
+.learning-studio{
+  grid-template-columns:160px minmax(0,1fr) 190px!important;
+  gap:30px!important;
+  padding:28px clamp(18px,3vw,42px) 46px!important;
+  max-width:1600px;margin:0 auto;
+}
+.learning-main{max-width:100%!important;padding:0!important}
+.learning-main .lesson-head{margin-bottom:26px!important}
+.lesson-intro{max-width:980px!important;font-size:16px!important;line-height:1.95!important;color:#d9e4ef!important}
+.lesson-section{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:4px 0 25px!important;
+  margin:0 0 24px!important;
+  border-bottom:1px solid rgba(104,139,171,.19)!important;
+}
+.lesson-section h3{font-size:19px!important;line-height:1.4!important;margin-bottom:11px!important}
+.lesson-section .section-icon{
+  width:25px!important;height:25px!important;flex-basis:25px!important;
+  border-radius:6px!important;background:#17334c!important;
+}
+.lesson-section p{font-size:14px!important;line-height:1.95!important;max-width:960px!important;color:#bdcbd9!important}
+.lesson-example{
+  border:0!important;border-top:1px solid rgba(104,139,171,.25)!important;
+  border-bottom:1px solid rgba(104,139,171,.25)!important;
+  border-radius:0!important;
+  background:rgba(17,39,60,.42)!important;
+  padding:19px 0!important;margin:28px 0!important;
+  box-shadow:none!important;
+}
+.lesson-example h3{font-size:14px!important;letter-spacing:.1px}
+.lesson-example>div{font-size:12px!important;line-height:1.9!important}
+.mentor-tip{
+  border-left:2px solid #4db9d4!important;border-radius:0!important;
+  background:rgba(20,52,70,.42)!important;padding:14px 18px!important;
+  margin:25px 0!important;
+}
+.lesson-mentor{
+  border:0!important;border-left:3px solid #42b8e8!important;
+  border-radius:0 9px 9px 0!important;box-shadow:none!important;
+  background:linear-gradient(90deg,rgba(18,55,78,.75),rgba(20,37,63,.3))!important;
+}
+.lesson-tabs a{background:transparent!important;border-color:rgba(92,143,180,.35)!important}
+.learning-guide{
+  background:transparent!important;border:0!important;border-left:1px solid rgba(104,139,171,.22)!important;
+  border-radius:0!important;padding:8px 0 8px 18px!important;
+}
+.guide-mascot{border-radius:12px!important}
+.quiz-box{
+  border:0!important;border-top:1px solid rgba(104,139,171,.3)!important;
+  border-bottom:1px solid rgba(104,139,171,.3)!important;
+  border-radius:0!important;background:rgba(17,39,60,.38)!important;
+  padding:22px 0!important;box-shadow:none!important;
+}
+.quiz-option{background:transparent!important;border-color:rgba(104,139,171,.28)!important;border-radius:6px!important}
+.quiz-option:hover{background:rgba(38,91,127,.18)!important}
+.learning-rail{padding:14px 12px 14px 0!important}
+.rail-link{border-radius:4px!important}
+.lesson-bottom-nav{border-top:1px solid rgba(104,139,171,.24)!important;padding-top:22px!important}
+@media(max-width:1050px){
+ .learning-studio{grid-template-columns:145px minmax(0,1fr)!important}
+ .learning-guide{display:none!important}
+}
+@media(max-width:700px){
+ .learning-studio{display:block!important;padding:18px!important}
+ .learning-rail{position:static!important;border-right:0!important;border-bottom:1px solid #20334a!important;padding:0 0 12px!important;margin-bottom:22px!important}
+ .learning-guide{display:block!important;position:static!important;border-left:0!important;border-top:1px solid #20334a!important;padding:18px 0 0!important;margin-top:25px!important}
+ .lesson-section{padding-bottom:18px!important;margin-bottom:19px!important}
+ .lesson-section h3{font-size:17px!important}
+}
+
 </style>
 </head>
 <body>
@@ -77,7 +181,7 @@
       </section>
 
       <section class="page" id="page-learning">
-        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> THE LEARNING PATH</div><h1>Build your SOC <span>foundation.</span></h1><p>12 structured modules. From your first security concept to investigating complex incidents. Learn at your own pace.</p><div class="path-summary"><div><strong>12</strong><small>MODULES</small></div><div><strong>36+</strong><small>LESSONS</small></div><div><strong>1</strong><small>FREE MODULE</small></div><div><strong>₹499</strong><small>ONE-TIME ACCESS</small></div></div></div>
+        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> THE LEARNING PATH</div><h1>Build your SOC <span>foundation.</span></h1><p>12 structured modules. From your first security concept to investigating complex incidents. Learn at your own pace.</p><div class="path-summary"><div><strong>12</strong><small>MODULES</small></div><div><strong>70+</strong><small>PLANNED LESSONS</small></div><div><strong>1</strong><small>FREE MODULE</small></div><div><strong>₹499</strong><small>ONE-TIME ACCESS</small></div></div></div>
         <div class="learning-layout"><div class="module-list" id="module-list"></div><aside class="premium-card"><div class="premium-symbol">✳</div><div class="eyebrow">UNLOCK THE FULL PATH</div><h3>Go from learning concepts to handling incidents.</h3><p>Get access to all 12 modules, practical exercises, assessments and interview preparation.</p><div class="price-line"><strong>₹499</strong><span>one-time payment</span></div><ul><li>11 in-depth premium modules</li><li>Practical examples and exercises</li><li>Interview preparation</li><li>Progress tracking</li></ul><button class="btn btn-primary full-width" id="unlock-button">Unlock all modules <span>→</span></button><small class="fine-print">Demo checkout only. Secure payments will be connected in a later build stage.</small></aside></div>
         <div class="lesson-panel hidden" id="lesson-panel"><div id="lesson-content"></div></div>
       </section>
@@ -199,7 +303,8 @@ function openLesson(title,moduleIndex){
  ${data.assessment?`<section class="lesson-example"><h3>🏁 End-of-lesson assessment</h3><p>${safe(data.assessment)}</p><textarea id="lesson-assessment" rows="4" placeholder="Write a structured answer using evidence and reasoning..." style="width:100%;margin-top:10px;background:#091321;color:#e8eef8;border:1px solid #2a4058;border-radius:8px;padding:12px"></textarea></section>`:''}
  <section class="quiz-box" id="lesson-check"><div class="eyebrow">🎯 KNOWLEDGE CHECK</div><h3>${safe(data.question)}</h3>${data.options.map((o,i)=>`<label class="quiz-option"><input type="radio" name="lesson-answer" value="${i}"> <span>${safe(o)}</span></label>`).join('')}<button class="btn btn-primary" id="submit-quiz">Check my answer →</button><div id="quiz-feedback" aria-live="polite"></div></section>
  <div class="lesson-bottom-nav"><button id="lesson-prev" ${lessonIndex<=0?'disabled':''}>← Previous lesson</button><button id="mark-coming" class="btn-primary">${state.completed.includes(title)?'Reviewed ✓':'Mark lesson complete'}</button><button id="lesson-next" ${lessonIndex>=m.lessons.length-1?'disabled':''}>Next lesson →</button></div>`:`<div class="lesson-mentor"><div class="mentor-avatar">🧑‍💻</div><div><strong>Cyv is preparing this lesson</strong><p>This lesson has not yet been authored to the full academy standard. It will not be marked as complete until the teaching content, practical exercise and assessment are ready.</p></div></div>`;
- document.getElementById('lesson-content').innerHTML=`<div class="learning-studio"><aside class="learning-rail"><div class="rail-label">IN THIS LESSON</div>${nav||'<div class="rail-link">Lesson overview</div>'}</aside><main class="learning-main"><div class="lesson-head"><div class="lesson-kicker">CYVANTA CLASSROOM / MODULE ${String(moduleIndex+1).padStart(2,'0')} · LESSON ${String(lessonIndex+1).padStart(2,'0')}</div><h2>${safe(title)}</h2><p>Understand the principle, see how it appears in a real environment, and practise the decisions an L1 analyst makes.</p></div>${content}</main><aside class="learning-guide"><div class="rail-label">YOUR LEARNING GUIDE</div><div class="guide-mascot" aria-label="Cyv mascot">🧑‍💻</div><h4>Meet Cyv</h4><p>Your friendly SOC mentor. I’ll translate technical ideas into clear examples and help you reason through investigations.</p><button type="button" class="btn btn-quiet" id="cyv-guide-hint" style="width:100%;font-size:10px;padding:8px">Get a learning hint ✨</button><div class="guide-divider"></div><div class="rail-label" style="margin-left:0">KEY TERMS</div>${terms.map(t=>`<div class="guide-term">${safe(t)}</div>`).join('')}<div class="guide-divider"></div><div class="rail-label" style="margin-left:0">MODULE PROGRESS</div><div class="guide-progress"><i style="width:${Math.round(state.completed.filter(x=>m.lessons.includes(x)).length/m.lessons.length*100)}%"></i></div><p>${state.completed.filter(x=>m.lessons.includes(x)).length} of ${m.lessons.length} lessons completed</p></aside></div>`;
+ document.getElementById('lesson-content').innerHTML=`<div class="learning-studio"><aside class="learning-rail"><div class="rail-label">IN THIS LESSON</div>${nav||'<div class="rail-link">Lesson overview</div>'}</aside><main class="learning-main"><button type="button" class="classroom-back" id="back-to-module">← Back to module lessons</button><div class="lesson-head"><div class="lesson-kicker">CYVANTA CLASSROOM / MODULE ${String(moduleIndex+1).padStart(2,'0')} · LESSON ${String(lessonIndex+1).padStart(2,'0')}</div><h2>${safe(title)}</h2><p>Understand the principle, see how it appears in a real environment, and practise the decisions an L1 analyst makes.</p></div>${content}</main><aside class="learning-guide"><div class="rail-label">YOUR LEARNING GUIDE</div><div class="guide-mascot" aria-label="Cyv mascot">🧑‍💻</div><h4>Meet Cyv</h4><p>Your friendly SOC mentor. I’ll translate technical ideas into clear examples and help you reason through investigations.</p><button type="button" class="btn btn-quiet" id="cyv-guide-hint" style="width:100%;font-size:10px;padding:8px">Get a learning hint ✨</button><div class="guide-divider"></div><div class="rail-label" style="margin-left:0">KEY TERMS</div>${terms.map(t=>`<div class="guide-term">${safe(t)}</div>`).join('')}<div class="guide-divider"></div><div class="rail-label" style="margin-left:0">MODULE PROGRESS</div><div class="guide-progress"><i style="width:${Math.round(state.completed.filter(x=>m.lessons.includes(x)).length/m.lessons.length*100)}%"></i></div><p>${state.completed.filter(x=>m.lessons.includes(x)).length} of ${m.lessons.length} lessons completed</p></aside></div>`;
+ document.getElementById('back-to-module')?.addEventListener('click',()=>openModule(moduleIndex));
  const hint=()=>{const el=document.getElementById('cyv-hint-text');if(el){el.hidden=false;el.textContent='Cyv’s hint: '+(data?.why||'Start by identifying the asset, the observable evidence and what you still need to verify.');}};
  ['cyv-hint','cyv-guide-hint'].forEach(id=>document.getElementById(id)?.addEventListener('click',hint));
  document.getElementById('submit-quiz')?.addEventListener('click',()=>{const selected=document.querySelector('input[name="lesson-answer"]:checked');const feedback=document.getElementById('quiz-feedback');if(!selected){toast('Choose an answer first.');return}const correct=Number(selected.value)===data.correct;feedback.className='quiz-feedback '+(correct?'correct':'incorrect');feedback.textContent=(correct?'Correct. ':'Not quite. ')+data.why;if(correct){if(!state.completed.includes(title))state.completed.push(title);saveState();toast('Lesson completed. Great work!')}else{state.scores.push(0);saveState()}});
