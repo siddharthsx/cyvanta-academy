@@ -1477,12 +1477,16 @@ async function invokeCyvantaFunction(name,body={}){
  if(!cyvantaSupabase||!cyvantaUser)throw new Error('Please sign in first.');
  const {data,error}=await cyvantaSupabase.functions.invoke(name,{body});if(error)throw error;if(data?.error)throw new Error(data.error);return data;
 }
+function updatePremiumCardVisibility(){
+ const card=document.querySelector('#page-learning .premium-card');
+ if(card)card.classList.toggle('hidden',!!cyvantaPaidAccess);
+}
 async function refreshCyvantaEntitlement(){
- if(!cyvantaSupabase||!cyvantaUser){cyvantaPaidAccess=false;state.premium=false;return false;}
- if(cyvantaIsOwner){cyvantaPaidAccess=true;state.premium=true;renderModules();return true;}
+ if(!cyvantaSupabase||!cyvantaUser){cyvantaPaidAccess=false;state.premium=false;renderModules();updatePremiumCardVisibility();return false;}
+ if(cyvantaIsOwner){cyvantaPaidAccess=true;state.premium=true;renderModules();updatePremiumCardVisibility();return true;}
  const {data,error}=await cyvantaSupabase.from('cyvanta_entitlements').select('active').eq('user_id',cyvantaUser.id).maybeSingle();
- if(error){console.warn('Entitlement lookup failed:',error.message);cyvantaPaidAccess=false;state.premium=false;return false;}
- cyvantaPaidAccess=!!data?.active;state.premium=cyvantaPaidAccess;renderModules();return cyvantaPaidAccess;
+ if(error){console.warn('Entitlement lookup failed:',error.message);cyvantaPaidAccess=false;state.premium=false;renderModules();updatePremiumCardVisibility();return false;}
+ cyvantaPaidAccess=!!data?.active;state.premium=cyvantaPaidAccess;renderModules();updatePremiumCardVisibility();return cyvantaPaidAccess;
 }
 async function handleLabEntry(){
  if(!cyvantaUser){showLabGate('Sign in to start your free five-minute lab trial.');openAuth('login');return;}
@@ -1504,11 +1508,11 @@ async function buyCyvantaAccess(){
   if(cyvantaIsOwner){toast('Owner access is active. No payment is required.');hideLabGate();return;}
   if(!CYVANTA_CHECKOUT_ENABLED&&!cyvantaPaidAccess){toast('Checkout is being prepared. Please try again shortly or contact support.');return;}
   if(!cyvantaUser){openAuth('login');toast('Sign in before purchasing.');return;}
-  await refreshCyvantaEntitlement();if(cyvantaPaidAccess){toast('All access is already active.');hideLabGate();return;}
-  const order=await invokeCyvantaFunction('create-order',{});if(order.already_unlocked){cyvantaPaidAccess=true;state.premium=true;renderModules();hideLabGate();return;}
+  await refreshCyvantaEntitlement();if(cyvantaPaidAccess){toast('All access is already active.');updatePremiumCardVisibility();hideLabGate();return;}
+  const order=await invokeCyvantaFunction('create-order',{});if(order.already_unlocked){cyvantaPaidAccess=true;state.premium=true;renderModules();updatePremiumCardVisibility();hideLabGate();return;}
   await loadRazorpaySdk();
-  const checkout=new Razorpay({key:order.key_id,amount:order.amount,currency:order.currency,name:order.name,description:order.description,order_id:order.order_id,prefill:order.prefill,theme:{color:'#278bcf'},handler:async response=>{
-   try{await invokeCyvantaFunction('verify-payment',response);await refreshCyvantaEntitlement();document.getElementById('cyvanta-payment-retry')?.remove();toast('Payment verified. All access is now active.');hideLabGate();renderModules();}
+  let paymentHandlerStarted=false;const checkout=new Razorpay({key:order.key_id,amount:order.amount,currency:order.currency,name:order.name,description:order.description,order_id:order.order_id,prefill:order.prefill,theme:{color:'#278bcf'},handler:async response=>{    paymentHandlerStarted=true;try{checkout.close();}catch(closeError){console.warn("Razorpay checkout close:",closeError);}
+   try{await invokeCyvantaFunction('verify-payment',response);await refreshCyvantaEntitlement();document.getElementById('cyvanta-payment-retry')?.remove();toast('Payment verified. All access is now active.');hideLabGate();renderModules();updatePremiumCardVisibility();}
    catch(err){
     toast('Do not pay again. Your payment verification can be retried.');
     let recovery=document.getElementById('cyvanta-payment-retry');
@@ -1517,9 +1521,9 @@ async function buyCyvantaAccess(){
     }
     const retryButton=document.getElementById('cyvanta-payment-retry-button');
     retryButton.disabled=false;retryButton.textContent='Retry payment verification';
-    retryButton.onclick=async()=>{retryButton.disabled=true;retryButton.textContent='Verifying…';try{await invokeCyvantaFunction('verify-payment',response);await refreshCyvantaEntitlement();recovery.remove();toast('Payment verified. All access is now active.');hideLabGate();renderModules();}catch(retryError){retryButton.disabled=false;retryButton.textContent='Retry payment verification';toast('Verification is still pending. Please retry; do not pay again.');console.error('Cyvanta payment retry:',retryError);}};
+    retryButton.onclick=async()=>{retryButton.disabled=true;retryButton.textContent='Verifying…';try{await invokeCyvantaFunction('verify-payment',response);await refreshCyvantaEntitlement();recovery.remove();toast('Payment verified. All access is now active.');hideLabGate();renderModules();updatePremiumCardVisibility();}catch(retryError){retryButton.disabled=false;retryButton.textContent='Retry payment verification';toast('Verification is still pending. Please retry; do not pay again.');console.error('Cyvanta payment retry:',retryError);}};
    }
-  },modal:{ondismiss:()=>toast('Checkout closed. No access was changed.')}});
+  },modal:{ondismiss:()=>{if(!paymentHandlerStarted)toast('Checkout closed. No access was changed.');}}});
   checkout.open();
  }catch(err){toast(err.message||'Unable to start checkout.');console.error('Cyvanta checkout:',err);}
 }
