@@ -677,7 +677,7 @@
       <form id="auth-form">
         <div class="auth-field" id="auth-name-wrap" hidden><label for="auth-name">FULL NAME</label><input id="auth-name" type="text" autocomplete="name" placeholder="Your name" /></div>
         <div class="auth-field"><label for="auth-email">EMAIL ADDRESS</label><input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com" /></div>
-        <div class="auth-field"><label for="auth-password">PASSWORD</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters" /></div>
+        <div class="auth-field"><label for="auth-password">PASSWORD</label><div class="auth-password-wrap"><input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters" /><button class="auth-password-toggle" id="auth-password-toggle" type="button" aria-label="Show password" aria-pressed="false">Show</button></div></div>
         <button class="auth-submit" id="auth-submit" type="submit">Log in to your account</button>
       </form>
       <div class="auth-switch"><button class="auth-link" id="auth-forgot" type="button">Forgot password?</button><button class="auth-link" id="auth-mode-switch" type="button">Create an account →</button></div>
@@ -687,6 +687,7 @@
   </div>
 
 
+<style id="cyvanta-auth-password-toggle-styles">.auth-password-wrap{position:relative;display:flex;align-items:center}.auth-password-wrap input{width:100%;padding-right:76px!important}.auth-password-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#75c8ff;font:600 12px inherit;cursor:pointer;padding:8px 4px}.auth-password-toggle:hover{color:#b6e5ff}.auth-password-toggle:focus-visible{outline:2px solid #75c8ff;outline-offset:2px;border-radius:4px}</style>
 <style id="cyvanta-phase2-styles">
 .certificate-panel{max-width:760px;margin:28px 0;padding:26px;border:1px solid #29445d;background:#0e1727;border-radius:10px}.certificate-progress{display:flex;align-items:baseline;gap:12px}.certificate-progress strong{font-size:30px;color:#8bd0ff}.certificate-progress span{font:10px var(--mono);letter-spacing:1px;color:#8298b2}.certificate-panel .mini-track{margin:16px 0}.certificate-panel p{color:#9aabc0;line-height:1.7}.certificate-paper{max-width:900px;margin:24px auto;padding:56px 42px;text-align:center;background:#f6f2e8;color:#17263a;border:12px double #9bb8cc;box-shadow:0 18px 55px #0007}.certificate-paper h2{font:700 34px Georgia,serif;letter-spacing:1px;color:#173c5c}.certificate-paper .cert-name{font:700 30px Georgia,serif;border-bottom:1px solid #9bb8cc;padding:12px;margin:18px auto;max-width:620px}.certificate-paper p{color:#334a60}.certificate-paper .cert-code{font:11px monospace;color:#526b80;margin-top:24px}.lab-gate{position:fixed;inset:0;z-index:1000;background:#050a12eF;display:grid;place-items:center;padding:20px}.lab-gate[hidden]{display:none}.lab-gate-card{width:min(480px,100%);padding:28px;background:#101d2e;border:1px solid #315574;border-radius:12px;box-shadow:0 25px 90px #000b}.lab-gate-card h2{margin:10px 0;font-size:25px}.lab-gate-card p{color:#9db0c6;line-height:1.7}.lab-gate-time{font:700 38px var(--mono);color:#8bd0ff;margin:18px 0}.lab-gate-actions{display:flex;gap:10px;flex-wrap:wrap}.lab-gate-note{font-size:10px;color:#71869e!important}.lab-trial-banner{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 13px;margin:12px 0;border:1px solid #315574;background:#10243a;border-radius:7px;color:#9fc9e7;font:10px var(--mono)}
 @media print{body *{visibility:hidden!important}.certificate-paper,.certificate-paper *{visibility:visible!important}.certificate-paper{position:absolute;inset:0;margin:0;box-shadow:none}}
@@ -1325,6 +1326,7 @@ function setAuthMode(mode){
  document.getElementById('auth-email').required=!recovery;
  document.getElementById('auth-password').autocomplete=(signup||recovery)?'new-password':'current-password';
  document.getElementById('auth-password').value='';
+  document.getElementById('auth-password').type='password';const passwordToggle=document.getElementById('auth-password-toggle');if(passwordToggle){passwordToggle.textContent='Show';passwordToggle.setAttribute('aria-label','Show password');passwordToggle.setAttribute('aria-pressed','false');}
  document.getElementById('auth-submit').textContent=recovery?'Update password':(signup?'Create account':'Log in to your account');
  document.querySelector('.auth-tabs').style.display=recovery?'none':'flex';
  document.getElementById('auth-tab-login').classList.toggle('active',!signup&&!recovery);
@@ -1419,6 +1421,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth()});
 document.getElementById('auth-tab-login')?.addEventListener('click',()=>setAuthMode('login'));
 document.getElementById('auth-tab-signup')?.addEventListener('click',()=>setAuthMode('signup'));
 document.getElementById('auth-mode-switch')?.addEventListener('click',()=>setAuthMode(authMode==='login'?'signup':'login'));
+document.getElementById('auth-password-toggle')?.addEventListener('click',()=>{const input=document.getElementById('auth-password');const button=document.getElementById('auth-password-toggle');const reveal=input.type==='password';input.type=reveal?'text':'password';button.textContent=reveal?'Hide':'Show';button.setAttribute('aria-label',reveal?'Hide password':'Show password');button.setAttribute('aria-pressed',String(reveal));});
 document.getElementById('auth-forgot')?.addEventListener('click',async()=>{
  if(!cyvantaSupabase){authMessage('Authentication is still loading. Please try again.',true);return}
  const email=document.getElementById('auth-email').value.trim();
