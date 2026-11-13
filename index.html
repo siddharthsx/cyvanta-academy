@@ -478,6 +478,13 @@
 
 </style>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style id="cyvanta-auth-styles">
+.auth-trigger{border:1px solid #2b5878;background:#112a40;color:#a9ddff;border-radius:6px;padding:9px 13px;font-size:10px;font-weight:700;letter-spacing:.2px}.auth-trigger:hover{background:#173b59;border-color:#4a9dcc}.auth-modal{position:fixed;inset:0;z-index:1000;display:none;place-items:center;padding:18px;background:rgba(2,7,14,.78);backdrop-filter:blur(8px)}.auth-modal.open{display:grid}.auth-dialog{width:min(100%,440px);background:#0e1929;border:1px solid #29445d;border-radius:13px;box-shadow:0 24px 90px #000b;padding:26px;position:relative}.auth-close{position:absolute;right:16px;top:13px;border:0;background:transparent;color:#8fa5bb;font-size:23px}.auth-brand{font-size:10px;letter-spacing:2px;color:#6fc9ff;font-weight:800}.auth-dialog h2{font-size:25px;margin:12px 0 7px;letter-spacing:-.7px}.auth-sub{color:#91a4b9;font-size:11px;line-height:1.65;margin:0 25px 20px 0}.auth-tabs{display:flex;gap:6px;padding:4px;background:#091321;border:1px solid #20364c;border-radius:7px;margin-bottom:18px}.auth-tabs button{flex:1;border:0;background:transparent;color:#8298ae;border-radius:5px;padding:9px;font-size:11px}.auth-tabs button.active{background:#173a57;color:#bce5ff}.auth-field{display:grid;gap:6px;margin:12px 0}.auth-field label{font:9px var(--mono);letter-spacing:1px;color:#91a8bf}.auth-field input{width:100%;background:#091321;border:1px solid #294158;border-radius:6px;color:#edf6ff;padding:12px;font:12px var(--font);outline:none}.auth-field input:focus{border-color:#4ca9e2;box-shadow:0 0 0 3px #3b9fdf20}.auth-submit{width:100%;margin-top:10px;border:1px solid #4aa6df;background:linear-gradient(110deg,#197bb9,#299bd0);color:white;border-radius:6px;padding:12px;font-size:11px;font-weight:800}.auth-submit:disabled{opacity:.6;cursor:wait}.auth-switch{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.auth-link{border:0;background:transparent;color:#79caff;padding:3px 0;font-size:10px}.auth-message{display:none;margin-top:13px;padding:11px;border-radius:6px;background:#10283b;border:1px solid #2b5b7b;color:#b9e4ff;font-size:10px;line-height:1.6}.auth-message.show{display:block}.auth-message.error{background:#321c25;border-color:#713c4a;color:#ffb4bc}.auth-foot{font-size:9px;color:#6f849a;line-height:1.6;margin:17px 0 0}.profile-mini .profile-copy{min-width:0}.profile-mini .profile-copy strong{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.profile-mini .status-dot{background:#71869b}.profile-mini.signed-in .status-dot{background:#63d6a0}
+@media(max-width:520px){.auth-dialog{padding:22px 18px}.auth-dialog h2{font-size:22px}.environment{display:none}.topbar{padding:0 13px}}
+</style>
+
 </head>
 <body>
   <div class="app-shell">
@@ -495,11 +502,11 @@
       </nav>
       <div class="side-label side-label-spaced">YOUR PROGRESS</div>
       <div class="side-progress"><div class="progress-head"><span>Learning progress</span><strong id="side-progress-text">0%</strong></div><div class="progress-track"><i id="side-progress-bar"></i></div><small id="side-progress-detail">0 of 12 modules started</small></div>
-      <div class="sidebar-bottom"><div class="help-card"><span class="help-orb">✳</span><strong>Built for the blue team.</strong><p>Learn the thinking behind every alert.</p><button data-page="learning">Explore learning path <span>→</span></button></div><div class="profile-mini"><div class="avatar">SA</div><div><strong>Student workspace</strong><small>Free learner</small></div><span class="status-dot"></span></div></div>
+      <div class="sidebar-bottom"><div class="help-card"><span class="help-orb">✳</span><strong>Built for the blue team.</strong><p>Learn the thinking behind every alert.</p><button data-page="learning">Explore learning path <span>→</span></button></div><div class="profile-mini" id="profile-mini"><div class="avatar" id="profile-avatar">SA</div><div class="profile-copy"><strong id="profile-name">Guest learner</strong><small id="profile-email">Progress saved on this device</small></div><span class="status-dot"></span></div></div>
     </aside>
 
     <main class="main-area">
-      <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><div class="breadcrumb"><span>CYVANTA</span><b>/</b><strong id="crumb-current">OVERVIEW</strong></div><div class="top-actions"><span class="environment"><i></i> TRAINING ENVIRONMENT</span><button class="icon-button" title="Notifications" aria-label="Notifications">♧</button><div class="top-avatar">SA</div></div></header>
+      <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><div class="breadcrumb"><span>CYVANTA</span><b>/</b><strong id="crumb-current">OVERVIEW</strong></div><div class="top-actions"><span class="environment"><i></i> TRAINING ENVIRONMENT</span><button class="icon-button" title="Notifications" aria-label="Notifications">♧</button><button class="auth-trigger" id="auth-open">Log in / Sign up</button><div class="top-avatar" id="top-avatar">SA</div></div></header>
 
       <section class="page active" id="page-home">
         <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR SECURITY OPERATIONS JOURNEY</div><h1>Think like an analyst.<br><span>Respond like a defender.</span></h1><p class="hero-copy">Build practical SOC skills through structured lessons, real-world investigation scenarios and hands-on simulations.</p><div class="hero-actions"><button class="btn btn-primary" data-page="learning">Start learning <span>→</span></button><button class="btn btn-quiet" data-page="lab"><span class="play-icon">▶</span> Enter simulation lab</button></div></div><div class="hero-visual"><div class="visual-grid"></div><div class="radar radar-one"></div><div class="radar radar-two"></div><div class="radar-center"><svg viewBox="0 0 100 100"><path d="M50 8 84 22v24c0 22-14 37-34 46C30 83 16 68 16 46V22L50 8Z"/><path d="m34 49 11 11 22-24"/></svg></div><div class="float-tag tag-top"><i class="live-dot"></i> SYSTEMS MONITORED <b>08</b></div><div class="float-tag tag-bottom"><span>THREAT SIGNAL</span><b>ANALYSIS READY</b></div><div class="visual-coordinates">SOC / TRAINING NODE 01</div></div></div>
@@ -573,6 +580,26 @@
     </main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <section class="auth-dialog">
+      <button class="auth-close" id="auth-close" aria-label="Close">×</button>
+      <div class="auth-brand">CYVANTA ACADEMY</div>
+      <h2 id="auth-title">Welcome back</h2>
+      <p class="auth-sub" id="auth-subtitle">Sign in to keep your learning journey connected across devices.</p>
+      <div class="auth-tabs"><button type="button" id="auth-tab-login" class="active">Log in</button><button type="button" id="auth-tab-signup">Create account</button></div>
+      <form id="auth-form">
+        <div class="auth-field" id="auth-name-wrap" hidden><label for="auth-name">FULL NAME</label><input id="auth-name" type="text" autocomplete="name" placeholder="Your name" /></div>
+        <div class="auth-field"><label for="auth-email">EMAIL ADDRESS</label><input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com" /></div>
+        <div class="auth-field"><label for="auth-password">PASSWORD</label><input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters" /></div>
+        <button class="auth-submit" id="auth-submit" type="submit">Log in to your account</button>
+      </form>
+      <div class="auth-switch"><button class="auth-link" id="auth-forgot" type="button">Forgot password?</button><button class="auth-link" id="auth-mode-switch" type="button">Create an account →</button></div>
+      <div class="auth-message" id="auth-message" role="status" aria-live="polite"></div>
+      <p class="auth-foot">By continuing, you agree to use Cyvanta Academy for lawful learning and authorised security training only.</p>
+    </section>
+  </div>
+
   <script>
 const modules = [
  {title:"Cybersecurity Fundamentals",desc:"Build the mental models, vocabulary and investigation habits required before touching security tools.",lessons:["What Is Cybersecurity?", "What Does a SOC Analyst Actually Do?", "The CIA Triad: Confidentiality, Integrity & Availability", "Assets, Threat Actors, Threats and Attack Surfaces", "Vulnerabilities, Exploits and Risk Assessment", "Security Events, Alerts, Incidents and Breaches", "Defence in Depth and Your First SOC Investigation"],free:true},
@@ -1098,6 +1125,116 @@ previewToggle?.addEventListener('click',()=>{
 });
 updateInstructorPreview();
 renderAlerts();runSiem();renderEndpoint();renderWindows();renderWorkbench();
+
+
+// =========================================
+// CYVANTA ACADEMY — SUPABASE AUTHENTICATION
+// =========================================
+const CYVANTA_SUPABASE_URL = 'https://hookefjihmdkiudvczyu.supabase.co';
+const CYVANTA_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_wq6x7HNfbm2L9K3n_eXXmQ_wB2d70uU';
+let cyvantaSupabase = null;
+let cyvantaUser = null;
+let authMode = 'login';
+
+function authMessage(message, isError=false){
+ const el=document.getElementById('auth-message'); if(!el)return;
+ el.textContent=message; el.classList.add('show'); el.classList.toggle('error',isError);
+}
+function clearAuthMessage(){const el=document.getElementById('auth-message');if(el){el.textContent='';el.classList.remove('show','error')}}
+function openAuth(mode='login'){
+ setAuthMode(mode);clearAuthMessage();document.getElementById('auth-modal')?.classList.add('open');
+ setTimeout(()=>document.getElementById('auth-email')?.focus(),60);
+}
+function closeAuth(){document.getElementById('auth-modal')?.classList.remove('open')}
+function setAuthMode(mode){
+ authMode=mode;const signup=mode==='signup',recovery=mode==='recovery';
+ document.getElementById('auth-title').textContent=recovery?'Set a new password':(signup?'Create your learner account':'Welcome back');
+ document.getElementById('auth-subtitle').textContent=recovery?'Choose a new password for your Cyvanta Academy account.':(signup?'Create an account to keep your learning journey connected across devices.':'Sign in to continue your Cyvanta Academy learning journey.');
+ document.getElementById('auth-name-wrap').hidden=!signup;
+ document.getElementById('auth-name').required=signup;
+ document.getElementById('auth-email').closest('.auth-field').hidden=recovery;
+ document.getElementById('auth-email').required=!recovery;
+ document.getElementById('auth-password').autocomplete=(signup||recovery)?'new-password':'current-password';
+ document.getElementById('auth-password').value='';
+ document.getElementById('auth-submit').textContent=recovery?'Update password':(signup?'Create account':'Log in to your account');
+ document.querySelector('.auth-tabs').style.display=recovery?'none':'flex';
+ document.getElementById('auth-tab-login').classList.toggle('active',!signup&&!recovery);
+ document.getElementById('auth-tab-signup').classList.toggle('active',signup);
+ document.getElementById('auth-forgot').style.visibility=(!signup&&!recovery)?'visible':'hidden';
+ document.getElementById('auth-mode-switch').style.visibility=recovery?'hidden':'visible';
+ document.getElementById('auth-mode-switch').textContent=signup?'I already have an account →':'Create an account →';
+ clearAuthMessage();
+}
+function updateAuthUI(user){
+ cyvantaUser=user||null;
+ const email=user?.email||'';
+ const name=user?.user_metadata?.full_name||user?.user_metadata?.name||email.split('@')[0]||'Guest learner';
+ const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'SA';
+ const openBtn=document.getElementById('auth-open');
+ if(openBtn)openBtn.textContent=user?'Log out':'Log in / Sign up';
+ const avatar=document.getElementById('top-avatar');if(avatar)avatar.textContent=initials;
+ const sideAvatar=document.getElementById('profile-avatar');if(sideAvatar)sideAvatar.textContent=initials;
+ const profileName=document.getElementById('profile-name');if(profileName)profileName.textContent=user?name:'Guest learner';
+ const profileEmail=document.getElementById('profile-email');if(profileEmail)profileEmail.textContent=user?email:'Progress saved on this device';
+ document.getElementById('profile-mini')?.classList.toggle('signed-in',!!user);
+}
+async function initCyvantaAuth(){
+ if(!window.supabase?.createClient){console.error('Supabase SDK did not load.');return}
+ cyvantaSupabase=window.supabase.createClient(CYVANTA_SUPABASE_URL,CYVANTA_SUPABASE_PUBLISHABLE_KEY,{
+  auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}
+ });
+ const {data:{session}}=await cyvantaSupabase.auth.getSession();
+ updateAuthUI(session?.user||null);
+ cyvantaSupabase.auth.onAuthStateChange((event,session)=>{
+  updateAuthUI(session?.user||null);
+  if(event==='PASSWORD_RECOVERY'){openAuth('recovery');authMessage('Password recovery verified. Enter your new password below.');}
+ });
+}
+
+document.getElementById('auth-open')?.addEventListener('click',async()=>{
+ if(cyvantaUser&&cyvantaSupabase){const {error}=await cyvantaSupabase.auth.signOut();if(error)toast(error.message);else{updateAuthUI(null);toast('You have been signed out.')}}
+ else openAuth('login');
+});
+document.getElementById('auth-close')?.addEventListener('click',closeAuth);
+document.getElementById('auth-modal')?.addEventListener('click',e=>{if(e.target.id==='auth-modal')closeAuth()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAuth()});
+document.getElementById('auth-tab-login')?.addEventListener('click',()=>setAuthMode('login'));
+document.getElementById('auth-tab-signup')?.addEventListener('click',()=>setAuthMode('signup'));
+document.getElementById('auth-mode-switch')?.addEventListener('click',()=>setAuthMode(authMode==='login'?'signup':'login'));
+document.getElementById('auth-forgot')?.addEventListener('click',async()=>{
+ if(!cyvantaSupabase){authMessage('Authentication is still loading. Please try again.',true);return}
+ const email=document.getElementById('auth-email').value.trim();
+ if(!email){authMessage('Enter your email address first, then choose Forgot password.',true);return}
+ const {error}=await cyvantaSupabase.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+ if(error)authMessage(error.message,true);else authMessage('Password reset email requested. Check your inbox and spam folder.');
+});
+document.getElementById('auth-form')?.addEventListener('submit',async e=>{
+ e.preventDefault();clearAuthMessage();
+ if(!cyvantaSupabase){authMessage('Authentication is still loading. Refresh the page and try again.',true);return}
+ const email=document.getElementById('auth-email').value.trim();
+ const password=document.getElementById('auth-password').value;
+ const submit=document.getElementById('auth-submit');submit.disabled=true;
+ try{
+  if(authMode==='recovery'){
+   const {error}=await cyvantaSupabase.auth.updateUser({password});
+   if(error)throw error;
+   authMessage('Your password has been updated. You can continue using Cyvanta Academy.');
+   setTimeout(closeAuth,1400);
+  }else if(authMode==='signup'){
+   const full_name=document.getElementById('auth-name').value.trim();
+   const {data,error}=await cyvantaSupabase.auth.signUp({email,password,options:{data:{full_name},emailRedirectTo:window.location.origin+window.location.pathname}});
+   if(error)throw error;
+   if(data.session){updateAuthUI(data.user);authMessage('Your account is ready. Welcome to Cyvanta Academy!');setTimeout(closeAuth,1200)}
+   else authMessage('Registration received. Check your email for the confirmation link before logging in.');
+  }else{
+   const {data,error}=await cyvantaSupabase.auth.signInWithPassword({email,password});
+   if(error)throw error;
+   updateAuthUI(data.user);authMessage('Login successful. Welcome back!');setTimeout(closeAuth,900);toast('Signed in successfully.');
+  }
+ }catch(err){authMessage(err.message||'Authentication failed. Please try again.',true)}
+ finally{submit.disabled=false}
+});
+initCyvantaAuth().catch(err=>{console.error('Supabase authentication initialization failed:',err);});
 
   </script>
 </body>
