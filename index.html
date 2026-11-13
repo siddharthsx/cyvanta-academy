@@ -640,10 +640,47 @@ const defaultAlerts = [
  {id:'CYV-2026-002',title:'Suspicious PowerShell execution',severity:'MEDIUM',source:'Endpoint Detection',host:'HR-LAPTOP-12',user:'hr.employee',ip:'10.20.4.18',time:'10:39:44',events:'4688 · powershell.exe',mitre:'T1059.001 · PowerShell',summary:'PowerShell launched with an encoded command-line argument from an office workstation.',evidence:['10:39:44  EventID=4688  Image=powershell.exe','ParentImage=winword.exe','CommandLine=powershell.exe -enc [REDACTED TRAINING VALUE]'],hint:'Inspect the parent process, command line, user activity and endpoint detection context. Office spawning PowerShell can be suspicious, but validate the complete chain.',expected:'True Positive'},
  {id:'CYV-2026-003',title:'Unusual outbound network connection',severity:'HIGH',source:'Firewall Analytics',host:'ENG-WS-09',user:'eng.user',ip:'10.20.8.44',time:'10:35:17',events:'TCP · destination port 4444',mitre:'T1041 · Exfiltration Over C2 Channel',summary:'A workstation initiated repeated outbound connections to an unfamiliar external address over an unusual port.',evidence:['10:35:17  src=10.20.8.44  dst=203.0.113.77:4444','10:35:22  bytes_out=184320  action=ALLOW','10:35:29  connection_count=14  interval=2s'],hint:'Review destination context, process-to-network mapping, volume, frequency and whether the traffic is authorised.',expected:'True Positive'}
 ];
+window.cyvantaCloudProgressReady=false;window.cyvantaCloudProgress=[];
 let state = loadState(); let instructorPreview = sessionStorage.getItem('cyvanta-instructor-preview') === 'on'; let alerts = [...defaultAlerts]; let selectedAlert = null; let alertFilter = 'ALL';
 function loadState(){try{const s=JSON.parse(localStorage.getItem('cyvanta-state'))||{};return {...s,completed:s.completed||[],scores:s.scores||[],investigated:s.investigated||[],premium:!!s.premium,investigationRecords:s.investigationRecords||{},isolatedEndpoints:s.isolatedEndpoints||[]}}catch{return {completed:[],scores:[],investigated:[],premium:false,investigationRecords:{},isolatedEndpoints:[]}}}
 function saveState(){localStorage.setItem('cyvanta-state',JSON.stringify(state));updateProgress()}
-function updateProgress(){const done=state.completed.length;const total=modules.reduce((n,m)=>n+m.lessons.length,0);const pct=Math.round(done/total*100);document.getElementById('side-progress-text').textContent=pct+'%';document.getElementById('side-progress-bar').style.width=pct+'%';document.getElementById('side-progress-detail').textContent=done+' of '+total+' lessons completed';document.getElementById('home-progress').innerHTML=pct+'<span>%</span>';document.getElementById('home-progress-bar').style.width=pct+'%';document.getElementById('home-lessons').innerHTML=done+'<span class="stat-unit"> / '+total+'</span>';document.getElementById('home-investigations').textContent=state.investigated.length;const score=state.scores.length?Math.round(state.scores.reduce((a,b)=>a+b,0)/state.scores.length):null;document.getElementById('home-score').innerHTML=(score===null?'—':score)+'<span class="stat-unit"> / 100</span>';document.getElementById('module-one-progress').style.width=(state.completed.filter(x=>modules[0].lessons.includes(x)).length/modules[0].lessons.length*100)+'%';document.getElementById('module-one-progress-label').textContent=state.completed.filter(x=>modules[0].lessons.includes(x)).length+' of '+modules[0].lessons.length+' lessons complete'}
+// Cloud progress sync: only lesson completion and lesson quiz scores are stored here.
+// SOC Simulation Lab investigations remain in their existing local training store.
+function cyvantaSlug(value){return String(value||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,90)||'lesson'}
+function cyvantaModuleSlug(moduleIndex){return cyvantaSlug(modules[moduleIndex]?.title||`module-${moduleIndex+1}`)}
+let cyvantaProgressSyncReady=false;
+let cyvantaProgressSyncQueue=Promise.resolve();
+async function loadCloudLessonProgress(user){
+ if(!cyvantaSupabase||!user?.id)return;
+ const {data,error}=await cyvantaSupabase.from('lesson_progress').select('module_slug,lesson_slug,completed,quiz_score,last_accessed_at').eq('user_id',user.id);
+ if(error){console.error('Could not load cloud lesson progress:',error);toast('Signed in, but cloud progress could not be loaded.');return}
+ const cloudCompleted=(data||[]).filter(row=>row.completed).map(row=>{const mi=modules.findIndex(m=>cyvantaModuleSlug(modules.indexOf(m))===row.module_slug);return mi<0?null:modules[mi].lessons.find(title=>cyvantaSlug(title)===row.lesson_slug)||null}).filter(Boolean);
+ // Cloud records are authoritative for this account. Do not import anonymous/shared-device progress.
+ state.completed=cloudCompleted;
+ window.cyvantaCloudProgress=Array.isArray(data)?data:[];window.cyvantaCloudProgressReady=true;
+ saveState();renderModules();
+ if(document.getElementById('page-learning')?.classList.contains('active')){
+  const activeTitle=document.querySelector('#lesson-content .lesson-head h2')?.textContent;
+  if(activeTitle){const mi=modules.findIndex(m=>m.lessons.includes(activeTitle));if(mi>=0)openLesson(activeTitle,mi)}
+ }
+ cyvantaProgressSyncReady=true;
+}
+function saveCloudLessonProgress(lessonTitle,moduleIndex,options={}){
+ if(!cyvantaSupabase||!cyvantaUser?.id||!cyvantaProgressSyncReady)return Promise.resolve();
+ const module_slug=cyvantaModuleSlug(moduleIndex);
+ const lesson_slug=cyvantaSlug(lessonTitle);
+ const payload={user_id:cyvantaUser.id,module_slug,lesson_slug,completed:options.completed!==false,last_accessed_at:new Date().toISOString(),updated_at:new Date().toISOString()};
+ if(Number.isInteger(options.quizScore))payload.quiz_score=Math.max(0,Math.min(100,options.quizScore));
+ if(options.completed!==false)payload.completed_at=new Date().toISOString();
+ cyvantaProgressSyncQueue=cyvantaProgressSyncQueue.then(async()=>{
+  const {error}=await cyvantaSupabase.from('lesson_progress').upsert(payload,{onConflict:'user_id,module_slug,lesson_slug'});
+  if(error){console.error('Cloud lesson progress save failed:',error);toast('Progress saved on this device; cloud sync failed.');return}
+  const existing=(window.cyvantaCloudProgress||[]).filter(r=>!(r.module_slug===module_slug&&r.lesson_slug===lesson_slug));
+  existing.push({...payload});window.cyvantaCloudProgress=existing;
+ }).catch(error=>console.error('Cloud progress queue error:',error));
+ return cyvantaProgressSyncQueue;
+}
+function updateProgress(){const done=state.completed.length;const total=modules.reduce((n,m)=>n+m.lessons.length,0);const pct=Math.round(done/total*100);document.getElementById('side-progress-text').textContent=pct+'%';document.getElementById('side-progress-bar').style.width=pct+'%';document.getElementById('side-progress-detail').textContent=done+' of '+total+' lessons completed';document.getElementById('home-progress').innerHTML=pct+'<span>%</span>';document.getElementById('home-progress-bar').style.width=pct+'%';document.getElementById('home-lessons').innerHTML=done+'<span class="stat-unit"> / '+total+'</span>';document.getElementById('home-investigations').textContent=state.investigated.length;const scoreValues=window.cyvantaCloudProgressReady?(window.cyvantaCloudProgress||[]).filter(r=>r.quiz_score!==null&&r.quiz_score!==undefined).map(r=>Number(r.quiz_score)).filter(Number.isFinite):state.scores;const score=scoreValues.length?Math.round(scoreValues.reduce((a,b)=>a+b,0)/scoreValues.length):null;document.getElementById('home-score').innerHTML=(score===null?'—':score)+'<span class="stat-unit"> / 100</span>';document.getElementById('module-one-progress').style.width=(state.completed.filter(x=>modules[0].lessons.includes(x)).length/modules[0].lessons.length*100)+'%';document.getElementById('module-one-progress-label').textContent=state.completed.filter(x=>modules[0].lessons.includes(x)).length+' of '+modules[0].lessons.length+' lessons complete'}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2600)}
 function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb-current').textContent=name==='home'?'OVERVIEW':name.toUpperCase();document.getElementById('sidebar').classList.remove('open');if(name==='learning'){renderModules();document.getElementById('lesson-panel').classList.add('hidden')}if(name==='lab')renderAlerts()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
@@ -936,8 +973,8 @@ function openLesson(title,moduleIndex){
  document.querySelectorAll('.article-toc-nav a').forEach(a=>a.addEventListener('click',e=>{const target=document.querySelector(a.getAttribute('href'));if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}}));
  const hint=()=>{const el=document.getElementById('cyv-hint-text');if(el){el.hidden=false;el.textContent='Cyv’s hint: '+(data?.why||'Start by identifying the asset, the observable evidence and what you still need to verify.');}};
  ['cyv-hint','cyv-guide-hint'].forEach(id=>document.getElementById(id)?.addEventListener('click',hint));
- document.getElementById('submit-quiz')?.addEventListener('click',()=>{const selected=document.querySelector('input[name="lesson-answer"]:checked');const feedback=document.getElementById('quiz-feedback');if(!selected){toast('Choose an answer first.');return}const expected=feedback.dataset.correct!==undefined?Number(feedback.dataset.correct):data.correct;const explanation=feedback.dataset.explanation||data.why||'Review the evidence and the reasoning in this lesson.';const correct=Number(selected.value)===expected;feedback.className='quiz-feedback '+(correct?'correct':'incorrect');feedback.textContent=(correct?'Correct. ':'Not quite. ')+explanation;if(correct){if(!state.completed.includes(title))state.completed.push(title);saveState();toast('Lesson completed. Great work!')}else{state.scores.push(0);saveState()}});
- document.getElementById('mark-coming')?.addEventListener('click',()=>{if(!data){toast('This lesson is still being developed.');return}if(!state.completed.includes(title))state.completed.push(title);saveState();toast('Lesson marked complete.');openLesson(title,moduleIndex)});
+ document.getElementById('submit-quiz')?.addEventListener('click',()=>{const selected=document.querySelector('input[name="lesson-answer"]:checked');const feedback=document.getElementById('quiz-feedback');if(!selected){toast('Choose an answer first.');return}const expected=feedback.dataset.correct!==undefined?Number(feedback.dataset.correct):data.correct;const explanation=feedback.dataset.explanation||data.why||'Review the evidence and the reasoning in this lesson.';const correct=Number(selected.value)===expected;feedback.className='quiz-feedback '+(correct?'correct':'incorrect');feedback.textContent=(correct?'Correct. ':'Not quite. ')+explanation;if(correct){if(!state.completed.includes(title))state.completed.push(title);saveState();saveCloudLessonProgress(title,moduleIndex,{completed:true,quizScore:100});toast('Lesson completed. Great work!')}else{state.scores.push(0);saveState();saveCloudLessonProgress(title,moduleIndex,{completed:state.completed.includes(title),quizScore:0})}});
+ document.getElementById('mark-coming')?.addEventListener('click',()=>{if(!data){toast('This lesson is still being developed.');return}if(!state.completed.includes(title))state.completed.push(title);saveState();saveCloudLessonProgress(title,moduleIndex,{completed:true});toast('Lesson marked complete.');openLesson(title,moduleIndex)});
  document.getElementById('lesson-prev')?.addEventListener('click',()=>{if(lessonIndex>0)openLesson(m.lessons[lessonIndex-1],moduleIndex)});
  document.getElementById('lesson-next')?.addEventListener('click',()=>{if(lessonIndex<m.lessons.length-1)openLesson(m.lessons[lessonIndex+1],moduleIndex)});
  document.getElementById('lesson-panel').scrollIntoView({behavior:'smooth',block:'start'});
@@ -1185,9 +1222,13 @@ async function initCyvantaAuth(){
  });
  const {data:{session}}=await cyvantaSupabase.auth.getSession();
  updateAuthUI(session?.user||null);
+ if(session?.user)await loadCloudLessonProgress(session.user);
  cyvantaSupabase.auth.onAuthStateChange((event,session)=>{
   updateAuthUI(session?.user||null);
   if(event==='PASSWORD_RECOVERY'){openAuth('recovery');authMessage('Password recovery verified. Enter your new password below.');}
+  // Defer network work outside the auth callback to avoid blocking Supabase auth internals.
+  if(event==='SIGNED_IN'&&session?.user)setTimeout(()=>loadCloudLessonProgress(session.user).catch(err=>console.error(err)),0);
+  if(event==='SIGNED_OUT'){cyvantaProgressSyncReady=false;window.cyvantaCloudProgressReady=false;window.cyvantaCloudProgress=[];updateProgress();}
  });
 }
 
