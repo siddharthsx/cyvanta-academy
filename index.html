@@ -499,6 +499,7 @@
         <button class="nav-item" data-page="learning"><span class="nav-icon">▤</span> Learning path <span class="nav-count">12</span></button>
         <button class="nav-item" data-page="lab"><span class="nav-icon">⌘</span> SOC simulation <span class="live-dot"></span></button>
         <button class="nav-item" data-page="interview"><span class="nav-icon">◈</span> Interview arena <span class="soon">SOON</span></button>
+        <button class="nav-item" data-page="certificate"><span class="nav-icon">✧</span> Certificate</button>
       </nav>
       <div class="side-label side-label-spaced">YOUR PROGRESS</div>
       <div class="side-progress"><div class="progress-head"><span>Learning progress</span><strong id="side-progress-text">0%</strong></div><div class="progress-track"><i id="side-progress-bar"></i></div><small id="side-progress-detail">0 of 12 modules started</small></div>
@@ -520,8 +521,8 @@
 
       <section class="page" id="page-learning">
         <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> THE LEARNING PATH</div><h1>Build your SOC <span>foundation.</span></h1><p>12 structured modules. From your first security concept to investigating complex incidents. Learn at your own pace.</p><div class="path-summary"><div><strong>12</strong><small>MODULES</small></div><div><strong>130</strong><small>LESSONS</small></div><div><strong>1</strong><small>FREE MODULE</small></div><div><strong>PREMIUM</strong><small>11 LOCKED MODULES</small></div></div></div>
-        <div class="instructor-preview-bar"><div><strong>Instructor preview</strong><span>Review all premium lessons before launch. This preview is for content review only.</span></div><button type="button" id="instructor-preview-toggle" aria-pressed="false">Enable preview <span>↗</span></button></div>
-        <div class="learning-layout"><div class="module-list" id="module-list"></div><aside class="premium-card"><div class="premium-symbol">✳</div><div class="eyebrow">UNLOCK THE FULL PATH</div><h3>Go from learning concepts to handling incidents.</h3><p>Get access to all 12 modules, practical exercises, assessments and interview preparation.</p><div class="price-line"><strong>Premium</strong><span>pricing and checkout to be configured</span></div><ul><li>11 in-depth premium modules</li><li>Practical examples and exercises</li><li>Interview preparation</li><li>Progress tracking</li></ul><button class="btn btn-primary full-width" id="unlock-button">View premium access options <span>→</span></button><small class="fine-print">Preview paywall only. No payment is collected and premium access is not activated yet.</small></aside></div>
+        
+        <div class="learning-layout"><div class="module-list" id="module-list"></div><aside class="premium-card"><div class="premium-symbol">✳</div><div class="eyebrow">UNLOCK THE FULL PATH</div><h3>Go from learning concepts to handling incidents.</h3><p>Unlock Modules 02–12, practical exercises, assessments, interview preparation and unlimited SOC Simulation Lab access.</p><div class="price-line"><strong>₹499</strong><span>one-time · lifetime access</span></div><ul><li>All 11 premium modules (123 lessons)</li><li>Unlimited SOC Simulation Lab access</li><li>Practical exercises and assessments</li><li>Progress tracking and certificate eligibility</li></ul><button class="btn btn-primary full-width" id="unlock-button">Unlock all access · ₹499 <span>→</span></button><small class="fine-print">₹499 checkout will be enabled after Modules 02–12 are published and the Razorpay account is configured.</small></aside></div>
         <div class="lesson-panel hidden" id="lesson-panel"><div id="lesson-content"></div></div>
       </section>
 
@@ -576,6 +577,11 @@
         <div class="lab-disclaimer">⚠ TRAINING SIMULATION — No real endpoints, accounts, networks or security systems are connected. Response actions only affect this local exercise.</div>
       </section>
 
+      <section class="page" id="page-certificate">
+        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> CYVANTA ACADEMY CREDENTIAL</div><h1>Your work deserves <span>recognition.</span></h1><p>Complete the full 130-lesson SOC Analyst learning path and maintain an average quiz score of at least 70% to request your academy-issued certificate.</p></div>
+        <div class="certificate-panel" id="certificate-panel"><div class="certificate-progress"><strong id="certificate-progress-count">0 / 130</strong><span>LESSONS COMPLETED</span></div><div class="mini-track"><i id="certificate-progress-bar"></i></div><p id="certificate-eligibility-copy">Your certificate eligibility will be checked against your saved course progress.</p><button class="btn btn-primary" id="certificate-request">Check eligibility & issue certificate</button><div id="certificate-result" aria-live="polite"></div></div>
+        <p class="fine-print">This is a Cyvanta Academy course-completion certificate. It is not a government licence, university degree or third-party industry certification.</p>
+      </section>
       <section class="page" id="page-interview"><div class="page-intro"><div class="eyebrow">INTERVIEW ARENA</div><h1>Prepare to explain <span>your thinking.</span></h1><p>Interview practice and question banks are part of the next release. For now, use the learning path's interview checkpoints.</p><div class="coming-card"><span class="coming-icon">◈</span><h2>Interview arena is being built.</h2><p>We'll add technical questions, scenario-based rounds, model answers and timed practice.</p><button class="btn btn-primary" data-page="learning">Explore lessons <span>→</span></button></div></div></section>
     </main>
   </div>
@@ -599,6 +605,12 @@
       <p class="auth-foot">By continuing, you agree to use Cyvanta Academy for lawful learning and authorised security training only.</p>
     </section>
   </div>
+
+
+<style id="cyvanta-phase2-styles">
+.certificate-panel{max-width:760px;margin:28px 0;padding:26px;border:1px solid #29445d;background:#0e1727;border-radius:10px}.certificate-progress{display:flex;align-items:baseline;gap:12px}.certificate-progress strong{font-size:30px;color:#8bd0ff}.certificate-progress span{font:10px var(--mono);letter-spacing:1px;color:#8298b2}.certificate-panel .mini-track{margin:16px 0}.certificate-panel p{color:#9aabc0;line-height:1.7}.certificate-paper{max-width:900px;margin:24px auto;padding:56px 42px;text-align:center;background:#f6f2e8;color:#17263a;border:12px double #9bb8cc;box-shadow:0 18px 55px #0007}.certificate-paper h2{font:700 34px Georgia,serif;letter-spacing:1px;color:#173c5c}.certificate-paper .cert-name{font:700 30px Georgia,serif;border-bottom:1px solid #9bb8cc;padding:12px;margin:18px auto;max-width:620px}.certificate-paper p{color:#334a60}.certificate-paper .cert-code{font:11px monospace;color:#526b80;margin-top:24px}.lab-gate{position:fixed;inset:0;z-index:1000;background:#050a12eF;display:grid;place-items:center;padding:20px}.lab-gate[hidden]{display:none}.lab-gate-card{width:min(480px,100%);padding:28px;background:#101d2e;border:1px solid #315574;border-radius:12px;box-shadow:0 25px 90px #000b}.lab-gate-card h2{margin:10px 0;font-size:25px}.lab-gate-card p{color:#9db0c6;line-height:1.7}.lab-gate-time{font:700 38px var(--mono);color:#8bd0ff;margin:18px 0}.lab-gate-actions{display:flex;gap:10px;flex-wrap:wrap}.lab-gate-note{font-size:10px;color:#71869e!important}.lab-trial-banner{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 13px;margin:12px 0;border:1px solid #315574;background:#10243a;border-radius:7px;color:#9fc9e7;font:10px var(--mono)}
+@media print{body *{visibility:hidden!important}.certificate-paper,.certificate-paper *{visibility:visible!important}.certificate-paper{position:absolute;inset:0;margin:0;box-shadow:none}}
+</style>
 
   <script>
 const modules = [
@@ -641,8 +653,8 @@ const defaultAlerts = [
  {id:'CYV-2026-003',title:'Unusual outbound network connection',severity:'HIGH',source:'Firewall Analytics',host:'ENG-WS-09',user:'eng.user',ip:'10.20.8.44',time:'10:35:17',events:'TCP · destination port 4444',mitre:'T1041 · Exfiltration Over C2 Channel',summary:'A workstation initiated repeated outbound connections to an unfamiliar external address over an unusual port.',evidence:['10:35:17  src=10.20.8.44  dst=203.0.113.77:4444','10:35:22  bytes_out=184320  action=ALLOW','10:35:29  connection_count=14  interval=2s'],hint:'Review destination context, process-to-network mapping, volume, frequency and whether the traffic is authorised.',expected:'True Positive'}
 ];
 window.cyvantaCloudProgressReady=false;window.cyvantaCloudProgress=[];
-let state = loadState(); let instructorPreview = sessionStorage.getItem('cyvanta-instructor-preview') === 'on'; let alerts = [...defaultAlerts]; let selectedAlert = null; let alertFilter = 'ALL';
-function loadState(){try{const s=JSON.parse(localStorage.getItem('cyvanta-state'))||{};return {...s,completed:s.completed||[],scores:s.scores||[],investigated:s.investigated||[],premium:!!s.premium,investigationRecords:s.investigationRecords||{},isolatedEndpoints:s.isolatedEndpoints||[]}}catch{return {completed:[],scores:[],investigated:[],premium:false,investigationRecords:{},isolatedEndpoints:[]}}}
+let state = loadState(); let instructorPreview = false; let alerts = [...defaultAlerts]; let selectedAlert = null; let alertFilter = 'ALL';
+function loadState(){try{const s=JSON.parse(localStorage.getItem('cyvanta-state'))||{};return {...s,completed:s.completed||[],scores:s.scores||[],investigated:s.investigated||[],premium:false,investigationRecords:s.investigationRecords||{},isolatedEndpoints:s.isolatedEndpoints||[]}}catch{return {completed:[],scores:[],investigated:[],premium:false,investigationRecords:{},isolatedEndpoints:[]}}}
 function saveState(){localStorage.setItem('cyvanta-state',JSON.stringify(state));updateProgress()}
 // Cloud progress sync: only lesson completion and lesson quiz scores are stored here.
 // SOC Simulation Lab investigations remain in their existing local training store.
@@ -682,7 +694,7 @@ function saveCloudLessonProgress(lessonTitle,moduleIndex,options={}){
 }
 function updateProgress(){const done=state.completed.length;const total=modules.reduce((n,m)=>n+m.lessons.length,0);const pct=Math.round(done/total*100);document.getElementById('side-progress-text').textContent=pct+'%';document.getElementById('side-progress-bar').style.width=pct+'%';document.getElementById('side-progress-detail').textContent=done+' of '+total+' lessons completed';document.getElementById('home-progress').innerHTML=pct+'<span>%</span>';document.getElementById('home-progress-bar').style.width=pct+'%';document.getElementById('home-lessons').innerHTML=done+'<span class="stat-unit"> / '+total+'</span>';document.getElementById('home-investigations').textContent=state.investigated.length;const scoreValues=window.cyvantaCloudProgressReady?(window.cyvantaCloudProgress||[]).filter(r=>r.quiz_score!==null&&r.quiz_score!==undefined).map(r=>Number(r.quiz_score)).filter(Number.isFinite):state.scores;const score=scoreValues.length?Math.round(scoreValues.reduce((a,b)=>a+b,0)/scoreValues.length):null;document.getElementById('home-score').innerHTML=(score===null?'—':score)+'<span class="stat-unit"> / 100</span>';document.getElementById('module-one-progress').style.width=(state.completed.filter(x=>modules[0].lessons.includes(x)).length/modules[0].lessons.length*100)+'%';document.getElementById('module-one-progress-label').textContent=state.completed.filter(x=>modules[0].lessons.includes(x)).length+' of '+modules[0].lessons.length+' lessons complete'}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2600)}
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb-current').textContent=name==='home'?'OVERVIEW':name.toUpperCase();document.getElementById('sidebar').classList.remove('open');if(name==='learning'){renderModules();document.getElementById('lesson-panel').classList.add('hidden')}if(name==='lab')renderAlerts()}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb-current').textContent=name==='home'?'OVERVIEW':name.toUpperCase();document.getElementById('sidebar').classList.remove('open');if(name==='learning'){renderModules();document.getElementById('lesson-panel').classList.add('hidden')}if(name==='lab'){renderAlerts();handleLabEntry().catch(err=>{console.error(err);showLabGate('Sign in to start your free five-minute lab trial.');});}if(name==='certificate')renderCertificateProgress();}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('mobile-menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
 function renderModules(){const list=document.getElementById('module-list');list.innerHTML='';modules.forEach((m,i)=>{const locked=i>0&&!state.premium&&!instructorPreview;const done=m.lessons.filter(l=>state.completed.includes(l)).length;const el=document.createElement('article');el.className='module-card '+(locked?'locked':'unlocked')+(i>0&&instructorPreview?' preview-unlocked':'');el.innerHTML=`<div class="module-number">${String(i+1).padStart(2,'0')}</div><div class="module-meta"><h3>${m.title}</h3><p>${m.desc}</p></div><div class="module-side"><small>${done}/${m.lessons.length} LESSONS</small>${locked?'<span class="lock">⌑</span>':'<span class="open-arrow">→</span>'}</div>`;if(!locked)el.addEventListener('click',()=>openModule(i));else el.addEventListener('click',()=>toast('Unlock the full learning path to access this module.'));list.appendChild(el)})}
@@ -1160,7 +1172,7 @@ document.getElementById('scenario-report').addEventListener('click',exportScenar
 renderScenario();
 
 function updateClock(){document.getElementById('lab-clock').textContent=new Date().toLocaleTimeString('en-GB')}setInterval(updateClock,1000);updateClock();updateProgress();renderModules();
-const previewToggle=document.getElementById('instructor-preview-toggle');
+const previewToggle=document.getElementById('instructor-preview-toggle');if(previewToggle)previewToggle.hidden=true;
 function updateInstructorPreview(){
  if(previewToggle){previewToggle.setAttribute('aria-pressed',String(instructorPreview));previewToggle.innerHTML=instructorPreview?'Preview enabled <span>✓</span>':'Enable preview <span>↗</span>';}
  renderModules();
@@ -1234,13 +1246,13 @@ async function initCyvantaAuth(){
  });
  const {data:{session}}=await cyvantaSupabase.auth.getSession();
  updateAuthUI(session?.user||null);
- if(session?.user)await loadCloudLessonProgress(session.user);
+ if(session?.user){await loadCloudLessonProgress(session.user);await refreshCyvantaEntitlement().catch(()=>{});}
  cyvantaSupabase.auth.onAuthStateChange((event,session)=>{
   updateAuthUI(session?.user||null);
   if(event==='PASSWORD_RECOVERY'){openAuth('recovery');authMessage('Password recovery verified. Enter your new password below.');}
   // Defer network work outside the auth callback to avoid blocking Supabase auth internals.
-  if(event==='SIGNED_IN'&&session?.user)setTimeout(()=>loadCloudLessonProgress(session.user).catch(err=>console.error(err)),0);
-  if(event==='SIGNED_OUT'){cyvantaProgressSyncReady=false;window.cyvantaCloudProgressReady=false;window.cyvantaCloudProgress=[];updateProgress();}
+  if(event==='SIGNED_IN'&&session?.user)setTimeout(()=>{loadCloudLessonProgress(session.user).catch(err=>console.error(err));refreshCyvantaEntitlement().catch(err=>console.error(err));if(document.getElementById('page-lab')?.classList.contains('active'))handleLabEntry().catch(err=>showLabGate(err.message));},0);
+  if(event==='SIGNED_OUT'){cyvantaPaidAccess=false;state.premium=false;cyvantaProgressSyncReady=false;window.cyvantaCloudProgressReady=false;window.cyvantaCloudProgress=[];updateProgress();}
  });
 }
 
@@ -1287,6 +1299,79 @@ document.getElementById('auth-form')?.addEventListener('submit',async e=>{
  }catch(err){authMessage(err.message||'Authentication failed. Please try again.',true)}
  finally{submit.disabled=false}
 });
+
+// =========================================
+// CYVANTA PHASE 2 — SERVER-VERIFIED ACCESS
+// =========================================
+const CYVANTA_CHECKOUT_ENABLED = false; // Enable only after all paid lessons are published and Razorpay live/test flow is verified.
+let cyvantaPaidAccess = false;
+let cyvantaLabExpiry = null;
+let cyvantaLabTicker = null;
+function showLabGate(message='Your free five-minute trial has ended. Unlock all access to continue.'){
+ let gate=document.getElementById('lab-access-gate');
+ if(!gate){gate=document.createElement('div');gate.id='lab-access-gate';gate.className='lab-gate';gate.innerHTML=`<div class="lab-gate-card"><div class="eyebrow">CYVANTA RANGE / ACCESS</div><h2 id="lab-gate-title">Your lab trial</h2><div class="lab-gate-time" id="lab-gate-clock">05:00</div><p id="lab-gate-message"></p><div class="lab-gate-actions"><button class="btn btn-primary" id="lab-gate-unlock">Unlock all access · ₹499</button><button class="btn btn-quiet" id="lab-gate-close">Back to learning</button></div><p class="lab-gate-note">One five-minute trial per account. A successful ₹499 purchase includes unlimited lab access and Modules 02–12.</p></div>`;document.body.appendChild(gate);
+  document.getElementById('lab-gate-unlock').addEventListener('click',buyCyvantaAccess);
+  document.getElementById('lab-gate-close').addEventListener('click',()=>{gate.hidden=true;showPage('learning')});
+ }
+ gate.hidden=false;document.getElementById('lab-gate-message').textContent=message;document.getElementById('lab-gate-clock').textContent='05:00';
+}
+function hideLabGate(){const g=document.getElementById('lab-access-gate');if(g)g.hidden=true;}
+async function invokeCyvantaFunction(name,body={}){
+ if(!cyvantaSupabase||!cyvantaUser)throw new Error('Please sign in first.');
+ const {data,error}=await cyvantaSupabase.functions.invoke(name,{body});if(error)throw error;if(data?.error)throw new Error(data.error);return data;
+}
+async function refreshCyvantaEntitlement(){
+ if(!cyvantaSupabase||!cyvantaUser){cyvantaPaidAccess=false;state.premium=false;return false;}
+ const {data,error}=await cyvantaSupabase.from('cyvanta_entitlements').select('active').eq('user_id',cyvantaUser.id).maybeSingle();
+ if(error){console.warn('Entitlement lookup failed:',error.message);cyvantaPaidAccess=false;state.premium=false;return false;}
+ cyvantaPaidAccess=!!data?.active;state.premium=cyvantaPaidAccess;renderModules();return cyvantaPaidAccess;
+}
+async function handleLabEntry(){
+ if(!cyvantaUser){showLabGate('Sign in to start your free five-minute lab trial.');openAuth('login');return;}
+ await refreshCyvantaEntitlement();
+ if(cyvantaPaidAccess){hideLabGate();return;}
+ const access=await invokeCyvantaFunction('lab-access',{});
+ if(!access.allowed){showLabGate('Your one-time five-minute trial has ended. Unlock all access for unlimited lab use.');return;}
+ hideLabGate();cyvantaLabExpiry=access.expires_at;
+ let banner=document.getElementById('lab-trial-banner');if(!banner){banner=document.createElement('div');banner.id='lab-trial-banner';banner.className='lab-trial-banner';document.querySelector('#page-lab .lab-toolbar')?.after(banner);}
+ if(access.paid){banner.textContent='UNLIMITED LAB ACCESS · ALL ACCESS ACTIVE';return;}
+ if(cyvantaLabTicker)clearInterval(cyvantaLabTicker);
+ const tick=()=>{const left=Math.max(0,Math.ceil((new Date(cyvantaLabExpiry).getTime()-Date.now())/1000));banner.innerHTML=`<span>FREE TRIAL · TIME REMAINING</span><strong>${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}</strong>`;if(left<=0){clearInterval(cyvantaLabTicker);showLabGate('Your five-minute free trial has ended. Unlock all access to continue.');}};
+ tick();cyvantaLabTicker=setInterval(tick,1000);
+}
+async function loadRazorpaySdk(){if(window.Razorpay)return;await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=resolve;s.onerror=()=>reject(new Error('Razorpay Checkout could not load.'));document.head.appendChild(s);});}
+async function buyCyvantaAccess(){
+ try{
+  if(!CYVANTA_CHECKOUT_ENABLED&&!cyvantaPaidAccess){toast('Checkout will open when the full 130-lesson learning path is published and Razorpay is configured.');return;}
+  if(!cyvantaUser){openAuth('login');toast('Sign in before purchasing.');return;}
+  await refreshCyvantaEntitlement();if(cyvantaPaidAccess){toast('All access is already active.');hideLabGate();return;}
+  const order=await invokeCyvantaFunction('create-order',{});if(order.already_unlocked){cyvantaPaidAccess=true;state.premium=true;renderModules();hideLabGate();return;}
+  await loadRazorpaySdk();
+  const checkout=new Razorpay({key:order.key_id,amount:order.amount,currency:order.currency,name:order.name,description:order.description,order_id:order.order_id,prefill:order.prefill,theme:{color:'#278bcf'},handler:async response=>{
+   try{await invokeCyvantaFunction('verify-payment',response);await refreshCyvantaEntitlement();toast('Payment verified. All access is now active.');hideLabGate();renderModules();}
+   catch(err){toast('Payment was received but verification needs attention: '+err.message);}
+  },modal:{ondismiss:()=>toast('Checkout closed. No access was changed.')}});
+  checkout.open();
+ }catch(err){toast(err.message||'Unable to start checkout.');console.error('Cyvanta checkout:',err);}
+}
+document.getElementById('unlock-button')?.addEventListener('click',buyCyvantaAccess);
+async function renderCertificateProgress(){
+ const count=state.completed.length;const el=document.getElementById('certificate-progress-count');if(el)el.textContent=`${count} / 130`;
+ const bar=document.getElementById('certificate-progress-bar');if(bar)bar.style.width=Math.min(100,count/130*100)+'%';
+ const copy=document.getElementById('certificate-eligibility-copy');if(copy)copy.textContent=count>=130?'All lessons appear complete. Your quiz average will be verified securely before issue.':`${130-count} lessons remaining. Complete the full learning path to request your certificate.`;
+}
+function renderIssuedCertificate(cert){
+ const result=document.getElementById('certificate-result');if(!result)return;
+ const issued=new Date(cert.issued_at||Date.now()).toLocaleDateString('en-IN',{year:'numeric',month:'long',day:'numeric'});
+ result.innerHTML=`<div class="certificate-paper"><div style="font:11px var(--mono);letter-spacing:4px;color:#47779a">CYVANTA ACADEMY</div><h2>CERTIFICATE OF COMPLETION</h2><p>This certificate is proudly presented to</p><div class="cert-name">${String(cert.learner_name).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</div><p>for successfully completing the <b>${cert.course_name}</b> learning path.</p><p>${cert.lessons_completed} of ${cert.total_lessons} lessons completed · Average quiz score ${Number(cert.average_quiz_score).toFixed(1)}%</p><p>Issued ${issued}</p><div class="cert-code">CERTIFICATE NO. ${cert.certificate_number}<br>VERIFICATION CODE ${cert.verification_code}</div></div><button class="btn btn-primary" id="print-certificate">Print / Save as PDF</button>`;
+ document.getElementById('print-certificate').addEventListener('click',()=>window.print());
+}
+document.getElementById('certificate-request')?.addEventListener('click',async()=>{
+ const result=document.getElementById('certificate-result');if(!cyvantaUser){openAuth('login');if(result)result.textContent='Sign in to verify your progress.';return;}
+ try{const data=await invokeCyvantaFunction('issue-certificate',{});if(data.certificate)renderIssuedCertificate(data.certificate);else if(result)result.textContent=`Not eligible yet: ${data.completed_lessons||0}/${data.total_lessons||130} lessons completed. Average quiz score: ${data.average_quiz_score||0}%; required: 70%.`;}
+ catch(err){if(result)result.textContent=err.message||'Certificate eligibility could not be checked.';}
+});
+
 initCyvantaAuth().catch(err=>{console.error('Supabase authentication initialization failed:',err);});
 
   </script>
