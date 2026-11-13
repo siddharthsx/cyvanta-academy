@@ -320,6 +320,7 @@
 @media(max-width:760px){.editorial-section{padding:20px 0 22px!important}.editorial-lead-paragraph{font-size:14px!important}}
 
 
+.info-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:9px 13px;border:1px solid #29445d;border-radius:7px;background:#10243a;color:#a9dfff;font:600 12px var(--mono);letter-spacing:.3px;cursor:pointer;transition:background .18s,border-color .18s}.info-back:hover{background:#15314b;border-color:#398dbb}.info-back:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .info-page{padding:42px 5vw 70px!important;overflow-y:auto}.info-wrap{max-width:900px;margin:0 auto;color:var(--text);font-size:14px;line-height:1.8}.info-wrap h1{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-1.5px;margin:16px 0 18px}.info-wrap h1 span{color:var(--blue)}.info-lead{font-size:17px;color:#b9c9dc;max-width:760px;line-height:1.8;margin-bottom:32px}.info-wrap h2{font-size:19px;color:#eaf4ff;margin:30px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}.info-wrap p,.info-wrap li{color:#b2c2d5}.info-wrap ul{padding-left:22px}.info-wrap li{margin:7px 0}.info-note{padding:16px 18px;background:#10243a;border-left:3px solid var(--blue);border-radius:5px;margin:24px 0}.info-price{display:grid;grid-template-columns:minmax(180px,.7fr) 1.3fr;gap:25px;background:#0e1b2c;border:1px solid #29445d;border-radius:12px;padding:25px;margin:28px 0}.info-price>div{display:flex;flex-direction:column;gap:8px}.info-price small{font:10px var(--mono);letter-spacing:1.2px;color:#8fcfff}.info-price strong{font-size:48px;color:#fff}.info-price span{color:#9eb2c9;font-size:12px}.footer-links{display:flex;flex-wrap:wrap;gap:12px}.footer-links button{background:none;border:0;color:#8fa8c0;font:inherit;font-size:10px;cursor:pointer;padding:0}.footer-links button:hover{color:#70caff}@media(max-width:650px){.info-page{padding:28px 18px 55px!important}.info-price{grid-template-columns:1fr}.footer{height:auto;flex-wrap:wrap;gap:12px;padding:18px}}
 
 /* Homepage learner reviews */
@@ -609,7 +610,7 @@
       <section class="page" id="page-interview"><div class="page-intro"><div class="eyebrow">INTERVIEW ARENA</div><h1>Prepare to explain <span>your thinking.</span></h1><p>Interview practice and question banks are part of the next release. For now, use the learning path's interview checkpoints.</p><div class="coming-card"><span class="coming-icon">◈</span><h2>Interview arena is being built.</h2><p>We'll add technical questions, scenario-based rounds, model answers and timed practice.</p><button class="btn btn-primary" data-page="learning">Explore lessons <span>→</span></button></div></div></section>
     
       <section class="page info-page" id="page-about">
-        <div class="info-wrap"><div class="eyebrow">ABOUT CYVANTA</div><h1>Practical security learning.<br><span>Built around real SOC work.</span></h1>
+        <div class="info-wrap"><button class="info-back" type="button" onclick="goBack()" aria-label="Go back to previous page">← Back</button><div class="eyebrow">ABOUT CYVANTA</div><h1>Practical security learning.<br><span>Built around real SOC work.</span></h1>
         <p class="info-lead">Cyvanta Academy is an online learning platform focused on helping learners understand cybersecurity and develop practical Security Operations Center (SOC) skills.</p>
         <h2>What you'll learn</h2><p>The learning path is designed to move from foundational concepts towards security monitoring, alert triage, endpoint investigation, threat intelligence and incident response. Lessons combine explanations, examples and practice activities.</p>
         <h2>Who it's for</h2><p>Beginners exploring cybersecurity, students preparing for entry-level security roles, and early-career analysts strengthening their investigation skills.</p>
@@ -617,21 +618,21 @@
         <p class="info-note"><strong>Important:</strong> Course completion or a certificate does not guarantee employment, certification by an external body, or a particular career outcome.</p>
       </div></section>
       <section class="page info-page" id="page-contact">
-        <div class="info-wrap"><div class="eyebrow">CONTACT & SUPPORT</div><h1>We're here to <span>help.</span></h1>
+        <div class="info-wrap"><button class="info-back" type="button" onclick="goBack()" aria-label="Go back to previous page">← Back</button><div class="eyebrow">CONTACT & SUPPORT</div><h1>We're here to <span>help.</span></h1>
         <p class="info-lead">For questions about course access, payments, account issues, certificates or the SOC Simulation Lab, contact the Cyvanta Academy support team.</p>
         <div class="info-note"><strong>Email support</strong><p><a href="mailto:siddharths0459@gmail.com">siddharths0459@gmail.com</a></p><p>For questions about course access, payments, account issues, certificates or the SOC Simulation Lab, email us at this address.</p></div>
         <h2>When contacting support</h2><p>Please include the email address registered with your Cyvanta Academy account, the order/payment reference if applicable, and a short description of the issue. Never send passwords, card details, UPI PINs or OTPs.</p>
         <p>We aim to acknowledge support requests within 2 business days. Resolution time may vary depending on the issue and any third-party payment provider involved.</p>
       </div></section>
       <section class="page info-page" id="page-pricing">
-        <div class="info-wrap"><div class="eyebrow">COURSE PRICING</div><h1>One clear price.<br><span>Learn at your pace.</span></h1>
+        <div class="info-wrap"><button class="info-back" type="button" onclick="goBack()" aria-label="Go back to previous page">← Back</button><div class="eyebrow">COURSE PRICING</div><h1>One clear price.<br><span>Learn at your pace.</span></h1>
         <div class="info-price"><div><small>CYVANTA ACADEMY · FULL ACCESS</small><strong data-current-price>₹499</strong><span class="old-price" data-regular-price>₹999</span><span class="price-saving" data-discount>50% OFF</span><span>One-time payment · INR</span></div><ul><li>Access to the premium learning path (Modules 02–12)</li><li>Practical exercises and assessments included with published lessons</li><li>Progress tracking and certificate eligibility, subject to course requirements</li><li>Access to the SOC Simulation Lab subject to its published usage limits</li></ul></div>
         <h2>Payment and access</h2><p>Payments are processed by Razorpay. Cyvanta Academy does not store your full card, UPI or net-banking credentials. Access is enabled after the payment is verified by our server and associated with your account.</p>
         <p>The current displayed price is shown above and may be changed by Cyvanta Academy. The final amount and payment method options are shown before you confirm payment. The final amount and payment method options are shown before you confirm payment.</p>
         <p class="info-note"><strong>Availability note:</strong> Only content that is published and enabled in the platform is available to learners. Review the course contents before purchasing.</p>
       </div></section>
       <section class="page info-page" id="page-terms">
-        <div class="info-wrap"><div class="eyebrow">LEGAL</div><h1>Terms & <span>Conditions.</span></h1>
+        <div class="info-wrap"><button class="info-back" type="button" onclick="goBack()" aria-label="Go back to previous page">← Back</button><div class="eyebrow">LEGAL</div><h1>Terms & <span>Conditions.</span></h1>
         <p class="info-lead">By creating an account, purchasing access or using Cyvanta Academy, you agree to these terms.</p>
         <h2>1. Account responsibilities</h2><p>Provide accurate account information, keep your login credentials secure and notify us if you suspect unauthorized access. You are responsible for activity carried out through your account.</p>
         <h2>2. Course access and licence</h2><p>After successful payment verification, the purchase grants a personal, non-transferable right to access the course content made available under the purchased plan. You may not resell, share, redistribute, scrape or publicly reproduce course materials.</p>
@@ -643,7 +644,7 @@
         <h2>8. Contact and updates</h2><p>These terms may be updated when the service changes. The latest version will be published on this page. Add the operator's legal name and support contact before launch.</p>
       </div></section>
       <section class="page info-page" id="page-privacy">
-        <div class="info-wrap"><div class="eyebrow">LEGAL</div><h1>Privacy <span>Policy.</span></h1>
+        <div class="info-wrap"><button class="info-back" type="button" onclick="goBack()" aria-label="Go back to previous page">← Back</button><div class="eyebrow">LEGAL</div><h1>Privacy <span>Policy.</span></h1>
         <p class="info-lead">This policy explains the information Cyvanta Academy may process when you use the website, create an account or purchase a course.</p>
         <h2>Information we process</h2><p>Account information such as your name and email address; learning activity such as lesson progress and assessment results; and transaction references and payment status needed to confirm purchases and provide support. Payment credentials are handled by the payment provider and are not stored by Cyvanta Academy.</p>
         <h2>How information is used</h2><ul><li>Create and manage learner accounts.</li><li>Provide course access, track progress and determine certificate eligibility.</li><li>Verify payments, prevent fraud and maintain transaction records.</li><li>Respond to support requests and maintain platform security.</li></ul>
@@ -654,7 +655,7 @@
         <p class="info-note"><strong>Before publication:</strong> Confirm the legal operator identity, support email, data-retention practices and applicable jurisdiction, then have this policy reviewed for your actual business setup.</p>
       </div></section>
       <section class="page info-page" id="page-refunds">
-        <div class="info-wrap"><div class="eyebrow">PURCHASE POLICY</div><h1>Refund & <span>Cancellation.</span></h1>
+        <div class="info-wrap"><button class="info-back" type="button" onclick="goBack()" aria-label="Go back to previous page">← Back</button><div class="eyebrow">PURCHASE POLICY</div><h1>Refund & <span>Cancellation.</span></h1>
         <p class="info-lead">We want learners to understand the purchase before paying. Please review the course description and access details before completing checkout.</p>
         <h2>Payment not completed or access not received</h2><p>If money is debited but the order is shown as failed, or payment is successful but course access is not enabled, contact support with your registered email and Razorpay payment/order reference. We will investigate and arrange a refund or access correction as appropriate.</p>
         <h2>Duplicate payments</h2><p>If you are charged more than once for the same purchase, the duplicate transaction will be reviewed and, once confirmed, the duplicate amount will be refunded to the original payment method.</p>
@@ -732,9 +733,32 @@ const defaultAlerts = [
  {id:'CYV-2026-003',title:'Unusual outbound network connection',severity:'HIGH',source:'Firewall Analytics',host:'ENG-WS-09',user:'eng.user',ip:'10.20.8.44',time:'10:35:17',events:'TCP · destination port 4444',mitre:'T1041 · Exfiltration Over C2 Channel',summary:'A workstation initiated repeated outbound connections to an unfamiliar external address over an unusual port.',evidence:['10:35:17  src=10.20.8.44  dst=203.0.113.77:4444','10:35:22  bytes_out=184320  action=ALLOW','10:35:29  connection_count=14  interval=2s'],hint:'Review destination context, process-to-network mapping, volume, frequency and whether the traffic is authorised.',expected:'True Positive'}
 ];
 window.cyvantaCloudProgressReady=false;window.cyvantaCloudProgress=[];
-let state = loadState(); let instructorPreview = false; let alerts = [...defaultAlerts]; let selectedAlert = null; let alertFilter = 'ALL';
-function loadState(){try{const s=JSON.parse(localStorage.getItem('cyvanta-state'))||{};return {...s,completed:s.completed||[],scores:s.scores||[],investigated:s.investigated||[],premium:false,investigationRecords:s.investigationRecords||{},isolatedEndpoints:s.isolatedEndpoints||[]}}catch{return {completed:[],scores:[],investigated:[],premium:false,investigationRecords:{},isolatedEndpoints:[]}}}
-function saveState(){localStorage.setItem('cyvanta-state',JSON.stringify(state));updateProgress()}
+// Progress is isolated by authenticated account. Guest visitors always start with a clean state.
+let cyvantaStateOwner = null;
+let state = loadState();
+try{localStorage.removeItem('cyvanta-state')}catch{} // Discard the old shared guest state; it cannot safely belong to a specific learner.
+let instructorPreview = false; let alerts = [...defaultAlerts]; let selectedAlert = null; let alertFilter = 'ALL';
+function emptyCyvantaState(){return {completed:[],scores:[],investigated:[],premium:false,investigationRecords:{},isolatedEndpoints:[]}}
+function loadState(ownerId=null){
+ if(!ownerId)return emptyCyvantaState();
+ try{
+  const s=JSON.parse(localStorage.getItem('cyvanta-state:'+ownerId))||{};
+  return {...emptyCyvantaState(),...s,completed:Array.isArray(s.completed)?s.completed:[],scores:Array.isArray(s.scores)?s.scores:[],investigated:Array.isArray(s.investigated)?s.investigated:[],premium:false,investigationRecords:s.investigationRecords||{},isolatedEndpoints:Array.isArray(s.isolatedEndpoints)?s.isolatedEndpoints:[]};
+ }catch{return emptyCyvantaState()}
+}
+function switchCyvantaStateOwner(ownerId=null){
+ cyvantaStateOwner=ownerId||null;
+ state=loadState(cyvantaStateOwner);
+ window.cyvantaCloudProgressReady=false;window.cyvantaCloudProgress=[];
+ updateProgress();renderModules();
+}
+function saveState(){
+ if(cyvantaStateOwner){
+  try{localStorage.setItem('cyvanta-state:'+cyvantaStateOwner,JSON.stringify(state));}
+  catch(error){console.warn('Account-specific local progress could not be saved.',error);}
+ }
+ updateProgress();
+}
 // Cloud progress sync: only lesson completion and lesson quiz scores are stored here.
 // SOC Simulation Lab investigations remain in their existing local training store.
 function cyvantaSlug(value){return String(value||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,90)||'lesson'}
@@ -773,7 +797,9 @@ function saveCloudLessonProgress(lessonTitle,moduleIndex,options={}){
 }
 function updateProgress(){const done=state.completed.length;const total=modules.reduce((n,m)=>n+m.lessons.length,0);const pct=Math.round(done/total*100);document.getElementById('side-progress-text').textContent=pct+'%';document.getElementById('side-progress-bar').style.width=pct+'%';document.getElementById('side-progress-detail').textContent=done+' of '+total+' lessons completed';document.getElementById('home-progress').innerHTML=pct+'<span>%</span>';document.getElementById('home-progress-bar').style.width=pct+'%';document.getElementById('home-lessons').innerHTML=done+'<span class="stat-unit"> / '+total+'</span>';document.getElementById('home-investigations').textContent=state.investigated.length;const scoreValues=window.cyvantaCloudProgressReady?(window.cyvantaCloudProgress||[]).filter(r=>r.quiz_score!==null&&r.quiz_score!==undefined).map(r=>Number(r.quiz_score)).filter(Number.isFinite):state.scores;const score=scoreValues.length?Math.round(scoreValues.reduce((a,b)=>a+b,0)/scoreValues.length):null;document.getElementById('home-score').innerHTML=(score===null?'—':score)+'<span class="stat-unit"> / 100</span>';document.getElementById('module-one-progress').style.width=(state.completed.filter(x=>modules[0].lessons.includes(x)).length/modules[0].lessons.length*100)+'%';document.getElementById('module-one-progress-label').textContent=state.completed.filter(x=>modules[0].lessons.includes(x)).length+' of '+modules[0].lessons.length+' lessons complete'}
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2600)}
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb-current').textContent=name==='home'?'OVERVIEW':name.toUpperCase();document.getElementById('sidebar').classList.remove('open');if(name==='learning'){renderModules();document.getElementById('lesson-panel').classList.add('hidden')}if(name==='lab'){renderAlerts();handleLabEntry().catch(err=>{console.error(err);showLabGate('Sign in to start your free five-minute lab trial.');});}if(name==='certificate')renderCertificateProgress();}
+let pageHistory=[];
+function showPage(name,remember=true){const active=document.querySelector('.page.active');const current=active?active.id.replace('page-',''):null;if(remember&&current&&current!==name){pageHistory.push(current);if(pageHistory.length>30)pageHistory.shift()}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb-current').textContent=name==='home'?'OVERVIEW':name.toUpperCase();document.getElementById('sidebar').classList.remove('open');if(name==='learning'){renderModules();document.getElementById('lesson-panel').classList.add('hidden')}if(name==='lab'){renderAlerts();handleLabEntry().catch(err=>{console.error(err);showLabGate('Sign in to start your free five-minute lab trial.');});}if(name==='certificate')renderCertificateProgress();}
+function goBack(){const previous=pageHistory.pop()||'home';showPage(previous,false)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('mobile-menu').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
 function renderModules(){const list=document.getElementById('module-list');list.innerHTML='';modules.forEach((m,i)=>{const locked=i>0&&!state.premium&&!instructorPreview;const done=m.lessons.filter(l=>state.completed.includes(l)).length;const el=document.createElement('article');el.className='module-card '+(locked?'locked':'unlocked')+(i>0&&instructorPreview?' preview-unlocked':'');el.innerHTML=`<div class="module-number">${String(i+1).padStart(2,'0')}</div><div class="module-meta"><h3>${m.title}</h3><p>${m.desc}</p></div><div class="module-side"><small>${done}/${m.lessons.length} LESSONS</small>${locked?'<span class="lock">⌑</span>':'<span class="open-arrow">→</span>'}</div>`;if(!locked)el.addEventListener('click',()=>openModule(i));else el.addEventListener('click',()=>toast('Unlock the full learning path to access this module.'));list.appendChild(el)})}
@@ -1307,7 +1333,10 @@ function setAuthMode(mode){
  clearAuthMessage();
 }
 function updateAuthUI(user){
- cyvantaUser=user||null;
+ const nextUser=user||null;
+ const previousId=cyvantaStateOwner;
+ cyvantaUser=nextUser;
+ if((nextUser?.id||null)!==previousId)switchCyvantaStateOwner(nextUser?.id||null);
  const email=user?.email||'';
  const name=user?.user_metadata?.full_name||user?.user_metadata?.name||email.split('@')[0]||'Guest learner';
  const initials=name.split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'SA';
@@ -1316,7 +1345,7 @@ function updateAuthUI(user){
  const avatar=document.getElementById('top-avatar');if(avatar)avatar.textContent=initials;
  const sideAvatar=document.getElementById('profile-avatar');if(sideAvatar)sideAvatar.textContent=initials;
  const profileName=document.getElementById('profile-name');if(profileName)profileName.textContent=user?name:'Guest learner';
- const profileEmail=document.getElementById('profile-email');if(profileEmail)profileEmail.textContent=user?email:'Progress saved on this device';
+ const profileEmail=document.getElementById('profile-email');if(profileEmail)profileEmail.textContent=user?email:'Sign in to save your progress';
  document.getElementById('profile-mini')?.classList.toggle('signed-in',!!user);
 }
 async function loadCyvantaPricing(){
@@ -1507,4 +1536,9 @@ initCyvantaAuth().catch(err=>{console.error('Supabase authentication initializat
 #page-learning .lesson-foundation{background:transparent!important;box-shadow:none!important;}
 #page-learning .foundation-note{background:transparent!important;border-radius:0!important;}
 @media(max-width:760px){#page-learning .lesson-hero-figure img{aspect-ratio:16/9;max-height:260px;}}
+
+/* Editorial image cleanup: keep the dark technical article layout and CSS/SVG-style explainers,
+   but remove decorative lesson artwork and image placeholders for a consistent reading experience. */
+img, picture, video { display: none !important; }
+figure:has(img), figure:has(picture) { display: none !important; }
 </style>
