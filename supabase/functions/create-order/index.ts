@@ -22,5 +22,5 @@ Deno.serve(async (req) => {
   if (!r.ok) return json({ error: "Could not create a payment order.", detail: order.error?.description || "Razorpay order request failed" }, 502);
   const { error: insertError } = await admin.from("cyvanta_orders").insert({ user_id: user.id, razorpay_order_id: order.id, amount_paise: amountPaise, currency: "INR", status: "created" });
   if (insertError) return json({ error: "Could not save the payment order." }, 500);
-  return json({ key_id: keyId, order_id: order.id, amount: order.amount, currency: order.currency, name: "Cyvanta Academy", description: "All learning modules + unlimited SOC Simulation Lab", prefill: { name: user.user_metadata?.full_name || "", email: user.email || "" } });
+  return json({ key_id: keyId, order_id: order.id, amount: order.amount, currency: order.currency, name: "Cyvanta Academy", description: "Cyvanta Academy premium learning path and SOC Simulation Lab access", prefill: { name: user.user_metadata?.full_name || "", email: user.email || "" } });
 });
