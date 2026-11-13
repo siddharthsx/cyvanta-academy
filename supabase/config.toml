@@ -1,0 +1,13 @@
+project_id = "hookefjihmdkiudvczyu"
+
+[functions.create-order]
+verify_jwt = true
+
+[functions.verify-payment]
+verify_jwt = true
+
+[functions.lab-access]
+verify_jwt = true
+
+[functions.issue-certificate]
+verify_jwt = true
