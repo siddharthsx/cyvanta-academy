@@ -54,3 +54,12 @@ The existing `lesson_progress` table must include `user_id`, `module_slug`, `les
 - Use Razorpay webhooks as an additional reconciliation path for payment captured/refunded events. Signature verification for webhooks must use a separate `RAZORPAY_WEBHOOK_SECRET`.
 - Add refund and support workflows; handle chargebacks and account deletion.
 - Complete a full browser QA pass on desktop and mobile.
+
+## Retry-safe payment finalization (required before checkout testing)
+1. In Supabase → SQL Editor, run `supabase/migrations/202611130005_retryable_payment_finalization.sql`.
+2. Confirm the SQL editor reports success. This creates `cyvanta_finalize_payment`, a service-role-only database function that updates the order and grants the entitlement in one transaction.
+3. From the project folder, deploy the updated verifier:
+   `npx.cmd supabase functions deploy verify-payment`
+4. The updated verifier re-checks the captured payment with Razorpay on every attempt and calls the atomic database function. If access activation fails, the order/entitlement transaction rolls back and the learner can retry verification without paying again.
+5. The checkout page now retains the Razorpay callback response in memory and displays a **Retry payment verification** action if the first verification attempt fails. It does not initiate a second charge.
+6. Keep `CYVANTA_CHECKOUT_ENABLED` set to `false` until the full course is published and the end-to-end test plan is completed. Deployment alone is not proof that payment checkout is ready for customers.

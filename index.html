@@ -1508,8 +1508,17 @@ async function buyCyvantaAccess(){
   const order=await invokeCyvantaFunction('create-order',{});if(order.already_unlocked){cyvantaPaidAccess=true;state.premium=true;renderModules();hideLabGate();return;}
   await loadRazorpaySdk();
   const checkout=new Razorpay({key:order.key_id,amount:order.amount,currency:order.currency,name:order.name,description:order.description,order_id:order.order_id,prefill:order.prefill,theme:{color:'#278bcf'},handler:async response=>{
-   try{await invokeCyvantaFunction('verify-payment',response);await refreshCyvantaEntitlement();toast('Payment verified. All access is now active.');hideLabGate();renderModules();}
-   catch(err){toast('Payment was received but verification needs attention: '+err.message);}
+   try{await invokeCyvantaFunction('verify-payment',response);await refreshCyvantaEntitlement();document.getElementById('cyvanta-payment-retry')?.remove();toast('Payment verified. All access is now active.');hideLabGate();renderModules();}
+   catch(err){
+    toast('Do not pay again. Your payment verification can be retried.');
+    let recovery=document.getElementById('cyvanta-payment-retry');
+    if(!recovery){recovery=document.createElement('section');recovery.id='cyvanta-payment-retry';recovery.setAttribute('role','status');recovery.style.cssText='position:fixed;z-index:99999;left:50%;bottom:24px;transform:translateX(-50%);width:min(560px,calc(100% - 32px));padding:20px;border:1px solid rgba(80,180,230,.45);border-radius:16px;background:#101d2b;color:#eaf4ff;box-shadow:0 18px 60px rgba(0,0,0,.45)';recovery.innerHTML='<strong style="display:block;margin-bottom:8px">Payment received — access confirmation pending</strong><p style="margin:0 0 14px;color:#b8c9d9">Do not make another payment. Retry the secure verification using the same Razorpay payment reference.</p><button type="button" class="btn btn-primary" id="cyvanta-payment-retry-button">Retry payment verification</button><button type="button" class="btn btn-quiet" id="cyvanta-payment-retry-close" style="margin-left:8px">Close</button>';document.body.appendChild(recovery);
+     document.getElementById('cyvanta-payment-retry-close').addEventListener('click',()=>recovery.remove());
+    }
+    const retryButton=document.getElementById('cyvanta-payment-retry-button');
+    retryButton.disabled=false;retryButton.textContent='Retry payment verification';
+    retryButton.onclick=async()=>{retryButton.disabled=true;retryButton.textContent='Verifying…';try{await invokeCyvantaFunction('verify-payment',response);await refreshCyvantaEntitlement();recovery.remove();toast('Payment verified. All access is now active.');hideLabGate();renderModules();}catch(retryError){retryButton.disabled=false;retryButton.textContent='Retry payment verification';toast('Verification is still pending. Please retry; do not pay again.');console.error('Cyvanta payment retry:',retryError);}};
+   }
   },modal:{ondismiss:()=>toast('Checkout closed. No access was changed.')}});
   checkout.open();
  }catch(err){toast(err.message||'Unable to start checkout.');console.error('Cyvanta checkout:',err);}
