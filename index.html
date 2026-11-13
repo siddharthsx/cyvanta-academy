@@ -319,6 +319,18 @@
 .editorial-section-label{margin:14px 0 0 0!important;padding-left:10px;border-left:2px solid #398dbb;color:#77bfe7;font:9px var(--mono);letter-spacing:1.4px}
 @media(max-width:760px){.editorial-section{padding:20px 0 22px!important}.editorial-lead-paragraph{font-size:14px!important}}
 
+
+.info-page{padding:42px 5vw 70px!important;overflow-y:auto}.info-wrap{max-width:900px;margin:0 auto;color:var(--text);font-size:14px;line-height:1.8}.info-wrap h1{font-size:clamp(32px,5vw,52px);line-height:1.12;letter-spacing:-1.5px;margin:16px 0 18px}.info-wrap h1 span{color:var(--blue)}.info-lead{font-size:17px;color:#b9c9dc;max-width:760px;line-height:1.8;margin-bottom:32px}.info-wrap h2{font-size:19px;color:#eaf4ff;margin:30px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}.info-wrap p,.info-wrap li{color:#b2c2d5}.info-wrap ul{padding-left:22px}.info-wrap li{margin:7px 0}.info-note{padding:16px 18px;background:#10243a;border-left:3px solid var(--blue);border-radius:5px;margin:24px 0}.info-price{display:grid;grid-template-columns:minmax(180px,.7fr) 1.3fr;gap:25px;background:#0e1b2c;border:1px solid #29445d;border-radius:12px;padding:25px;margin:28px 0}.info-price>div{display:flex;flex-direction:column;gap:8px}.info-price small{font:10px var(--mono);letter-spacing:1.2px;color:#8fcfff}.info-price strong{font-size:48px;color:#fff}.info-price span{color:#9eb2c9;font-size:12px}.footer-links{display:flex;flex-wrap:wrap;gap:12px}.footer-links button{background:none;border:0;color:#8fa8c0;font:inherit;font-size:10px;cursor:pointer;padding:0}.footer-links button:hover{color:#70caff}@media(max-width:650px){.info-page{padding:28px 18px 55px!important}.info-price{grid-template-columns:1fr}.footer{height:auto;flex-wrap:wrap;gap:12px;padding:18px}}
+
+/* Homepage learner reviews */
+.reviews-section{margin:38px 0 22px;padding:28px;border:1px solid #20364e;border-radius:12px;background:linear-gradient(145deg,#0d1b2c,#0b1422)}
+.reviews-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:20px}.reviews-head h2{font-size:23px;margin:8px 0 6px}.reviews-head p{margin:0;color:#91a4ba;font-size:12px;line-height:1.7;max-width:580px}
+.review-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.review-card{padding:17px;background:#101e30;border:1px solid #263d56;border-radius:9px;min-width:0}.review-stars{color:#f2bd62;letter-spacing:2px;font-size:13px}.review-card blockquote{margin:11px 0 14px;color:#c2d0df;font-size:12px;line-height:1.8}.review-author{display:flex;align-items:center;gap:9px}.review-avatar{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#1a3a56;color:#9bd7ff;font-size:10px;font-weight:800}.review-author strong,.review-author small{display:block}.review-author strong{font-size:11px}.review-author small{font-size:9px;color:#8298af;margin-top:3px}.sample-label{display:inline-block;margin-top:12px;padding:4px 7px;border:1px solid #765b32;border-radius:4px;background:#302718;color:#f0c77c;font:8px var(--mono);letter-spacing:.5px}
+.review-form-wrap{margin-top:22px;padding-top:20px;border-top:1px solid #26394f}.review-form-wrap h3{margin:0 0 6px;font-size:15px}.review-form-wrap>p{font-size:11px;color:#91a4ba;margin:0 0 15px;line-height:1.7}.review-form{display:grid;grid-template-columns:1fr 180px;gap:10px}.review-form input,.review-form select,.review-form textarea{width:100%;background:#091522;border:1px solid #2a4057;border-radius:6px;color:#e6eef8;padding:11px;font:11px var(--font)}.review-form textarea{grid-column:1/-1;min-height:90px;resize:vertical}.review-form button{justify-self:start}.review-status{font-size:10px;color:#8ed8b5;margin-top:10px;min-height:15px}.review-note{font-size:9px!important;color:#71869d!important;margin-top:10px!important}
+.price-line .old-price,.info-price .old-price{color:#8192a8;text-decoration:line-through;font-size:.72em;margin-left:8px;font-weight:500}.price-saving{color:#72d6a7;font-size:10px;margin-left:8px;font-weight:700}
+@media(max-width:850px){.review-grid{grid-template-columns:1fr 1fr}.reviews-section{padding:20px}}
+@media(max-width:560px){.review-grid{grid-template-columns:1fr}.reviews-head{display:block}.review-form{grid-template-columns:1fr}.review-form textarea{grid-column:auto}}
+
 </style>
 
 <style id="cyvanta-gfg-dark-article-layout">
@@ -516,13 +528,25 @@
         <div class="continue-card"><div class="module-art"><div class="art-ring"></div><span>01</span><small>FOUNDATIONS</small></div><div class="continue-info"><div class="tag-row"><span class="pill pill-free">FREE MODULE</span><span class="muted-label">BEGINNER · 7 LESSONS</span></div><h3>Cybersecurity Fundamentals</h3><p>Understand the security landscape, core concepts and how a SOC protects an organisation.</p><div class="continue-progress"><div class="progress-track"><i id="module-one-progress"></i></div><small id="module-one-progress-label">0 of 7 lessons complete</small></div></div><button class="btn btn-primary continue-button" data-page="learning">Open module <span>→</span></button></div>
         <div class="section-heading lab-heading"><div><div class="eyebrow">LEARN BY DOING</div><h2>Step inside the SOC</h2><p class="section-sub">Practice the decisions real analysts make — in a safe, simulated environment.</p></div><span class="pill pill-lab"><i class="live-dot"></i> LAB ONLINE</span></div>
         <div class="lab-preview"><div class="lab-preview-left"><div class="terminal-top"><span class="terminal-dots"><i></i><i></i><i></i></span><span>CYVANTA // SECURITY OPERATIONS</span><span class="terminal-live">● SIMULATED</span></div><div class="terminal-body"><div class="terminal-line"><span>10:42:08</span><b class="text-red">[HIGH]</b> Multiple failed logins detected</div><div class="terminal-line"><span>10:42:11</span><b class="text-amber">[MED]</b> Suspicious PowerShell execution</div><div class="terminal-line"><span>10:42:15</span><b class="text-red">[HIGH]</b> Unusual outbound connection</div><div class="terminal-line terminal-dim"><span>10:42:19</span><b>[INFO]</b> Correlation engine ready<span class="cursor"></span></div></div></div><div class="lab-preview-right"><div class="eyebrow">YOUR VIRTUAL SOC</div><h3>Alerts don't investigate themselves.</h3><p>Review security events, connect evidence, classify incidents and choose the right response.</p><button class="btn btn-primary" data-page="lab">Launch SOC lab <span>→</span></button></div></div>
-        <footer class="footer"><span>© 2026 CYVANTA ACADEMY</span><span>LEARN · INVESTIGATE · DEFEND</span><span>TRAINING ENVIRONMENT ONLY</span></footer>
+        <section class="reviews-section" id="learner-reviews">
+          <div class="reviews-head"><div><div class="eyebrow">LEARNER FEEDBACK</div><h2>What learners can expect</h2><p>Explore the kind of feedback we invite from our learning community. The examples below are illustrative placeholders, not verified student testimonials.</p></div><span class="pill pill-lab">STUDENT REVIEWS</span></div>
+          <div class="review-grid" id="review-list">
+            <article class="review-card"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“The step-by-step alert investigation format makes it easier to understand how an analyst moves from an alert to an evidence-based decision.”</blockquote><div class="review-author"><span class="review-avatar">SR</span><div><strong>Sample learner</strong><small>Illustrative review</small></div></div><span class="sample-label">SAMPLE — NOT A REAL TESTIMONIAL</span></article>
+            <article class="review-card"><div class="review-stars" aria-label="4 out of 5 stars">★★★★☆</div><blockquote>“I like having the concepts, log examples and practical exercises connected in one learning path. It gives me a structure for my SOC studies.”</blockquote><div class="review-author"><span class="review-avatar">AK</span><div><strong>Sample learner</strong><small>Illustrative review</small></div></div><span class="sample-label">SAMPLE — NOT A REAL TESTIMONIAL</span></article>
+            <article class="review-card"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“The simulation helps me practise reading an alert, checking evidence and explaining why I would escalate or close a case.”</blockquote><div class="review-author"><span class="review-avatar">MN</span><div><strong>Sample learner</strong><small>Illustrative review</small></div></div><span class="sample-label">SAMPLE — NOT A REAL TESTIMONIAL</span></article>
+          </div>
+          <div class="review-form-wrap"><h3>Share your learning experience</h3><p>Reviews are submitted using your learner account and appear publicly only after moderation.</p>
+            <form class="review-form" id="student-review-form"><input id="review-name" maxlength="50" placeholder="Display name" aria-label="Display name" required><select id="review-rating" aria-label="Star rating" required><option value="5">★★★★★ — Excellent</option><option value="4">★★★★☆ — Very good</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Fair</option><option value="1">★☆☆☆☆ — Poor</option></select><textarea id="review-text" maxlength="600" placeholder="What did you learn? What was useful? (10–600 characters)" required></textarea><button class="btn btn-primary" type="submit" id="review-submit">Submit review <span>→</span></button></form>
+            <div class="review-status" id="review-status" role="status" aria-live="polite"></div><p class="review-note">Please share honest feedback based on your actual experience. Do not include personal or sensitive information. Reviews are checked before publication.</p>
+          </div>
+        </section>
+        <footer class="footer"><span>© 2026 CYVANTA ACADEMY</span><span>LEARN · INVESTIGATE · DEFEND</span><span class="footer-links"><button data-page="about">About</button><button data-page="contact">Contact</button><button data-page="pricing">Pricing</button><button data-page="terms">Terms</button><button data-page="privacy">Privacy</button><button data-page="refunds">Refunds</button></span></footer>
       </section>
 
       <section class="page" id="page-learning">
         <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> THE LEARNING PATH</div><h1>Build your SOC <span>foundation.</span></h1><p>12 structured modules. From your first security concept to investigating complex incidents. Learn at your own pace.</p><div class="path-summary"><div><strong>12</strong><small>MODULES</small></div><div><strong>130</strong><small>LESSONS</small></div><div><strong>1</strong><small>FREE MODULE</small></div><div><strong>PREMIUM</strong><small>11 LOCKED MODULES</small></div></div></div>
         
-        <div class="learning-layout"><div class="module-list" id="module-list"></div><aside class="premium-card"><div class="premium-symbol">✳</div><div class="eyebrow">UNLOCK THE FULL PATH</div><h3>Go from learning concepts to handling incidents.</h3><p>Unlock Modules 02–12, practical exercises, assessments, interview preparation and unlimited SOC Simulation Lab access.</p><div class="price-line"><strong>₹499</strong><span>one-time · lifetime access</span></div><ul><li>All 11 premium modules (123 lessons)</li><li>Unlimited SOC Simulation Lab access</li><li>Practical exercises and assessments</li><li>Progress tracking and certificate eligibility</li></ul><button class="btn btn-primary full-width" id="unlock-button">Unlock all access · ₹499 <span>→</span></button><small class="fine-print">₹499 checkout will be enabled after Modules 02–12 are published and the Razorpay account is configured.</small></aside></div>
+        <div class="learning-layout"><div class="module-list" id="module-list"></div><aside class="premium-card"><div class="premium-symbol">✳</div><div class="eyebrow">UNLOCK THE FULL PATH</div><h3>Go from learning concepts to handling incidents.</h3><p>Unlock Modules 02–12, practical exercises, assessments, interview preparation and unlimited SOC Simulation Lab access.</p><div class="price-line"><strong data-current-price>₹499</strong><span class="old-price" data-regular-price>₹999</span><span class="price-saving" data-discount>50% OFF</span><span>one-time · lifetime access</span></div><ul><li>All 11 premium modules (123 lessons)</li><li>Unlimited SOC Simulation Lab access</li><li>Practical exercises and assessments</li><li>Progress tracking and certificate eligibility</li></ul><button class="btn btn-primary full-width" id="unlock-button">Unlock all access · <span data-button-price>₹499</span> <span>→</span></button><small class="fine-print">Checkout is subject to publication of the full learning path and Razorpay configuration.</small></aside></div>
         <div class="lesson-panel hidden" id="lesson-panel"><div id="lesson-content"></div></div>
       </section>
 
@@ -583,7 +607,62 @@
         <p class="fine-print">This is a Cyvanta Academy course-completion certificate. It is not a government licence, university degree or third-party industry certification.</p>
       </section>
       <section class="page" id="page-interview"><div class="page-intro"><div class="eyebrow">INTERVIEW ARENA</div><h1>Prepare to explain <span>your thinking.</span></h1><p>Interview practice and question banks are part of the next release. For now, use the learning path's interview checkpoints.</p><div class="coming-card"><span class="coming-icon">◈</span><h2>Interview arena is being built.</h2><p>We'll add technical questions, scenario-based rounds, model answers and timed practice.</p><button class="btn btn-primary" data-page="learning">Explore lessons <span>→</span></button></div></div></section>
-    </main>
+    
+      <section class="page info-page" id="page-about">
+        <div class="info-wrap"><div class="eyebrow">ABOUT CYVANTA</div><h1>Practical security learning.<br><span>Built around real SOC work.</span></h1>
+        <p class="info-lead">Cyvanta Academy is an online learning platform focused on helping learners understand cybersecurity and develop practical Security Operations Center (SOC) skills.</p>
+        <h2>What you'll learn</h2><p>The learning path is designed to move from foundational concepts towards security monitoring, alert triage, endpoint investigation, threat intelligence and incident response. Lessons combine explanations, examples and practice activities.</p>
+        <h2>Who it's for</h2><p>Beginners exploring cybersecurity, students preparing for entry-level security roles, and early-career analysts strengthening their investigation skills.</p>
+        <h2>Training environment</h2><p>The SOC Simulation Lab uses fictional, simulated telemetry for educational practice. It is not connected to production security systems and must not be used to test or access systems without authorization.</p>
+        <p class="info-note"><strong>Important:</strong> Course completion or a certificate does not guarantee employment, certification by an external body, or a particular career outcome.</p>
+      </div></section>
+      <section class="page info-page" id="page-contact">
+        <div class="info-wrap"><div class="eyebrow">CONTACT & SUPPORT</div><h1>We're here to <span>help.</span></h1>
+        <p class="info-lead">For questions about course access, payments, account issues, certificates or the SOC Simulation Lab, contact the Cyvanta Academy support team.</p>
+        <div class="info-note"><strong>Email support</strong><p><a href="mailto:siddharths0459@gmail.com">siddharths0459@gmail.com</a></p><p>For questions about course access, payments, account issues, certificates or the SOC Simulation Lab, email us at this address.</p></div>
+        <h2>When contacting support</h2><p>Please include the email address registered with your Cyvanta Academy account, the order/payment reference if applicable, and a short description of the issue. Never send passwords, card details, UPI PINs or OTPs.</p>
+        <p>We aim to acknowledge support requests within 2 business days. Resolution time may vary depending on the issue and any third-party payment provider involved.</p>
+      </div></section>
+      <section class="page info-page" id="page-pricing">
+        <div class="info-wrap"><div class="eyebrow">COURSE PRICING</div><h1>One clear price.<br><span>Learn at your pace.</span></h1>
+        <div class="info-price"><div><small>CYVANTA ACADEMY · FULL ACCESS</small><strong data-current-price>₹499</strong><span class="old-price" data-regular-price>₹999</span><span class="price-saving" data-discount>50% OFF</span><span>One-time payment · INR</span></div><ul><li>Access to the premium learning path (Modules 02–12)</li><li>Practical exercises and assessments included with published lessons</li><li>Progress tracking and certificate eligibility, subject to course requirements</li><li>Access to the SOC Simulation Lab subject to its published usage limits</li></ul></div>
+        <h2>Payment and access</h2><p>Payments are processed by Razorpay. Cyvanta Academy does not store your full card, UPI or net-banking credentials. Access is enabled after the payment is verified by our server and associated with your account.</p>
+        <p>The current displayed price is shown above and may be changed by Cyvanta Academy. The final amount and payment method options are shown before you confirm payment. The final amount and payment method options are shown before you confirm payment.</p>
+        <p class="info-note"><strong>Availability note:</strong> Only content that is published and enabled in the platform is available to learners. Review the course contents before purchasing.</p>
+      </div></section>
+      <section class="page info-page" id="page-terms">
+        <div class="info-wrap"><div class="eyebrow">LEGAL</div><h1>Terms & <span>Conditions.</span></h1>
+        <p class="info-lead">By creating an account, purchasing access or using Cyvanta Academy, you agree to these terms.</p>
+        <h2>1. Account responsibilities</h2><p>Provide accurate account information, keep your login credentials secure and notify us if you suspect unauthorized access. You are responsible for activity carried out through your account.</p>
+        <h2>2. Course access and licence</h2><p>After successful payment verification, the purchase grants a personal, non-transferable right to access the course content made available under the purchased plan. You may not resell, share, redistribute, scrape or publicly reproduce course materials.</p>
+        <h2>3. Acceptable use</h2><p>Use the platform and simulation lab only for lawful educational purposes. Do not attempt to disrupt the service, bypass access controls, access another learner's account, upload malicious content or use training material to conduct unauthorized activity.</p>
+        <h2>4. Educational disclaimer</h2><p>Content and simulated scenarios are provided for education. They are not professional security advice, a guarantee of employment, or a substitute for authorization and organizational procedures when handling real systems.</p>
+        <h2>5. Availability and changes</h2><p>We may update lessons, features or platform components to improve the service. We will make reasonable efforts to maintain access, but uninterrupted or error-free availability cannot be guaranteed.</p>
+        <h2>6. Payments and refunds</h2><p>Purchases are subject to the Refund & Cancellation Policy. If a payment is deducted but access is not granted, contact support with the payment reference so the transaction can be checked.</p>
+        <h2>7. Suspension</h2><p>We may restrict or suspend access where there is suspected fraud, abuse, unlawful use, credential sharing or a material breach of these terms.</p>
+        <h2>8. Contact and updates</h2><p>These terms may be updated when the service changes. The latest version will be published on this page. Add the operator's legal name and support contact before launch.</p>
+      </div></section>
+      <section class="page info-page" id="page-privacy">
+        <div class="info-wrap"><div class="eyebrow">LEGAL</div><h1>Privacy <span>Policy.</span></h1>
+        <p class="info-lead">This policy explains the information Cyvanta Academy may process when you use the website, create an account or purchase a course.</p>
+        <h2>Information we process</h2><p>Account information such as your name and email address; learning activity such as lesson progress and assessment results; and transaction references and payment status needed to confirm purchases and provide support. Payment credentials are handled by the payment provider and are not stored by Cyvanta Academy.</p>
+        <h2>How information is used</h2><ul><li>Create and manage learner accounts.</li><li>Provide course access, track progress and determine certificate eligibility.</li><li>Verify payments, prevent fraud and maintain transaction records.</li><li>Respond to support requests and maintain platform security.</li></ul>
+        <h2>Service providers</h2><p>We use infrastructure and service providers to operate the platform, including Supabase for authentication/database services, Cloudflare for website delivery, and Razorpay for payment processing. These providers process information as needed to provide their services under their own terms and privacy practices.</p>
+        <h2>Retention and security</h2><p>Information is retained for as long as reasonably necessary for account operation, service delivery, legal/accounting obligations and dispute resolution. We use access controls and reasonable safeguards, but no online service can guarantee absolute security.</p>
+        <h2>Your choices</h2><p>You may contact us to request access, correction or deletion of personal information, subject to applicable legal and operational retention requirements. Some information may need to be retained for transaction records or fraud prevention.</p>
+        <h2>Children</h2><p>The service is intended for users who can legally enter into the applicable agreement. If you believe a child has provided personal information without appropriate authorization, contact us.</p>
+        <p class="info-note"><strong>Before publication:</strong> Confirm the legal operator identity, support email, data-retention practices and applicable jurisdiction, then have this policy reviewed for your actual business setup.</p>
+      </div></section>
+      <section class="page info-page" id="page-refunds">
+        <div class="info-wrap"><div class="eyebrow">PURCHASE POLICY</div><h1>Refund & <span>Cancellation.</span></h1>
+        <p class="info-lead">We want learners to understand the purchase before paying. Please review the course description and access details before completing checkout.</p>
+        <h2>Payment not completed or access not received</h2><p>If money is debited but the order is shown as failed, or payment is successful but course access is not enabled, contact support with your registered email and Razorpay payment/order reference. We will investigate and arrange a refund or access correction as appropriate.</p>
+        <h2>Duplicate payments</h2><p>If you are charged more than once for the same purchase, the duplicate transaction will be reviewed and, once confirmed, the duplicate amount will be refunded to the original payment method.</p>
+        <h2>Change of mind / digital access</h2><p>Because this is a digital course with access enabled after payment verification, refund requests based solely on a change of mind or after course content has been accessed may not be eligible. This does not limit any rights you may have under applicable consumer law.</p>
+        <h2>How to request help</h2><p>Contact support with your registered account email, transaction date, amount and payment reference. Do not send card numbers, UPI PINs or OTPs. We aim to review requests within 5–7 business days. Approved refunds are sent to the original payment method; the time taken to appear depends on the bank or payment provider.</p>
+        <p class="info-note"><strong>Owner confirmation required:</strong> This is a proposed policy for the digital course, not a confirmed business decision. Confirm the refund window and eligibility rules before publishing or submitting to Razorpay.</p>
+      </div></section>
+</main>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1193,6 +1272,7 @@ renderAlerts();runSiem();renderEndpoint();renderWindows();renderWorkbench();
 // =========================================
 const CYVANTA_SUPABASE_URL = 'https://hookefjihmdkiudvczyu.supabase.co';
 const CYVANTA_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_wq6x7HNfbm2L9K3n_eXXmQ_wB2d70uU';
+let cyvantaCurrentPriceLabel = '₹499';
 let cyvantaSupabase = null;
 let cyvantaUser = null;
 let authMode = 'login';
@@ -1239,11 +1319,49 @@ function updateAuthUI(user){
  const profileEmail=document.getElementById('profile-email');if(profileEmail)profileEmail.textContent=user?email:'Progress saved on this device';
  document.getElementById('profile-mini')?.classList.toggle('signed-in',!!user);
 }
+async function loadCyvantaPricing(){
+ if(!cyvantaSupabase)return;
+ const {data,error}=await cyvantaSupabase.from('cyvanta_pricing').select('regular_price_paise,current_price_paise').eq('id',1).maybeSingle();
+ if(error||!data){console.warn('Pricing configuration could not be loaded; showing configured fallback values.',error);return;}
+ const regular=Number(data.regular_price_paise),current=Number(data.current_price_paise);
+ if(!Number.isInteger(regular)||!Number.isInteger(current)||regular<100||current<100||current>regular)return;
+ const fmt=n=>'₹'+(n/100).toLocaleString('en-IN',{maximumFractionDigits:0});
+ cyvantaCurrentPriceLabel=fmt(current);
+ document.querySelectorAll('[data-current-price]').forEach(el=>el.textContent=fmt(current));
+ document.querySelectorAll('[data-regular-price]').forEach(el=>el.textContent=fmt(regular));
+ document.querySelectorAll('[data-button-price]').forEach(el=>el.textContent=fmt(current));
+ const discount=Math.round((1-current/regular)*100);
+ document.querySelectorAll('[data-discount]').forEach(el=>{el.textContent=discount>0?discount+'% OFF':'';el.hidden=discount<=0;});
+}
+async function loadApprovedReviews(){
+ if(!cyvantaSupabase)return;
+ const {data,error}=await cyvantaSupabase.from('cyvanta_reviews').select('display_name,rating,review_text,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(12);
+ if(error){console.warn('Approved reviews could not be loaded.',error);return;}
+ if(!data?.length)return;
+ const list=document.getElementById('review-list');if(!list)return;
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ list.innerHTML=data.map(r=>{const name=esc(r.display_name);const initials=name.split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase();const rating=Math.max(1,Math.min(5,Number(r.rating)||5));return `<article class="review-card"><div class="review-stars" aria-label="${rating} out of 5 stars">${'★'.repeat(rating)}${'☆'.repeat(5-rating)}</div><blockquote>“${esc(r.review_text)}”</blockquote><div class="review-author"><span class="review-avatar">${esc(initials)}</span><div><strong>${name}</strong><small>Account-submitted · Published review</small></div></div></article>`}).join('');
+}
+async function submitStudentReview(event){
+ event.preventDefault();const status=document.getElementById('review-status');
+ if(!cyvantaUser){status.textContent='Please sign in or create a learner account before submitting a review.';openAuth('login');return;}
+ const display_name=document.getElementById('review-name').value.trim();const review_text=document.getElementById('review-text').value.trim();const rating=Number(document.getElementById('review-rating').value);
+ if(display_name.length<2||review_text.length<10){status.textContent='Enter a display name and a review of at least 10 characters.';return;}
+ const btn=document.getElementById('review-submit');btn.disabled=true;btn.textContent='Submitting…';status.textContent='';
+ const {error}=await cyvantaSupabase.from('cyvanta_reviews').insert({user_id:cyvantaUser.id,display_name,rating,review_text});
+ btn.disabled=false;btn.innerHTML='Submit review <span>→</span>';
+ if(error){status.textContent=error.message.includes('row-level security')?'Please sign in again before submitting your review.':'Your review could not be submitted. Please try again.';console.error(error);return;}
+ document.getElementById('student-review-form').reset();status.textContent='Thank you. Your review has been submitted and will appear after moderation.';
+}
+document.getElementById('student-review-form')?.addEventListener('submit',submitStudentReview);
+
 async function initCyvantaAuth(){
  if(!window.supabase?.createClient){console.error('Supabase SDK did not load.');return}
  cyvantaSupabase=window.supabase.createClient(CYVANTA_SUPABASE_URL,CYVANTA_SUPABASE_PUBLISHABLE_KEY,{
   auth:{autoRefreshToken:true,persistSession:true,detectSessionInUrl:true}
  });
+ await loadCyvantaPricing();
+ await loadApprovedReviews();
  const {data:{session}}=await cyvantaSupabase.auth.getSession();
  updateAuthUI(session?.user||null);
  if(session?.user){await loadCloudLessonProgress(session.user);await refreshCyvantaEntitlement().catch(()=>{});}
@@ -1309,10 +1427,11 @@ let cyvantaLabExpiry = null;
 let cyvantaLabTicker = null;
 function showLabGate(message='Your free five-minute trial has ended. Unlock all access to continue.'){
  let gate=document.getElementById('lab-access-gate');
- if(!gate){gate=document.createElement('div');gate.id='lab-access-gate';gate.className='lab-gate';gate.innerHTML=`<div class="lab-gate-card"><div class="eyebrow">CYVANTA RANGE / ACCESS</div><h2 id="lab-gate-title">Your lab trial</h2><div class="lab-gate-time" id="lab-gate-clock">05:00</div><p id="lab-gate-message"></p><div class="lab-gate-actions"><button class="btn btn-primary" id="lab-gate-unlock">Unlock all access · ₹499</button><button class="btn btn-quiet" id="lab-gate-close">Back to learning</button></div><p class="lab-gate-note">One five-minute trial per account. A successful ₹499 purchase includes unlimited lab access and Modules 02–12.</p></div>`;document.body.appendChild(gate);
+ if(!gate){gate=document.createElement('div');gate.id='lab-access-gate';gate.className='lab-gate';gate.innerHTML=`<div class="lab-gate-card"><div class="eyebrow">CYVANTA RANGE / ACCESS</div><h2 id="lab-gate-title">Your lab trial</h2><div class="lab-gate-time" id="lab-gate-clock">05:00</div><p id="lab-gate-message"></p><div class="lab-gate-actions"><button class="btn btn-primary" id="lab-gate-unlock">Unlock all access · <span data-button-price>₹499</span></button><button class="btn btn-quiet" id="lab-gate-close">Back to learning</button></div><p class="lab-gate-note">One five-minute trial per account. A successful purchase includes unlimited lab access and Modules 02–12.</p></div>`;document.body.appendChild(gate);
   document.getElementById('lab-gate-unlock').addEventListener('click',buyCyvantaAccess);
   document.getElementById('lab-gate-close').addEventListener('click',()=>{gate.hidden=true;showPage('learning')});
  }
+ gate.querySelectorAll('[data-button-price]').forEach(el=>el.textContent=cyvantaCurrentPriceLabel);
  gate.hidden=false;document.getElementById('lab-gate-message').textContent=message;document.getElementById('lab-gate-clock').textContent='05:00';
 }
 function hideLabGate(){const g=document.getElementById('lab-access-gate');if(g)g.hidden=true;}

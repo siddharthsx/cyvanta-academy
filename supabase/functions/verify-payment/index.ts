@@ -18,13 +18,13 @@ Deno.serve(async (req) => {
   if (diff !== 0) return json({ error: "Payment signature invalid." }, 400);
   const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
   const { data: order, error: orderError } = await admin.from("cyvanta_orders").select("id,user_id,amount_paise,currency,status").eq("razorpay_order_id", razorpay_order_id).single();
-  if (orderError || !order || order.user_id !== user.id || order.amount_paise !== 49900 || order.currency !== "INR") return json({ error: "Order could not be verified." }, 400);
+  if (orderError || !order || order.user_id !== user.id || !Number.isInteger(order.amount_paise) || order.amount_paise < 100 || order.currency !== "INR") return json({ error: "Order could not be verified." }, 400);
   if (order.status === "paid") return json({ verified: true, already_processed: true });
   // Confirm the payment with Razorpay's API as well as validating the checkout signature.
   const keyId = Deno.env.get("RAZORPAY_KEY_ID")!;
   const paymentResponse = await fetch(`https://api.razorpay.com/v1/payments/${razorpay_payment_id}`, { headers: { "Authorization": "Basic " + btoa(`${keyId}:${secret}`) } });
   const payment = await paymentResponse.json();
-  if (!paymentResponse.ok || payment.order_id !== razorpay_order_id || payment.amount !== 49900 || payment.currency !== "INR" || payment.status !== "captured") return json({ error: "Razorpay has not confirmed a captured ₹499 payment for this order." }, 402);
+  if (!paymentResponse.ok || payment.order_id !== razorpay_order_id || payment.amount !== order.amount_paise || payment.currency !== "INR" || payment.status !== "captured") return json({ error: "Razorpay has not confirmed a captured payment for the recorded order amount." }, 402);
   const { error: updateError } = await admin.from("cyvanta_orders").update({ status: "paid", razorpay_payment_id, paid_at: new Date().toISOString() }).eq("id", order.id);
   if (updateError) return json({ error: "Could not record payment." }, 500);
   const { error: grantError } = await admin.from("cyvanta_entitlements").upsert({ user_id: user.id, product_code: "ACADEMY_ALL_ACCESS", active: true, source_order_id: order.id, granted_at: new Date().toISOString() }, { onConflict: "user_id" });
