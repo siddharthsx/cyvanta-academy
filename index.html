@@ -1425,7 +1425,7 @@ async function loadReferralDashboard(){
  join.hidden=false;dash.hidden=true;
  const {data:ref,error}=await cyvantaSupabase.from('cyvanta_referrals').select('referral_code,display_name,is_active').eq('user_id',cyvantaUser.id).maybeSingle();
  if(error){console.warn('Referral profile read:',error.message);return;}
- if(!ref){if(cyvantaIsOwner){join.hidden=true;dash.hidden=false;document.querySelector('#referral-dashboard .referral-link-box')?.setAttribute('hidden','');document.querySelector('#referral-dashboard .referral-stats')?.setAttribute('hidden','');await loadReferralAdmin();return;}join.hidden=false;dash.hidden=true;return;}
+ if(!ref){join.hidden=false;dash.hidden=true;const register=document.getElementById('referral-register');if(register)register.textContent='Create my referral link →';const message=document.getElementById('referral-message');if(message)message.textContent='';return;}
  join.hidden=true;dash.hidden=false;document.querySelector('#referral-dashboard .referral-link-box')?.removeAttribute('hidden');document.querySelector('#referral-dashboard .referral-stats')?.removeAttribute('hidden');
  const url=window.location.origin+window.location.pathname+'?ref='+encodeURIComponent(ref.referral_code);
  document.getElementById('referral-url').textContent=url;
