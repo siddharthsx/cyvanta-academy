@@ -135,6 +135,9 @@ Deno.serve(async (req) => {
     }, 503);
   }
 
+  const { error: referralError } = await admin.rpc("cyvanta_record_referral_conversion", { p_order_id: order.id });
+  if (referralError) console.error("Referral conversion will be reconciled by the payment webhook:", referralError.message);
+
   return json({
     verified: true,
     access_activated: true,

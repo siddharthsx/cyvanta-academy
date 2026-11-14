@@ -297,6 +297,9 @@ Deno.serve(async (req) => {
     return failEvent(finalizeError?.message || "Payment finalization did not succeed.");
   }
 
+  const { error: referralError } = await supabase.rpc("cyvanta_record_referral_conversion", { p_order_id: order.id });
+  if (referralError) return failEvent("Payment was activated, but referral commission finalization failed: " + referralError.message);
+
   const eventUpdateError = await finishEvent("processed");
   if (eventUpdateError) return failEvent("Payment was finalized, but the webhook event could not be marked processed.");
   return json({ received: true, payment_captured: true, access_activated: true });

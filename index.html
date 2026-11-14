@@ -513,6 +513,7 @@
         <button class="nav-item" data-page="lab"><span class="nav-icon">⌘</span> SOC simulation <span class="live-dot"></span></button>
         <button class="nav-item" data-page="interview"><span class="nav-icon">◈</span> Interview arena <span class="soon">SOON</span></button>
         <button class="nav-item" data-page="certificate"><span class="nav-icon">✧</span> Certificate</button>
+        <button class="nav-item" data-page="referrals"><span class="nav-icon">↗</span> Refer & earn <span class="soon">₹200</span></button>
       </nav>
       <div class="side-label side-label-spaced">YOUR PROGRESS</div>
       <div class="side-progress"><div class="progress-head"><span>Learning progress</span><strong id="side-progress-text">0%</strong></div><div class="progress-track"><i id="side-progress-bar"></i></div><small id="side-progress-detail">0 of 12 modules started</small></div>
@@ -600,6 +601,22 @@
         </section>
 
         <div class="lab-disclaimer">⚠ TRAINING SIMULATION — No real endpoints, accounts, networks or security systems are connected. Response actions only affect this local exercise.</div>
+      </section>
+
+
+      <section class="page" id="page-referrals">
+        <div class="page-intro"><div class="eyebrow"><span class="eyebrow-line"></span> CYVANTA PARTNER PROGRAMME</div><h1>Share skills. <span>Earn rewards.</span></h1><p>Invite learners to Cyvanta Academy. Earn ₹200 for each eligible purchase attributed to your unique link. Commissions are held for seven days, reviewed, and paid manually.</p></div>
+        <div class="referral-shell">
+          <div class="referral-hero"><div><div class="eyebrow">YOUR REFERRAL LINK</div><h2>Grow the blue-team community.</h2><p>Anyone can join. Share your link with people who would genuinely benefit from practical SOC training.</p></div><div class="referral-reward"><small>REWARD PER ELIGIBLE SALE</small><strong>₹200</strong><span>per successful referral</span></div></div>
+          <div id="referral-join" class="referral-join"><h3>Start referring</h3><p>Sign in to create your free promoter account and get a unique referral link.</p><button class="btn btn-primary" id="referral-register">Create my referral link →</button><div id="referral-message" class="referral-message" role="status"></div></div>
+          <div id="referral-dashboard" hidden>
+            <div class="referral-link-box"><div><small>YOUR UNIQUE LINK</small><strong id="referral-url">—</strong></div><button class="btn btn-primary" id="referral-copy">Copy link</button></div>
+            <div class="referral-stats"><article><small>LINK CLICKS</small><strong id="ref-clicks">0</strong></article><article><small>SUCCESSFUL REFERRALS</small><strong id="ref-conversions">0</strong></article><article><small>PENDING</small><strong id="ref-pending">₹0</strong></article><article><small>APPROVED / PAID</small><strong id="ref-earned">₹0</strong></article></div>
+            <div class="referral-table-wrap"><div class="referral-table-head"><div><div class="eyebrow">COMMISSION HISTORY</div><h3>Your earnings</h3></div><span class="referral-hold-note">7-day hold · Manual UPI/bank payout</span></div><div class="referral-table-scroll"><table class="referral-table"><thead><tr><th>Date</th><th>Reward</th><th>Status</th></tr></thead><tbody id="referral-rows"><tr><td colspan="3">No referrals yet. Share your link to get started.</td></tr></tbody></table></div></div>
+            <div id="referral-admin" class="referral-admin" hidden><div class="eyebrow">OWNER CONTROLS</div><h3>Commission review & manual payouts</h3><div class="referral-table-scroll"><table class="referral-table"><thead><tr><th>Promoter</th><th>Reward</th><th>Status</th><th>Action</th></tr></thead><tbody id="referral-admin-rows"></tbody></table></div></div>
+          </div>
+          <div class="referral-terms"><strong>Programme rules</strong><ul><li>₹200 is earned only after a referred learner’s payment is confirmed by Razorpay.</li><li>Self-referrals, duplicate/fraudulent accounts and failed or cancelled payments are not eligible.</li><li>Commissions remain pending for seven days and require owner approval before manual payout.</li><li>Any refund reverses an unpaid commission and revokes the referred learner’s Academy access.</li><li>Approved payouts are made manually by UPI or bank transfer. Keep your payment details ready when contacting the owner.</li></ul></div>
+        </div>
       </section>
 
       <section class="page" id="page-certificate">
@@ -691,6 +708,11 @@
 <style id="cyvanta-phase2-styles">
 .certificate-panel{max-width:760px;margin:28px 0;padding:26px;border:1px solid #29445d;background:#0e1727;border-radius:10px}.certificate-progress{display:flex;align-items:baseline;gap:12px}.certificate-progress strong{font-size:30px;color:#8bd0ff}.certificate-progress span{font:10px var(--mono);letter-spacing:1px;color:#8298b2}.certificate-panel .mini-track{margin:16px 0}.certificate-panel p{color:#9aabc0;line-height:1.7}.certificate-paper{max-width:900px;margin:24px auto;padding:56px 42px;text-align:center;background:#f6f2e8;color:#17263a;border:12px double #9bb8cc;box-shadow:0 18px 55px #0007}.certificate-paper h2{font:700 34px Georgia,serif;letter-spacing:1px;color:#173c5c}.certificate-paper .cert-name{font:700 30px Georgia,serif;border-bottom:1px solid #9bb8cc;padding:12px;margin:18px auto;max-width:620px}.certificate-paper p{color:#334a60}.certificate-paper .cert-code{font:11px monospace;color:#526b80;margin-top:24px}.lab-gate{position:fixed;inset:0;z-index:1000;background:#050a12eF;display:grid;place-items:center;padding:20px}.lab-gate[hidden]{display:none}.lab-gate-card{width:min(480px,100%);padding:28px;background:#101d2e;border:1px solid #315574;border-radius:12px;box-shadow:0 25px 90px #000b}.lab-gate-card h2{margin:10px 0;font-size:25px}.lab-gate-card p{color:#9db0c6;line-height:1.7}.lab-gate-time{font:700 38px var(--mono);color:#8bd0ff;margin:18px 0}.lab-gate-actions{display:flex;gap:10px;flex-wrap:wrap}.lab-gate-note{font-size:10px;color:#71869e!important}.lab-trial-banner{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 13px;margin:12px 0;border:1px solid #315574;background:#10243a;border-radius:7px;color:#9fc9e7;font:10px var(--mono)}
 @media print{body *{visibility:hidden!important}.certificate-paper,.certificate-paper *{visibility:visible!important}.certificate-paper{position:absolute;inset:0;margin:0;box-shadow:none}}
+</style>
+
+
+<style id="cyvanta-referral-styles">
+.referral-shell{max-width:1120px;margin:28px auto}.referral-hero{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:28px;border:1px solid #29445d;background:linear-gradient(120deg,#10243a,#0e1727);border-radius:12px}.referral-hero h2{font-size:25px;margin:12px 0 8px}.referral-hero p,.referral-join p{color:#91a5bb;line-height:1.7;max-width:620px}.referral-reward{min-width:190px;padding:18px;background:#102d3e;border:1px solid #28607b;border-radius:10px;text-align:center}.referral-reward small,.referral-reward span,.referral-link-box small{display:block;color:#88a9c2;font:9px var(--mono);letter-spacing:1px}.referral-reward strong{display:block;font-size:38px;color:#73d6d1;margin:5px}.referral-join,.referral-table-wrap,.referral-admin{margin-top:20px;padding:22px;border:1px solid var(--line);background:var(--panel);border-radius:10px}.referral-join h3,.referral-table-head h3,.referral-admin h3{margin:7px 0}.referral-message{color:#9dd6ff;margin-top:12px}.referral-link-box{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:20px;padding:18px;border:1px solid #2b5875;background:#0d2032;border-radius:9px}.referral-link-box strong{display:block;margin-top:8px;overflow-wrap:anywhere;color:#c5e7ff}.referral-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.referral-stats article{padding:18px;border:1px solid var(--line);background:var(--panel);border-radius:9px}.referral-stats small{font:9px var(--mono);color:#8297ad;letter-spacing:.7px}.referral-stats strong{display:block;font-size:26px;margin-top:10px;color:#8bd0ff}.referral-table-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.referral-hold-note{color:#8297ad;font-size:10px}.referral-table-scroll{overflow:auto}.referral-table{width:100%;border-collapse:collapse;margin-top:16px;text-align:left}.referral-table th,.referral-table td{padding:12px;border-bottom:1px solid #24364b;font-size:11px}.referral-table th{color:#7e96ae;font:9px var(--mono);letter-spacing:.7px}.referral-table td{color:#c4d2e1}.referral-status{display:inline-block;padding:4px 7px;border-radius:4px;background:#18364a;color:#8bd0ff;font:9px var(--mono);text-transform:uppercase}.referral-status.paid{background:#12372e;color:#77dcb1}.referral-status.reversed{background:#3a2028;color:#ff9aa2}.referral-action{border:1px solid #315574;background:#10243a;color:#a9dfff;border-radius:5px;padding:6px 9px;font-size:10px;margin:2px}.referral-terms{margin-top:20px;padding:18px 20px;border:1px solid #263b52;border-radius:9px;color:#8da2b9;font-size:11px;line-height:1.8}.referral-terms strong{color:#c9d7e6}.referral-terms ul{padding-left:18px;margin-bottom:0}@media(max-width:760px){.referral-hero{display:block}.referral-reward{margin-top:18px}.referral-stats{grid-template-columns:repeat(2,1fr)}.referral-link-box{align-items:flex-start;flex-direction:column}.referral-table-head{align-items:flex-start;flex-direction:column}}
 </style>
 
   <script>
@@ -1297,6 +1319,9 @@ renderAlerts();runSiem();renderEndpoint();renderWindows();renderWorkbench();
 // =========================================
 // CYVANTA ACADEMY — SUPABASE AUTHENTICATION
 // =========================================
+const CYVANTA_REFERRAL_STORAGE_KEY='cyvanta_referral_code';
+const cyvantaReferralParam=new URLSearchParams(window.location.search).get('ref');
+if(cyvantaReferralParam && /^[A-Za-z0-9]{5,20}$/.test(cyvantaReferralParam)){localStorage.setItem(CYVANTA_REFERRAL_STORAGE_KEY,cyvantaReferralParam.toUpperCase());}
 const CYVANTA_SUPABASE_URL = 'https://hookefjihmdkiudvczyu.supabase.co';
 const CYVANTA_OWNER_EMAIL = 'siddharths0459@gmail.com';
 let cyvantaIsOwner = false;
@@ -1392,6 +1417,48 @@ async function submitStudentReview(event){
 }
 document.getElementById('student-review-form')?.addEventListener('submit',submitStudentReview);
 
+function formatReferralMoney(paise){return '₹'+(Number(paise||0)/100).toLocaleString('en-IN',{maximumFractionDigits:0});}
+function safeReferralText(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function loadReferralDashboard(){
+ const join=document.getElementById('referral-join'),dash=document.getElementById('referral-dashboard');if(!join||!dash)return;
+ if(!cyvantaUser){join.hidden=false;dash.hidden=true;return;}
+ join.hidden=false;dash.hidden=true;
+ const {data:ref,error}=await cyvantaSupabase.from('cyvanta_referrals').select('referral_code,display_name,is_active').eq('user_id',cyvantaUser.id).maybeSingle();
+ if(error){console.warn('Referral profile read:',error.message);return;}
+ if(!ref){if(cyvantaIsOwner){join.hidden=true;dash.hidden=false;document.querySelector('#referral-dashboard .referral-link-box')?.setAttribute('hidden','');document.querySelector('#referral-dashboard .referral-stats')?.setAttribute('hidden','');await loadReferralAdmin();return;}join.hidden=false;dash.hidden=true;return;}
+ join.hidden=true;dash.hidden=false;document.querySelector('#referral-dashboard .referral-link-box')?.removeAttribute('hidden');document.querySelector('#referral-dashboard .referral-stats')?.removeAttribute('hidden');
+ const url=window.location.origin+window.location.pathname+'?ref='+encodeURIComponent(ref.referral_code);
+ document.getElementById('referral-url').textContent=url;
+ document.getElementById('referral-copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);document.getElementById('referral-message').textContent='Referral link copied.';}catch{document.getElementById('referral-message').textContent=url;}};
+ const [clicks,conversions,commissions]=await Promise.all([
+  cyvantaSupabase.from('cyvanta_referral_clicks').select('id',{count:'exact',head:true}).eq('referral_code',ref.referral_code),
+  cyvantaSupabase.from('cyvanta_referral_conversions').select('id',{count:'exact',head:true}).eq('promoter_user_id',cyvantaUser.id),
+  cyvantaSupabase.from('cyvanta_commissions').select('id,amount_paise,status,created_at,available_at,paid_at,payout_reference').eq('promoter_user_id',cyvantaUser.id).order('created_at',{ascending:false}).limit(100)
+ ]);
+ if(clicks.error||conversions.error||commissions.error){console.warn('Referral stats read failed',clicks.error||conversions.error||commissions.error);return;}
+ const rows=commissions.data||[];const sum=statuses=>rows.filter(r=>statuses.includes(r.status)).reduce((a,r)=>a+Number(r.amount_paise||0),0);
+ document.getElementById('ref-clicks').textContent=clicks.count||0;document.getElementById('ref-conversions').textContent=conversions.count||0;
+ document.getElementById('ref-pending').textContent=formatReferralMoney(sum(['pending']));document.getElementById('ref-earned').textContent=formatReferralMoney(sum(['approved','paid']));
+ document.getElementById('referral-rows').innerHTML=rows.length?rows.map(r=>`<tr><td>${new Date(r.created_at).toLocaleDateString('en-IN')}</td><td>${formatReferralMoney(r.amount_paise)}</td><td><span class="referral-status ${r.status}">${safeReferralText(r.status)}</span></td></tr>`).join(''):'<tr><td colspan="3">No referrals yet. Share your link to get started.</td></tr>';
+ if(cyvantaIsOwner)await loadReferralAdmin();
+}
+async function loadReferralAdmin(){
+ const panel=document.getElementById('referral-admin');if(!panel||!cyvantaIsOwner)return;panel.hidden=false;
+ const {data,error}=await cyvantaSupabase.from('cyvanta_commissions').select('id,promoter_user_id,amount_paise,status,available_at,created_at').order('created_at',{ascending:false}).limit(100);
+ if(error){document.getElementById('referral-admin-rows').innerHTML='<tr><td colspan="4">Admin commission list is not available.</td></tr>';return;}
+ document.getElementById('referral-admin-rows').innerHTML=(data||[]).map(r=>`<tr><td>${safeReferralText(r.promoter_user_id.slice(0,8))}…</td><td>${formatReferralMoney(r.amount_paise)}</td><td><span class="referral-status ${r.status}">${safeReferralText(r.status)}</span></td><td>${r.status==='pending'&&new Date(r.available_at)<=new Date()?`<button class="referral-action" data-review="${r.id}" data-approve="true">Approve</button><button class="referral-action" data-review="${r.id}" data-approve="false">Reject</button>`:''}${r.status==='approved'&&new Date(r.available_at)<=new Date()?`<button class="referral-action" data-pay="${r.id}">Mark paid</button>`:''}</td></tr>`).join('')||'<tr><td colspan="4">No commissions yet.</td></tr>';
+ panel.querySelectorAll('[data-review]').forEach(btn=>btn.onclick=async()=>{try{const {error}=await cyvantaSupabase.rpc('cyvanta_admin_review_commission',{p_commission_id:btn.dataset.review,p_approve:btn.dataset.approve==='true'});if(error)throw error;await loadReferralDashboard();}catch(e){toast(e.message||'Could not update commission.');}});
+ panel.querySelectorAll('[data-pay]').forEach(btn=>btn.onclick=async()=>{const ref=prompt('Enter UPI UTR / bank transfer reference:');if(!ref)return;try{const {error}=await cyvantaSupabase.rpc('cyvanta_admin_mark_commission_paid',{p_commission_id:btn.dataset.pay,p_payout_reference:ref});if(error)throw error;await loadReferralDashboard();toast('Payout marked as paid.');}catch(e){toast(e.message||'Could not mark payout.');}});
+}
+document.getElementById('referral-register')?.addEventListener('click',async()=>{
+ const message=document.getElementById('referral-message');if(!cyvantaUser){openAuth('signup');message.textContent='Create a learner account or sign in first.';return;}
+ const name=cyvantaUser.user_metadata?.full_name||cyvantaUser.email?.split('@')[0]||'Cyvanta Promoter';const btn=document.getElementById('referral-register');btn.disabled=true;btn.textContent='Creating link…';
+ try{const {data,error}=await cyvantaSupabase.rpc('cyvanta_register_referral',{p_display_name:name});if(error)throw error;message.textContent='Your unique referral link is ready.';await loadReferralDashboard();}catch(e){message.textContent=e.message||'Could not create your referral link.';}finally{btn.disabled=false;btn.textContent='Create my referral link →';}
+});
+const referralNav=document.querySelector('[data-page="referrals"]');referralNav?.addEventListener('click',()=>setTimeout(()=>loadReferralDashboard().catch(console.error),0));
+const initialRef=cyvantaReferralParam;
+if(initialRef){setTimeout(()=>{if(cyvantaSupabase)cyvantaSupabase.rpc('cyvanta_track_referral_click',{p_referral_code:initialRef.toUpperCase()}).then(({error})=>{if(error)console.warn('Referral click tracking:',error.message);});},1200);}
+
 async function initCyvantaAuth(){
  if(!window.supabase?.createClient){console.error('Supabase SDK did not load.');return}
  cyvantaSupabase=window.supabase.createClient(CYVANTA_SUPABASE_URL,CYVANTA_SUPABASE_PUBLISHABLE_KEY,{
@@ -1401,12 +1468,12 @@ async function initCyvantaAuth(){
  await loadApprovedReviews();
  const {data:{session}}=await cyvantaSupabase.auth.getSession();
  updateAuthUI(session?.user||null);
- if(session?.user){await loadCloudLessonProgress(session.user);await refreshCyvantaEntitlement().catch(()=>{});}
+ if(session?.user){await loadCloudLessonProgress(session.user);await refreshCyvantaEntitlement().catch(()=>{});await loadReferralDashboard().catch(()=>{});}
  cyvantaSupabase.auth.onAuthStateChange((event,session)=>{
   updateAuthUI(session?.user||null);
   if(event==='PASSWORD_RECOVERY'){openAuth('recovery');authMessage('Password recovery verified. Enter your new password below.');}
   // Defer network work outside the auth callback to avoid blocking Supabase auth internals.
-  if(event==='SIGNED_IN'&&session?.user)setTimeout(()=>{loadCloudLessonProgress(session.user).catch(err=>console.error(err));refreshCyvantaEntitlement().catch(err=>console.error(err));if(document.getElementById('page-lab')?.classList.contains('active'))handleLabEntry().catch(err=>showLabGate(err.message));},0);
+  if(event==='SIGNED_IN'&&session?.user)setTimeout(()=>{loadCloudLessonProgress(session.user).catch(err=>console.error(err));refreshCyvantaEntitlement().catch(err=>console.error(err));loadReferralDashboard().catch(err=>console.error(err));if(document.getElementById('page-lab')?.classList.contains('active'))handleLabEntry().catch(err=>showLabGate(err.message));},0);
   if(event==='SIGNED_OUT'){cyvantaPaidAccess=false;state.premium=false;cyvantaProgressSyncReady=false;window.cyvantaCloudProgressReady=false;window.cyvantaCloudProgress=[];updateProgress();}
  });
 }
@@ -1509,7 +1576,7 @@ async function buyCyvantaAccess(){
   if(!CYVANTA_CHECKOUT_ENABLED&&!cyvantaPaidAccess){toast('Checkout is being prepared. Please try again shortly or contact support.');return;}
   if(!cyvantaUser){openAuth('login');toast('Sign in before purchasing.');return;}
   await refreshCyvantaEntitlement();if(cyvantaPaidAccess){toast('All access is already active.');updatePremiumCardVisibility();hideLabGate();return;}
-  const order=await invokeCyvantaFunction('create-order',{});if(order.already_unlocked){cyvantaPaidAccess=true;state.premium=true;renderModules();updatePremiumCardVisibility();hideLabGate();return;}
+  const order=await invokeCyvantaFunction('create-order',{referral_code:localStorage.getItem(CYVANTA_REFERRAL_STORAGE_KEY)||null});localStorage.removeItem(CYVANTA_REFERRAL_STORAGE_KEY);if(order.already_unlocked){cyvantaPaidAccess=true;state.premium=true;renderModules();updatePremiumCardVisibility();hideLabGate();return;}
   await loadRazorpaySdk();
   let paymentHandlerStarted=false;const checkout=new Razorpay({key:order.key_id,amount:order.amount,currency:order.currency,name:order.name,description:order.description,order_id:order.order_id,prefill:order.prefill,theme:{color:'#278bcf'},handler:async response=>{    paymentHandlerStarted=true;try{checkout.close();}catch(closeError){console.warn("Razorpay checkout close:",closeError);}
    try{await invokeCyvantaFunction('verify-payment',response);await refreshCyvantaEntitlement();document.getElementById('cyvanta-payment-retry')?.remove();toast('Payment verified. All access is now active.');hideLabGate();renderModules();updatePremiumCardVisibility();}
