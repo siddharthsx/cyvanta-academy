@@ -1,0 +1,2 @@
+timestamp_utc,host,user,event_type,process,pid,parent_process,parent_pid,command_line
+2026-11-17T09:45:12Z,FIN-WS-042,employee01,ProcessStart,powershell.exe,5880,winword.exe,4120,powershell.exe -NoProfile -WindowStyle Hidden -File C:\Users\employee01\AppData\Local\Temp\update.ps1

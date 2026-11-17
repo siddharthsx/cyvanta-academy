@@ -1,0 +1,2 @@
+timestamp_utc,host,src_ip,resolver_ip,query_name,query_type,response_code,answer,ttl
+2026-11-17T09:45:18Z,FIN-WS-042,192.168.30.42,192.168.30.10,cdn-update.example.test,A,NOERROR,198.51.100.77,300

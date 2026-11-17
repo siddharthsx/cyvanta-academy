@@ -1,0 +1,2 @@
+timestamp_utc,host,src_ip,src_port,dst_ip,dst_port,protocol,action,rule,bytes_out,bytes_in
+2026-11-17T09:45:21Z,FIN-WS-042,192.168.30.42,52140,198.51.100.77,443,TCP,ALLOW,OUTBOUND-HTTPS,1840,920
