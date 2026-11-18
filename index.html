@@ -935,21 +935,18 @@ h1 span{background:linear-gradient(95deg,#55c7ff 0%,#7e8cff 55%,#d18aff 100%);-w
 
       <section class="page" id="page-lab">
         <div class="page-intro lab-intro"><div class="eyebrow"><span class="eyebrow-line"></span> CYVANTA RANGE / SOC ENVIRONMENT</div><h1>Welcome to the <span>operations floor.</span></h1><p>Investigate fictional security telemetry. Every alert is a learning opportunity.</p><div class="lab-toolbar"><span class="pill pill-lab"><i class="live-dot"></i> SIMULATION ACTIVE</span><span class="muted-label">ENVIRONMENT: CYVANTA-TRAINING-01</span><button class="btn btn-outline" id="generate-alert">＋ Generate new alert</button></div></div>
-        <div class="soc-shell"><div class="soc-topline"><div><span class="soc-brand-dot"></span><strong>CYVANTA</strong><small>SECURITY OPERATIONS CENTER</small></div><div class="soc-top-meta"><span>● SIMULATED DATA</span><span id="lab-clock">--:--:--</span></div></div><div class="soc-kpis"><div><small>OPEN ALERTS</small><strong id="open-alerts">3</strong></div><div><small>INVESTIGATED</small><strong id="investigated-count">0</strong></div><div><small>CRITICAL / HIGH</small><strong id="high-alerts">2</strong></div><div><small>ENVIRONMENT</small><strong class="healthy">HEALTHY</strong></div></div><div class="soc-workspace"><div class="alert-column"><div class="panel-title"><div><span class="eyebrow">DETECTION QUEUE</span><h3>Security alerts <span class="count-badge" id="alert-count">3</span></h3></div><button class="filter-button" id="filter-alerts">ALL ▾</button></div><div class="alert-list" id="alert-list"></div><div class="queue-note"><span>ⓘ</span> All alerts are fictional training data.</div></div><div class="investigation-column" id="investigation-panel"><div class="empty-investigation"><div class="empty-crosshair">⌖</div><h3>Select an alert to investigate</h3><p>Choose an alert from the detection queue to review its details, inspect evidence and make an analyst decision.</p></div></div></div></div>
+        <div class="soc-workstation" aria-label="Unified SOC analyst workstation"><div class="soc-shell"><div class="soc-topline"><div><span class="soc-brand-dot"></span><strong>CYVANTA</strong><small>SECURITY OPERATIONS CENTER</small></div><div class="soc-top-meta"><span>● SIMULATED DATA</span><span id="lab-clock">--:--:--</span></div></div><div class="soc-kpis"><div><small>OPEN ALERTS</small><strong id="open-alerts">3</strong></div><div><small>INVESTIGATED</small><strong id="investigated-count">0</strong></div><div><small>CRITICAL / HIGH</small><strong id="high-alerts">2</strong></div><div><small>ENVIRONMENT</small><strong class="healthy">HEALTHY</strong></div></div><div class="soc-workspace"><div class="alert-column"><div class="panel-title"><div><span class="eyebrow">DETECTION QUEUE</span><h3>Security alerts <span class="count-badge" id="alert-count">3</span></h3></div><button class="filter-button" id="filter-alerts">ALL ▾</button></div><div class="alert-list" id="alert-list"></div><div class="queue-note"><span>ⓘ</span> All alerts are fictional training data.</div></div><div class="investigation-column" id="investigation-panel"><div class="empty-investigation"><div class="empty-crosshair">⌖</div><h3>Select an alert to investigate</h3><p>Choose an alert from the detection queue to review its details, inspect evidence and make an analyst decision.</p></div></div></div></div>
         <section class="soc-console" aria-label="SOC analyst consoles">
-          <div class="console-heading"><div><div class="eyebrow">ANALYST TOOLKIT / SIMULATED TELEMETRY</div><h2>Investigation workbench</h2><p>Pivot between log search, endpoint telemetry, Windows events and incident case notes.</p></div><span class="pill pill-lab">● LOCAL TRAINING DATA</span></div>
+          <div class="console-heading"><div><div class="eyebrow">SAME WORKSTATION / ANALYST TOOLKIT</div><h2>Investigation consoles</h2><p>Select a console tab to investigate the selected incident using the same training telemetry.</p></div><span class="pill pill-lab">● LOCAL TRAINING DATA</span></div>
           <div class="console-tabs" role="tablist" aria-label="Investigation tools">
-            <button class="console-tab active" data-console="siem">⌕ SIEM Search</button><button class="console-tab" data-console="edr">▣ EDR Explorer</button><button class="console-tab" data-console="windows">▤ Windows Events</button><button class="console-tab" data-console="cases">▧ Case Management</button>
+            <button class="console-tab active" data-console="siem">⌕ SIEM Search</button><button class="console-tab" data-console="edr">▣ EDR Explorer</button><button class="console-tab" data-console="windows">▤ Windows Events</button><button class="console-tab" data-console="cases">▧ Case Management</button><button class="console-tab" data-console="scenario">⚡ Incident Lab</button>
           </div>
           <div class="console-view active" id="console-siem"><div class="console-grid"><div class="console-card"><h3>SIMULATED SPLUNK-STYLE SEARCH</h3><p>Use the training query language to search the fictional event dataset. This is a teaching parser, not a live Splunk connection.</p><div class="query-hints"><button class="query-chip" data-query="search index=security">All security events</button><button class="query-chip" data-query="search index=security EventCode=4625">Failed logons</button><button class="query-chip" data-query="search index=endpoint powershell">PowerShell activity</button><button class="query-chip" data-query="search index=dns | stats count by host">DNS by host</button></div><form class="query-form" id="siem-query-form"><input class="query-input" id="siem-query" value="search index=security" aria-label="SIEM query"/><button class="btn btn-primary" type="submit">Run search ▶</button></form><div class="query-results" id="siem-results" aria-live="polite"></div></div><aside class="console-card"><h3>QUERY QUICK REFERENCE</h3><p class="console-help"><b>search index=security</b><br/>Filter by data index.</p><p class="console-help"><b>EventCode=4625</b><br/>Match a field value.</p><p class="console-help"><b>| stats count by user</b><br/>Count matching events by field.</p><p class="console-help"><b>| table _time, host, user</b><br/>Choose visible fields.</p><p class="console-help"><b>| head 10</b><br/>Limit the result rows.</p><p class="console-help">Try a query chip above, then change one field to explore how filtering changes the evidence.</p></aside></div></div>
           <div class="console-view" id="console-edr"><div class="console-stat-row"><div class="console-stat"><small>ENDPOINTS</small><strong>04</strong></div><div class="console-stat"><small>ACTIVE DETECTIONS</small><strong>02</strong></div><div class="console-stat"><small>ISOLATED (SIMULATED)</small><strong id="edr-isolated-count">00</strong></div></div><div class="console-grid"><div class="console-card"><h3>ENDPOINT INVENTORY</h3><div class="endpoint-list" id="endpoint-list"></div></div><div class="console-card"><h3>PROCESS TREE / DEV-WS-15</h3><p>Example endpoint process ancestry. Select an endpoint to load its training process tree.</p><div class="process-tree" id="process-tree"><div class="parent">explorer.exe (PID 4120)</div><div class="child">└─ chrome.exe (PID 5228)</div><div class="grandchild">└─ updater.exe (PID 6092)</div><div class="grandchild suspicious">└─ powershell.exe (PID 7316) [REVIEW]</div></div><div class="console-actions"><button class="console-btn" id="edr-view-events">View related events</button><button class="console-btn danger" id="edr-isolate">Simulate endpoint isolation</button></div><p class="console-help" id="edr-feedback">Isolation is a fictional action recorded only in this browser session.</p></div></div></div>
           <div class="console-view" id="console-windows"><div class="console-card"><h3>WINDOWS SECURITY & SYSMON EVENT VIEWER</h3><p>Filter common event IDs and inspect the fields an L1 analyst should understand.</p><div class="event-filter"><input id="windows-filter" placeholder="Filter host, user, process or event ID…"/><select id="windows-event-filter"><option value="ALL">All event IDs</option><option>4624</option><option>4625</option><option>4688</option><option>4104</option><option>7045</option><option>1</option><option>3</option><option>10</option></select></div><div class="query-results" id="windows-results"></div><p class="console-help">Training notes: 4624 = successful logon; 4625 = failed logon; 4688 = process creation (when enabled); 4104 = PowerShell script block logging; Sysmon 1 = process creation, 3 = network connection, 10 = process access. Event meaning depends on audit configuration and context.</p></div></div>
           <div class="console-view" id="console-cases"><div class="console-grid"><div class="console-card"><h3>INVESTIGATION REGISTER</h3><p>Submitted decisions, analyst notes and training scores are stored locally in this browser.</p><div id="case-register" class="case-list"></div></div><div class="console-card"><h3>ANALYST SCORECARD</h3><div class="score-panel"><div class="score-tile"><strong id="score-average">—</strong><small>AVG SCORE / 100</small></div><div class="score-tile"><strong id="score-accuracy">—</strong><small>DECISION ACCURACY</small></div><div class="score-tile"><strong id="score-reviewed">0</strong><small>CASES REVIEWED</small></div></div><p class="console-help">Scores reward a correct classification and evidence-based notes. Use the feedback to improve your next investigation.</p><button class="console-btn" id="export-cases">Export investigation report (CSV)</button></div></div></div>
-        </section>
-
-        <section class="soc-console" id="attack-engine" aria-label="Attack scenario engine">
-          <div class="console-heading"><div><div class="eyebrow">CYVANTA RANGE / SCENARIO ENGINE</div><h2>Attack scenario engine</h2><p>Investigate a connected, fictional attack across SIEM, endpoint, Windows and network evidence.</p></div><span class="pill pill-lab">● SCENARIO MODE</span></div>
-          <div class="console-view active" style="display:block">
+        <div class="console-view" id="console-scenario"><div id="attack-engine" aria-label="Incident generation and analyst decision">
+          <div class="scenario-panel-content">
             <div class="console-stat-row">
               <div class="console-stat"><small>SCENARIO</small><strong id="scenario-number">01</strong></div>
               <div class="console-stat"><small>DIFFICULTY</small><strong id="scenario-difficulty">BEGINNER</strong></div>
@@ -987,8 +984,7 @@ h1 span{background:linear-gradient(95deg,#55c7ff 0%,#7e8cff 55%,#d18aff 100%);-w
               </aside>
             </div>
             <div class="lab-disclaimer" style="margin-top:12px">Training only: all identities, domains, IP addresses and telemetry are fictional. No real systems are contacted or changed.</div>
-          </div>
-        </section>
+          </div></div></div></section></div>
 
         <div class="lab-disclaimer">⚠ TRAINING SIMULATION — No real endpoints, accounts, networks or security systems are connected. Response actions only affect this local exercise.</div>
       </section>
@@ -2512,4 +2508,111 @@ figure:has(img), figure:has(picture) { display: none !important; }
 .network-example{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
 .network-rich-section p{line-height:1.8;max-width:90ch}
 @media(max-width:640px){.network-topic-node{grid-template-columns:1fr;gap:.3rem}.network-reference-table{min-width:820px}}
+</style>
+
+<style id="cyvanta-one-workstation-layout">
+/* Structural consolidation: one outer workstation, one navigation bar, one active console at a time. */
+#page-lab .soc-workstation{border:1px solid #29445f;border-radius:10px;overflow:hidden;background:#0b1523;box-shadow:0 12px 34px rgba(0,0,0,.18)}
+#page-lab .soc-workstation>.soc-shell{margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+#page-lab .soc-workstation>.soc-console{margin:0!important;border:0!important;border-top:1px solid #29445f!important;border-radius:0!important;box-shadow:none!important}
+#page-lab .soc-workstation>.soc-console .console-heading{display:none!important}
+#page-lab .soc-workstation .console-tabs{border-top:1px solid #29445f}
+#page-lab .soc-workstation .console-view{display:none}
+#page-lab .soc-workstation .console-view.active{display:block}
+#page-lab #console-scenario{padding:12px}
+#page-lab #attack-engine{width:100%;max-width:100%;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+#page-lab #attack-engine .scenario-panel-content{display:block}
+#page-lab #attack-engine .console-grid{grid-template-columns:minmax(0,1fr) minmax(230px,30%)}
+@media(max-width:760px){
+ #page-lab .soc-workstation{border-radius:0;border-left:0;border-right:0}
+ #page-lab .soc-workstation .soc-workspace{grid-template-columns:minmax(0,1fr)!important}
+ #page-lab .soc-workstation .alert-column{max-height:none}
+ #page-lab .soc-workstation .investigation-column{min-height:170px}
+ #page-lab .soc-workstation .console-tabs{display:flex;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}
+ #page-lab .soc-workstation .console-tab{flex:0 0 auto}
+ #page-lab #console-scenario{padding:9px}
+ #page-lab #attack-engine .console-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
+
+
+<style id="cyvanta-sidebar-mobile-regression-fix">
+/* A collapsed desktop rail must never reserve horizontal space on mobile. */
+@media (max-width: 820px) {
+  .app-shell,
+  .app-shell.lesson-dashboard-collapsed,
+  .app-shell.lesson-dashboard-hidden {
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: clip !important;
+  }
+  .app-shell > .sidebar,
+  .app-shell.lesson-dashboard-collapsed > .sidebar,
+  .app-shell.lesson-dashboard-hidden > .sidebar {
+    width: 248px !important;
+    max-width: min(248px, 86vw) !important;
+    transform: translateX(-100%) !important;
+    left: 0 !important;
+    right: auto !important;
+    z-index: 10050 !important;
+  }
+  .app-shell > .sidebar.open {
+    transform: translateX(0) !important;
+  }
+  .app-shell.lesson-dashboard-collapsed > .main-area,
+  .app-shell.lesson-dashboard-hidden > .main-area,
+  .app-shell > .main-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+  .app-shell > .main-area > .page,
+  .app-shell > .main-area > .topbar {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .app-shell > .main-area > .page {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  .app-shell.lesson-dashboard-collapsed .cyvanta-sidebar-toggle {
+    display: none !important;
+  }
+}
+@media (max-width: 520px) {
+  .app-shell > .main-area > .page {
+    padding-left: 13px !important;
+    padding-right: 13px !important;
+  }
+  #page-learning,
+  #page-learning .learning-layout,
+  #page-learning .module-list,
+  #page-learning .module-card,
+  #page-learning .module-meta,
+  #page-learning .module-side {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  #page-learning .module-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  #page-learning .module-meta {
+    flex: 1 1 calc(100% - 55px);
+    overflow-wrap: anywhere;
+  }
+  #page-learning .module-side {
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    padding-left: 45px;
+  }
+}
 </style>
