@@ -1,49 +1,61 @@
-/* Cyvanta SOC Arena attack-graph engine v1.0.0
- * Deterministic, composable synthetic incident generation. No production telemetry is sent.
+/* Cyvanta SOC Arena ATT&CK-aware incident engine v2.0.0
+ * One coherent incident blueprint per alert. Tactic/technique metadata is explicit and replayable.
  */
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;root.CyvantaAttackGraph=api;})(typeof window!=='undefined'?window:globalThis,function(){
  'use strict';
  const SOURCES=['SIEM','EDR','Windows','Network'];
+ const ATTACK={
+ 'CYV-RANGE-001':{tactics:['Initial Access','Execution','Command and Control'],techniques:[['T1566.001','Spearphishing Attachment'],['T1204.002','Malicious File'],['T1059.001','PowerShell'],['T1071.001','Web Protocols']],rule:'Email attachment followed by Office child process and suspicious egress',playbook:'Phishing / endpoint compromise'},
+ 'CYV-RANGE-002':{tactics:['Credential Access','Initial Access','Lateral Movement'],techniques:[['T1110.003','Password Spraying'],['T1078','Valid Accounts'],['T1021','Remote Services']],rule:'Multi-account authentication failures followed by anomalous successful logon and remote access',playbook:'Credential compromise'},
+ 'CYV-RANGE-003':{tactics:['Credential Access','Persistence','Command and Control'],techniques:[['T1003.001','LSASS Memory'],['T1543.003','Windows Service'],['T1071.001','Web Protocols']],rule:'Untrusted process accesses LSASS, installs service and initiates unusual egress',playbook:'Credential theft / host compromise'},
+ 'CYV-RANGE-004':{tactics:['Credential Access','Initial Access','Persistence'],techniques:[['T1621','Multi-Factor Authentication Request Generation'],['T1078.004','Cloud Accounts'],['T1114.003','Email Forwarding Rule']],rule:'MFA request burst followed by unfamiliar cloud session and mailbox rule creation',playbook:'Cloud account takeover'},
+ 'CYV-RANGE-005':{tactics:['Execution','Impact'],techniques:[['T1059.001','PowerShell'],['T1486','Data Encrypted for Impact'],['T1490','Inhibit System Recovery']],rule:'Unusual script execution followed by mass file changes and backup recovery tampering',playbook:'Ransomware response'},
+ 'CYV-RANGE-006':{tactics:['Collection','Command and Control','Exfiltration'],techniques:[['T1560.001','Archive via Utility'],['T1071.004','DNS'],['T1048','Exfiltration Over Alternative Protocol']],rule:'Sensitive data archive followed by high-volume anomalous DNS activity',playbook:'Suspected data exfiltration'},
+ 'CYV-RANGE-007':{tactics:['Lateral Movement','Execution','Persistence'],techniques:[['T1021.002','SMB/Windows Admin Shares'],['T1569.002','Service Execution'],['T1543.003','Windows Service']],rule:'Remote service activity and service creation across internal hosts',playbook:'Lateral movement'},
+ 'CYV-RANGE-008':{tactics:['Initial Access','Execution','Collection'],techniques:[['T1190','Exploit Public-Facing Application'],['T1059.004','Unix Shell'],['T1213','Data from Information Repositories']],rule:'Public application exploit indicators followed by unexpected process and database access',playbook:'Web application compromise'},
+ 'CYV-FAM-009':{tactics:['Initial Access','Execution','Collection'],techniques:[['T1190','Exploit Public-Facing Application'],['T1059.004','Unix Shell'],['T1213','Data from Information Repositories']],rule:'Exploit-like web requests followed by web worker shell and unusual sensitive database reads',playbook:'Web application compromise'},
+ 'CYV-FAM-010':{tactics:['Initial Access','Discovery','Credential Access'],techniques:[['T1078.004','Cloud Accounts'],['T1580','Cloud Infrastructure Discovery'],['T1528','Steal Application Access Token']],rule:'Risky cloud sign-in followed by resource enumeration and token-backed access',playbook:'Cloud identity compromise'},
+ 'CYV-FAM-011':{tactics:['Credential Access','Privilege Escalation','Persistence'],techniques:[['T1003.001','LSASS Memory'],['T1068','Exploitation for Privilege Escalation'],['T1543.003','Windows Service']],rule:'Credential dumping indicators followed by privilege escalation and service persistence',playbook:'Credential theft / privilege escalation'},
+ 'CYV-FAM-012':{tactics:['Lateral Movement','Execution'],techniques:[['T1021.001','Remote Desktop Protocol'],['T1021.002','SMB/Windows Admin Shares'],['T1569.002','Service Execution']],rule:'Remote logon and admin-share activity followed by remote service execution',playbook:'Lateral movement'},
+ 'CYV-FAM-013':{tactics:['Collection','Exfiltration'],techniques:[['T1560.001','Archive via Utility'],['T1041','Exfiltration Over C2 Channel'],['T1537','Transfer Data to Cloud Account']],rule:'Sensitive file staging followed by outbound transfer to an unapproved cloud destination',playbook:'Data exfiltration'},
+ 'CYV-FAM-014':{tactics:['Command and Control','Exfiltration'],techniques:[['T1071.004','DNS'],['T1001.003','Protocol or Service Impersonation'],['T1048.003','Exfiltration Over Unencrypted Non-C2 Protocol']],rule:'High-entropy DNS beaconing with periodic payload-sized query patterns',playbook:'DNS tunnelling investigation'},
+ 'CYV-FAM-015':{tactics:['Credential Access','Initial Access','Persistence'],techniques:[['T1621','Multi-Factor Authentication Request Generation'],['T1528','Steal Application Access Token'],['T1098','Account Manipulation']],rule:'MFA push fatigue followed by token misuse and identity setting changes',playbook:'Cloud account takeover'},
+ 'CYV-FAM-016':{tactics:['Collection','Exfiltration'],techniques:[['T1005','Data from Local System'],['T1039','Data from Network Shared Drive'],['T1567.002','Exfiltration to Cloud Storage']],rule:'User accesses unusual sensitive datasets and transfers files to an unapproved cloud service',playbook:'Insider threat / data loss'},
+ 'CYV-FAM-017':{tactics:['Impact','Defense Evasion'],techniques:[['T1486','Data Encrypted for Impact'],['T1490','Inhibit System Recovery'],['T1562.001','Disable or Modify Tools']],rule:'Backup tampering and recovery inhibition precede suspicious mass file operations',playbook:'Ransomware response'},
+ 'CYV-FAM-018':{tactics:['Credential Access','Initial Access','Privilege Escalation'],techniques:[['T1110.003','Password Spraying'],['T1078.002','Domain Accounts'],['T1098','Account Manipulation']],rule:'Password spray followed by privileged account use and privilege-related changes',playbook:'Credential compromise'},
+ 'CYV-FAM-019':{tactics:['Initial Access','Persistence','Execution'],techniques:[['T1190','Exploit Public-Facing Application'],['T1505.003','Web Shell'],['T1059.004','Unix Shell']],rule:'Web exploitation indicators followed by web-shell file creation and execution',playbook:'Web server compromise'},
+ 'CYV-FAM-020':{tactics:['Execution'],techniques:[['T1072','Software Deployment Tools']],rule:'Signed software deployment from approved management infrastructure; validate change window and publisher',playbook:'Benign software deployment validation'},
+ 'CYV-FAM-021':{tactics:['Execution'],techniques:[['T1059.001','PowerShell']],rule:'Scheduled backup maintenance with expected parent process, signed binary and approved timing',playbook:'Benign maintenance validation'},
+ 'CYV-FAM-022':{tactics:['Initial Access','Persistence','Collection'],techniques:[['T1528','Steal Application Access Token'],['T1098.003','Additional Cloud Roles'],['T1114.002','Remote Email Collection']],rule:'Unexpected OAuth consent followed by mailbox access and cloud permission changes',playbook:'OAuth / cloud mailbox compromise'},
+ 'CYV-FAM-023':{tactics:['Discovery'],techniques:[['T1046','Network Service Discovery'],['T1018','Remote System Discovery']],rule:'Host discovery and service enumeration exceed the endpoint and network baseline',playbook:'Reconnaissance triage'}
+ };
+ Object.keys(ATTACK).forEach((id,i)=>{ATTACK[id].ruleId=`CYV-DET-${String(i+1).padStart(3,'0')}`;});
  const hash=s=>{let h=2166136261;for(let i=0;i<String(s).length;i++){h^=String(s).charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
  const rngFor=seed=>{let a=hash(seed);return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
  const pick=(r,a)=>a[Math.floor(r()*a.length)];
  const pad=n=>String(n).padStart(2,'0');
- const validTemplate=t=>t&&Array.isArray(t.events)&&Array.isArray(t.objectives)&&t.events.length>=4&&SOURCES.every(s=>t.events.some(e=>e.source===s));
+ const validTemplate=t=>t&&t.id&&Array.isArray(t.events)&&Array.isArray(t.objectives)&&t.events.length>=4&&SOURCES.every(s=>t.events.some(e=>e.source===s))&&ATTACK[t.id];
  function create(templates,level,seed,noiseTemplates){
-  if(!Array.isArray(templates)||templates.length<2)throw new Error('At least two validated incident blueprints are required.');
-  const random=rngFor(seed),valid=templates.filter(validTemplate);if(valid.length<2)throw new Error('At least two blueprints must cover SIEM, EDR, Windows and Network.');
-  const count=level==='BEGINNER'?2:level==='INTERMEDIATE'?2+Math.floor(random()*2):3;
-  const chosen=[];while(chosen.length<count){const t=pick(random,valid);if(!chosen.includes(t))chosen.push(t)}
-  const incidentId='CYV-GRAPH-'+hash(seed).toString(16).toUpperCase();
+  const valid=(templates||[]).filter(validTemplate);if(!valid.length)throw new Error('No ATT&CK-mapped incident blueprints available.');
+  const random=rngFor(seed),template=pick(random,valid),attack=ATTACK[template.id],incidentId='CYV-ATTACK-'+hash(seed).toString(16).toUpperCase();
   const identities=['analyst.training','svc.buildagent','j.singh','m.fernandez','cloud.ops'];
   const assets=['FIN-WS-014','ENG-LT-022','APP-SRV-03','FILE-SRV-08','IDP-NODE-02','DB-NODE-04'];
   const ips=['192.0.2.41','198.51.100.27','203.0.113.63','192.0.2.88'];
-  const user=pick(random,identities),sourceIp=pick(random,ips),hostA=pick(random,assets),hostB=pick(random,assets.filter(x=>x!==hostA));
-  const stages=chosen.map((t,i)=>({stageId:`STAGE-${i+1}`,templateId:t.id,title:t.title,host:i===0?hostA:hostB,user,dependsOn:i?`STAGE-${i}`:null,classification:t.expected||'True Positive'}));
-  let events=[],objectives=[];let tick=0;
-  chosen.forEach((t,stageIndex)=>{
-   const stage=stages[stageIndex];
-   t.events.forEach((e,j)=>{
-    const total=tick*4+j*2+Math.floor(random()*2),hh=8+Math.floor(total/60),mm=total%60,ss=Math.floor(random()*60);
-    events.push({...e,time:`${pad(hh)}:${pad(mm)}:${pad(ss)}`,eventId:`${incidentId}-E${pad(events.length+1)}`,scenarioId:incidentId,incidentId,stageId:stage.stageId,host:stage.host,user:stage.user,sourceIp,correlationId:incidentId,source:e.source,detail:`[${stage.stageId} · ${stage.host} · ${stage.user}] ${e.detail}`});
-   });
-   t.objectives.forEach((o,j)=>objectives.push({...o,id:`${stage.stageId}-${o.id||j}`,stageId:stage.stageId,weight:Math.floor(50/Math.max(1,chosen.length)/t.objectives.length)}));
-   tick+=t.events.length+2;
+  const user=pick(random,identities),sourceIp=pick(random,ips),host=template.host||pick(random,assets);
+  const path=attack.techniques.map((x,i)=>({stepId:`STEP-${pad(i+1)}`,tactic:attack.tactics[Math.min(i,attack.tactics.length-1)],techniqueId:x[0],technique:x[1],stageIndex:i}));
+  const events=template.events.map((e,i)=>{
+   const total=i*3+Math.floor(random()*2),step=path[Math.min(path.length-1,Math.floor(i*path.length/template.events.length))];
+   return {...e,time:`${pad(8+Math.floor(total/60))}:${pad(total%60)}:${pad(Math.floor(random()*60))}`,stageId:step.stepId,eventId:`${incidentId}-E${pad(i+1)}`,scenarioId:incidentId,incidentId,stepId:step.stepId,tactic:step.tactic,techniqueId:step.techniqueId,technique:step.technique,host,user,sourceIp,correlationId:incidentId,mitre:{tactic:step.tactic,techniqueId:step.techniqueId,technique:step.technique}};
   });
-  // The same benign events are attached to the incident graph, but never to its answer key.
   const noiseCount=level==='BEGINNER'?0:level==='INTERMEDIATE'?4:10;
   const benign=(noiseTemplates&&noiseTemplates.length)?noiseTemplates:[{source:'Windows',title:'Approved software inventory',detail:'A signed inventory agent reads installed application metadata.'},{source:'Network',title:'Routine DNS resolution',detail:'The endpoint resolves an approved internal service.'},{source:'EDR',title:'Known administrative utility',detail:'A signed administration tool runs from its managed installation path.'},{source:'SIEM',title:'Expected authentication activity',detail:'A user completes a normal authentication from a managed device.'}];
-  for(let i=0;i<noiseCount&&benign.length;i++){
-   const n=pick(random,benign),total=tick*4+i*3;
-   events.push({...n,time:`${pad(8+Math.floor(total/60))}:${pad(total%60)}:${pad(Math.floor(random()*60))}`,eventId:`${incidentId}-N${pad(i+1)}`,scenarioId:incidentId,incidentId,stageId:'BACKGROUND',host:pick(random,assets),user:pick(random,identities),sourceIp:pick(random,ips),correlationId:incidentId,benign:true});
-  }
+  for(let i=0;i<noiseCount;i++){const n=pick(random,benign);events.push({...n,time:`${pad(8+Math.floor((events.length+i*2)/60))}:${pad((events.length+i*2)%60)}:${pad(Math.floor(random()*60))}`,eventId:`${incidentId}-N${pad(i+1)}`,scenarioId:incidentId,incidentId,stepId:'BACKGROUND',tactic:'N/A',techniqueId:null,technique:'Benign background activity',host:pick(random,assets),user:pick(random,identities),sourceIp:pick(random,ips),correlationId:incidentId,benign:true});}
   events.sort((a,b)=>a.time.localeCompare(b.time));
-  const malicious=chosen.some(t=>t.expected==='True Positive');
-  const response=chosen.length>2?'Isolate affected systems and disable compromised account':(chosen[0].response||'Preserve evidence and escalate for review');
-  const graph={incidentId,seed:String(seed),difficulty:level,stages,edges:stages.filter(s=>s.dependsOn).map(s=>({from:s.dependsOn,to:s.stageId,type:'temporal-correlation'})),events,objectives,expected:malicious?'True Positive':'False Positive',response,createdAt:new Date(hash(seed)*1000).toISOString()};
-  const errors=validate(graph);if(errors.length)throw new Error('Generated incident failed validation: '+errors.join('; '));
-  return graph;
+  const steps=path.map(s=>({...s,stageId:s.stepId,templateId:template.id,title:`${s.tactic}: ${s.techniqueId}`,host,user,dependsOn:s.stageIndex?path[s.stageIndex-1].stepId:null}));
+  const objectives=template.objectives.map((o,i)=>({...o,id:`OBJ-${pad(i+1)}-${o.id||i}`,stepId:path[Math.min(path.length-1,Math.floor(i*path.length/template.objectives.length))].stepId,stageId:path[Math.min(path.length-1,Math.floor(i*path.length/template.objectives.length))].stepId,weight:Math.floor(100/template.objectives.length)}));
+  const graph={incidentId,seed:String(seed),difficulty:level,templateId:template.id,title:template.title,stages:steps,attackPath:steps.map(s=>({tactic:s.tactic,techniqueId:s.techniqueId,technique:s.technique})),mitre:{framework:'MITRE ATT&CK Enterprise',mapping:attack.techniques.map((x,i)=>({tactic:attack.tactics[Math.min(i,attack.tactics.length-1)],techniqueId:x[0],technique:x[1]})),ruleId:attack.ruleId,detectionRule:attack.rule,playbook:attack.playbook},events,objectives,expected:template.expected||'True Positive',response:template.response||'Preserve evidence and escalate for review',createdAt:new Date(hash(seed)*1000).toISOString()};
+  const errors=validate(graph);if(errors.length)throw new Error('Generated incident failed validation: '+errors.join('; '));return graph;
  }
- function validate(g){const e=[];if(!g||!g.incidentId)e.push('missing incident ID');if(!g||!Array.isArray(g.stages)||g.stages.length<2)e.push('requires at least two stages');if(!g||!Array.isArray(g.events)||!g.events.length)e.push('missing events');if(!g||!Array.isArray(g.objectives)||!g.objectives.length)e.push('missing answer rubric');const ids=new Set((g?.stages||[]).map(s=>s.stageId));for(const s of g?.stages||[])if(s.dependsOn&&!ids.has(s.dependsOn))e.push(`unresolved dependency ${s.dependsOn}`);for(const x of g?.events||[]){if(x.incidentId!==g.incidentId)e.push('event incident ID mismatch');if(!SOURCES.includes(x.source))e.push('unsupported telemetry source');if(!x.eventId)e.push('event missing stable ID');if(!x.host||!x.user)e.push('event missing identity/asset context')}for(const o of g?.objectives||[])if(!ids.has(o.stageId))e.push('rubric references unknown stage');return [...new Set(e)];}
- return {version:'1.0.0',sources:SOURCES,create,validate,hash};
+ function validate(g){const e=[];if(!g?.incidentId)e.push('missing incident ID');if(!Array.isArray(g?.stages)||!g.stages.length)e.push('missing ATT&CK path');if(!Array.isArray(g?.events)||!g.events.length)e.push('missing events');if(!Array.isArray(g?.objectives)||!g.objectives.length)e.push('missing answer rubric');if(!g?.mitre?.mapping?.length)e.push('missing MITRE mapping');const steps=new Set((g?.stages||[]).map(s=>s.stepId));for(const s of g?.stages||[]){if(!s.techniqueId||!s.tactic)e.push('ATT&CK step missing tactic/technique');if(s.dependsOn&&!steps.has(s.dependsOn))e.push('unresolved ATT&CK dependency');}const ids=new Set();for(const x of g?.events||[]){if(x.incidentId!==g.incidentId)e.push('event incident ID mismatch');if(!SOURCES.includes(x.source))e.push('unsupported telemetry source');if(!x.eventId||ids.has(x.eventId))e.push('missing or duplicate event ID');ids.add(x.eventId);if(!x.host||!x.user)e.push('event missing identity/asset context');if(!x.benign&&(!x.techniqueId||!steps.has(x.stepId)))e.push('malicious event missing ATT&CK step');}for(const o of g?.objectives||[])if(!steps.has(o.stepId))e.push('rubric references unknown ATT&CK step');return [...new Set(e)];}
+ return {version:'2.0.0',sources:SOURCES,attackCatalog:ATTACK,create,validate,hash};
 });

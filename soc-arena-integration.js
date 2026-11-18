@@ -12,14 +12,14 @@
   const graph=engine.create(base,level,seed,proceduralNoise);
   const first=base.find(t=>t.id===graph.stages[0].templateId);
   const sc={
-   id:graph.incidentId,templateId:graph.stages.map(s=>s.templateId).join('+'),templateIds:graph.stages.map(s=>s.templateId),
-   title:`${graph.stages.length}-stage incident: ${graph.stages.map(s=>s.title).join(' → ')}`,
+   id:graph.incidentId,templateId:graph.templateId,templateIds:[graph.templateId],
+   title:graph.title,
    difficulty:level,generated:true,seed:graph.seed,host:[...new Set(graph.stages.map(s=>s.host))].join(' → '),user:graph.stages[0].user,sourceIp:graph.events.find(e=>!e.benign)?.sourceIp,
-   expected:graph.expected,response:graph.response,brief:`A composed ${graph.stages.length}-stage investigation. Reconstruct the sequence across ${graph.stages.length} linked attack stages. Validate the initiating activity, movement between assets, scope and impact. Background activity is intentionally mixed into the same timeline.`,
+   expected:graph.expected,response:graph.response,brief:`Investigate ${graph.title} as one coherent incident. MITRE ATT&CK: ${graph.mitre.mapping.map(x=>`${x.tactic} · ${x.techniqueId} ${x.technique}`).join(' | ')}. Validate the technique evidence across telemetry, distinguish malicious activity from background noise and choose a proportionate response. Detection analytic ${graph.mitre.ruleId}: ${graph.mitre.detectionRule}.`,  
    events:graph.events.map(e=>({...e,detail:`${e.detail}${e.benign?' [BACKGROUND / BASELINE]':''}`})),
    objectives:graph.objectives.map(o=>({...o,label:`${o.label} (${o.stageId})`})),
-   explain:`Ground truth contains ${graph.stages.length} linked stages: ${graph.stages.map(s=>s.title).join(' → ')}. Stage dependencies: ${graph.edges.map(e=>e.from+' → '+e.to).join(', ')||'none'}. ${graph.stages.map(s=>base.find(t=>t.id===s.templateId)?.explain||'').filter(Boolean).join(' ')} All telemetry is fictional training data.`,
-   attackGraph:graph
+   explain:`ATT&CK mapping: ${graph.mitre.mapping.map(x=>`${x.tactic} — ${x.techniqueId} ${x.technique}`).join('; ')}. Detection logic: ${graph.mitre.detectionRule}. Recommended playbook: ${graph.mitre.playbook}. ${base.find(t=>t.id===graph.templateId)?.explain||''} All telemetry is fictional training data.`, 
+   attackGraph:graph,mitre:graph.mitre
   };
   const errors=engine.validate(graph);if(errors.length)throw new Error(errors.join('; '));
   attackScenarios.push(sc);activeScenario=attackScenarios.length-1;
@@ -27,9 +27,9 @@
   while(generatedIndexes.length>100){const idx=generatedIndexes.shift();attackScenarios.splice(idx,1);if(activeScenario>idx)activeScenario--;}
   activeScenario=attackScenarios.length-1;
   refreshScenarioPicker(activeScenario);scenarioPicker.value=String(activeScenario);renderScenario();
-  $('scenario-level-help').textContent=`Composed ${graph.stages.length}-stage incident · ${level} · ${graph.events.length} events · seed ${graph.seed}`;
+  $('scenario-level-help').textContent=`${graph.mitre.mapping.length} ATT&CK techniques · ${graph.mitre.mapping.map(x=>x.tactic).join(' → ')} · ${level} · ${graph.events.length} events`;
   window.dispatchEvent(new CustomEvent('cyvanta:soc-incident-generated',{detail:{incidentId:graph.incidentId,stages:graph.stages.length,events:graph.events.length,validation:'passed'}}));
-  toast('Correlated multi-stage incident generated.');
+  toast('ATT&CK-mapped incident generated.');
  }
  // Use the attack-graph composer for every new case. Existing hand-authored cases remain selectable.
  window.generateProceduralInvestigation=generateComposedIncident;
