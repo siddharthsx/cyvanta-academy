@@ -957,7 +957,14 @@ h1 span{background:linear-gradient(95deg,#55c7ff 0%,#7e8cff 55%,#d18aff 100%);-w
             </div>
             <div class="console-grid">
               <div class="console-card">
-                <div class="event-filter"><select id="scenario-picker" aria-label="Choose attack scenario"></select><button class="console-btn" id="scenario-new">Generate scenario ↻</button></div>
+                <div class="event-filter" style="flex-wrap:wrap;gap:8px">
+                  <label class="console-help" for="scenario-level" style="display:flex;align-items:center;gap:8px">ALERT DIFFICULTY
+                    <select class="console-select" id="scenario-level" aria-label="Choose alert difficulty" style="min-width:150px"><option value="ALL">Mixed difficulty</option><option value="BEGINNER">L1 · Beginner</option><option value="INTERMEDIATE">L2 · Intermediate</option><option value="ADVANCED">L3 · Advanced</option></select>
+                  </label>
+                  <select id="scenario-picker" aria-label="Choose attack scenario"></select>
+                  <button class="console-btn" id="scenario-new">Generate alert ↻</button>
+                </div>
+                <p class="console-help" id="scenario-level-help" aria-live="polite">Choose the complexity of alerts you want to handle. Generate fresh fictional investigations from validated scenario templates.</p>
                 <h3 id="scenario-title">Scenario briefing</h3><p id="scenario-brief"></p>
                 <div class="eyebrow" style="margin:14px 0 8px">INVESTIGATION WORKFLOW / COLLECT EVIDENCE</div>
                 <div id="scenario-stage-buttons" class="event-filter"></div>
@@ -971,8 +978,10 @@ h1 span{background:linear-gradient(95deg,#55c7ff 0%,#7e8cff 55%,#d18aff 100%);-w
               <aside class="console-card">
                 <h3>ANALYST DECISION</h3><p>Review the timeline and correlate evidence before submitting your assessment.</p>
                 <label class="console-help" for="scenario-classification">Classification</label><select class="console-select" id="scenario-classification"><option value="">Select classification…</option><option>True Positive</option><option>False Positive</option><option>Needs Further Investigation</option></select>
+                <div class="eyebrow" style="margin:14px 0 8px">EVIDENCE VALIDATION / SELECT WHAT THE LOGS SUPPORT</div>
+                <div id="scenario-objectives" class="case-list" aria-label="Evidence validation checklist"></div>
                 <label class="console-help" for="scenario-notes" style="display:block;margin-top:12px">Evidence and reasoning (minimum 40 characters)</label><textarea class="console-textarea" id="scenario-notes" rows="6" placeholder="Describe the sequence, evidence, affected asset, impact and recommended response…"></textarea>
-                <label class="console-help" for="scenario-response" style="display:block;margin-top:12px">Recommended response</label><select class="console-select" id="scenario-response"><option value="">Select response…</option><option>Isolate endpoint and preserve evidence</option><option>Disable account, revoke sessions and block source</option><option>Isolate server and initiate incident response</option><option>Monitor only; no containment</option><option>Escalate for further investigation</option></select>
+                <label class="console-help" for="scenario-response" style="display:block;margin-top:12px">Recommended response</label><select class="console-select" id="scenario-response"><option value="">Select response…</option><option>Isolate endpoint and preserve evidence</option><option>Disable account, revoke sessions and block source</option><option>Isolate server and initiate incident response</option><option>Revoke sessions and reset credentials</option><option>Isolate endpoint and preserve evidence</option><option>Isolate affected systems and disable compromised account</option><option>Block malicious source and escalate to application security</option><option>Monitor only; no containment</option><option>Escalate for further investigation</option></select>
                 <div class="console-actions"><button class="btn btn-primary" id="scenario-submit">Submit investigation ✓</button><button class="console-btn" id="scenario-reset">Reset attempt</button><button class="console-btn" id="scenario-report" disabled>Export incident report ↓</button></div>
                 <div id="scenario-feedback" class="console-help" aria-live="polite" style="margin-top:12px"></div>
               </aside>
@@ -1184,7 +1193,7 @@ function switchCyvantaStateOwner(ownerId=null){
  cyvantaStateOwner=ownerId||null;
  state=loadState(cyvantaStateOwner);
  window.cyvantaCloudProgressReady=false;window.cyvantaCloudProgress=[];
- updateProgress();renderModules();
+ updateProgress();renderModules();if(typeof renderScenario==='function')renderScenario();
 }
 function saveState(){
  if(cyvantaStateOwner){
@@ -1799,10 +1808,10 @@ const endpointData=[
 ];
 let selectedEndpoint='DEV-WS-15';
 function renderTable(rows,fields){if(!rows.length)return '<div style="padding:18px;color:#8292a9;font-size:10px">No matching events. Try broadening your search.</div>';return `<table class="data-table"><thead><tr>${fields.map(f=>`<th>${f}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${fields.map(f=>`<td>${String(r[f]??'—').replace(/</g,'&lt;')}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
-function runSPL(query){let q=query.trim();if(!q)return {rows:[],fields:['_time','host','EventCode','user','message'],error:'Enter a query.'};let parts=q.split('|').map(x=>x.trim());let base=parts.shift();let rows=trainingEvents.filter(e=>{let terms=base.replace(/^search\s*/i,'').split(/\s+/).filter(Boolean);return terms.every(term=>{if(term.toLowerCase().startsWith('index='))return e.index.toLowerCase()===term.split('=')[1].toLowerCase();let m=term.match(/^([\w]+)=(.+)$/);if(m)return String(e[m[1]]??'').toLowerCase()===m[2].replace(/^"|"$/g,'').toLowerCase();return Object.values(e).some(v=>String(v).toLowerCase().includes(term.toLowerCase()))})});let fields=['_time','index','EventCode','host','user','src_ip','process','message'];for(const p of parts){if(/^head\s+\d+/i.test(p))rows=rows.slice(0,Math.max(1,Math.min(100,Number(p.match(/\d+/)[0]))));else if(/^table\s+/i.test(p))fields=p.replace(/^table\s+/i,'').split(',').map(x=>x.trim());else if(/^stats\s+count\s+by\s+/i.test(p)){const f=p.replace(/^stats\s+count\s+by\s+/i,'').trim();const counts={};rows.forEach(r=>counts[r[f]??'unknown']=(counts[r[f]??'unknown']||0)+1);rows=Object.entries(counts).map(([k,v])=>({[f]:k,count:v}));fields=[f,'count']}else if(/^sort\s+/i.test(p)){const f=p.replace(/^sort\s+/i,'').replace(/^-/, '').trim();rows.sort((a,b)=>String(a[f]??'').localeCompare(String(b[f]??'')));if(p.includes('-'))rows.reverse()}else if(p){return {rows:[],fields,error:`Unsupported command: ${p}. Try table, head, sort or stats count by <field>.`}}}return {rows,fields,error:''}}
+function runSPL(query){let q=query.trim();if(!q)return {rows:[],fields:['_time','host','EventCode','user','message'],error:'Enter a query.'};let parts=q.split('|').map(x=>x.trim());let base=parts.shift();let rows=[...trainingEvents,...(window.cyvantaScenarioTelemetry||[])].filter(e=>{let terms=base.replace(/^search\s*/i,'').split(/\s+/).filter(Boolean);return terms.every(term=>{if(term.toLowerCase().startsWith('index='))return e.index.toLowerCase()===term.split('=')[1].toLowerCase();let m=term.match(/^([\w]+)=(.+)$/);if(m)return String(e[m[1]]??'').toLowerCase()===m[2].replace(/^"|"$/g,'').toLowerCase();return Object.values(e).some(v=>String(v).toLowerCase().includes(term.toLowerCase()))})});let fields=['_time','index','EventCode','host','user','src_ip','process','message'];for(const p of parts){if(/^head\s+\d+/i.test(p))rows=rows.slice(0,Math.max(1,Math.min(100,Number(p.match(/\d+/)[0]))));else if(/^table\s+/i.test(p))fields=p.replace(/^table\s+/i,'').split(',').map(x=>x.trim());else if(/^stats\s+count\s+by\s+/i.test(p)){const f=p.replace(/^stats\s+count\s+by\s+/i,'').trim();const counts={};rows.forEach(r=>counts[r[f]??'unknown']=(counts[r[f]??'unknown']||0)+1);rows=Object.entries(counts).map(([k,v])=>({[f]:k,count:v}));fields=[f,'count']}else if(/^sort\s+/i.test(p)){const f=p.replace(/^sort\s+/i,'').replace(/^-/, '').trim();rows.sort((a,b)=>String(a[f]??'').localeCompare(String(b[f]??'')));if(p.includes('-'))rows.reverse()}else if(p){return {rows:[],fields,error:`Unsupported command: ${p}. Try table, head, sort or stats count by <field>.`}}}return {rows,fields,error:''}}
 function runSiem(){const q=document.getElementById('siem-query').value;const out=runSPL(q);document.getElementById('siem-results').innerHTML=out.error?`<div style="padding:12px;color:#ffb1b6;font-size:10px">${out.error}</div>`:renderTable(out.rows,out.fields);}
-function renderEndpoint(){const list=document.getElementById('endpoint-list');list.innerHTML=endpointData.map(e=>`<div class="endpoint-row" data-host="${e.host}"><div><strong>${e.host}</strong><small>${e.user} · ${e.ip} · ${e.os}</small></div><span class="${e.risk==='Critical'||e.risk==='High'?'status-bad':'status-risk'}">${state.isolatedEndpoints.includes(e.host)?'ISOLATED':e.risk.toUpperCase()}</span></div>`).join('');list.querySelectorAll('[data-host]').forEach(el=>el.addEventListener('click',()=>{selectedEndpoint=el.dataset.host;const e=endpointData.find(x=>x.host===selectedEndpoint);document.querySelector('#console-edr .console-card:nth-child(2) h3').textContent='PROCESS TREE / '+e.host;document.getElementById('process-tree').innerHTML=e.process.map((p,i)=>`<div class="${i===0?'parent':i===e.process.length-1?'grandchild suspicious':'child'}">${i?'└─ ':''}${p}</div>`).join('');document.getElementById('edr-feedback').textContent=`Selected ${e.host}. Review process ancestry, signer, hash, command line and network activity.`; }));document.getElementById('edr-isolated-count').textContent=String(state.isolatedEndpoints.length).padStart(2,'0')}
-function renderWindows(){const term=(document.getElementById('windows-filter')?.value||'').toLowerCase();const id=document.getElementById('windows-event-filter')?.value||'ALL';const rows=trainingEvents.filter(e=>(id==='ALL'||e.EventCode===id)&&(!term||Object.values(e).some(v=>String(v).toLowerCase().includes(term))));document.getElementById('windows-results').innerHTML=renderTable(rows,[' _time'.trim(),'EventCode','host','user','process','action','message'])}
+function renderEndpoint(){const list=document.getElementById('endpoint-list');const scenarioHost=attackScenarios[activeScenario];const dynamicEndpoint={host:scenarioHost.host,user:scenarioHost.user||(scenarioHost.id.endsWith('001')?'finance.user':scenarioHost.id.endsWith('002')?'finance.admin':'svc.backup'),ip:scenarioHost.sourceIp||(scenarioHost.id.endsWith('001')?'198.51.100.24':scenarioHost.id.endsWith('002')?'203.0.113.44':'192.0.2.66'),os:'Windows training endpoint',risk:'Critical',process:scenarioHost.events.filter(x=>x.source==='EDR'||x.source==='Windows').map(x=>x.title+' — '+x.detail)};const inventory=[...endpointData.filter(e=>e.host!==dynamicEndpoint.host),dynamicEndpoint];list.innerHTML=inventory.map(e=>`<div class="endpoint-row" data-host="${e.host}"><div><strong>${e.host}</strong><small>${e.user} · ${e.ip} · ${e.os}</small></div><span class="${e.risk==='Critical'||e.risk==='High'?'status-bad':'status-risk'}">${state.isolatedEndpoints.includes(e.host)?'ISOLATED':e.risk.toUpperCase()}</span></div>`).join('');list.querySelectorAll('[data-host]').forEach(el=>el.addEventListener('click',()=>{selectedEndpoint=el.dataset.host;const e=inventory.find(x=>x.host===selectedEndpoint);document.querySelector('#console-edr .console-card:nth-child(2) h3').textContent='PROCESS TREE / '+e.host;document.getElementById('process-tree').innerHTML=e.process.map((p,i)=>`<div class="${i===0?'parent':i===e.process.length-1?'grandchild suspicious':'child'}">${i?'└─ ':''}${p}</div>`).join('');document.getElementById('edr-feedback').textContent=`Selected ${e.host}. Review process ancestry, signer, hash, command line and network activity.`; }));document.getElementById('edr-isolated-count').textContent=String(state.isolatedEndpoints.length).padStart(2,'0')}
+function renderWindows(){const term=(document.getElementById('windows-filter')?.value||'').toLowerCase();const id=document.getElementById('windows-event-filter')?.value||'ALL';const rows=[...trainingEvents,...(window.cyvantaScenarioTelemetry||[])].filter(e=>(id==='ALL'||e.EventCode===id)&&(!term||Object.values(e).some(v=>String(v).toLowerCase().includes(term))));document.getElementById('windows-results').innerHTML=renderTable(rows,[' _time'.trim(),'EventCode','host','user','process','action','message'])}
 function renderWorkbench(){const records=Object.values(state.investigationRecords||{}).sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt));document.getElementById('case-register').innerHTML=records.length?records.map(r=>`<div class="case-row"><strong>${r.id} · ${r.title}</strong><p>${r.classification} · ${r.score}/100 · ${r.correct?'Correct':'Review recommended'}</p><p>${r.notes.replace(/</g,'&lt;')}</p></div>`).join(''):'<p>No submitted investigations yet. Complete an alert investigation to create your first case record.</p>';const avg=records.length?Math.round(records.reduce((s,r)=>s+r.score,0)/records.length):null;const accuracy=records.length?Math.round(records.filter(r=>r.correct).length/records.length*100):null;document.getElementById('score-average').textContent=avg===null?'—':avg;document.getElementById('score-accuracy').textContent=accuracy===null?'—':accuracy+'%';document.getElementById('score-reviewed').textContent=records.length;}
 function activateConsole(name){document.querySelectorAll('.console-tab').forEach(b=>b.classList.toggle('active',b.dataset.console===name));document.querySelectorAll('.console-view').forEach(v=>v.classList.toggle('active',v.id==='console-'+name));if(name==='siem')runSiem();if(name==='edr')renderEndpoint();if(name==='windows')renderWindows();if(name==='cases')renderWorkbench()}
 document.querySelectorAll('.console-tab').forEach(b=>b.addEventListener('click',()=>activateConsole(b.dataset.console)));
@@ -1821,21 +1830,57 @@ const attackScenarios = [
   {time:'09:16:42',source:'EDR',title:'Encoded PowerShell command',detail:'powershell.exe started with a hidden window and encoded command-line argument. Parent process: WINWORD.EXE.'},
   {time:'09:16:49',source:'Network',title:'Unusual outbound connection',detail:'The same endpoint initiated an outbound HTTPS connection to update-check.example-training.invalid shortly after script execution.'},
   {time:'09:17:03',source:'EDR',title:'Suspicious child process',detail:'A script interpreter spawned an unfamiliar executable in the user profile temporary directory.'}
- ],explain:'The sequence connects a suspicious email, Office spawning PowerShell, encoded execution and a subsequent outbound connection. Together these are strong indicators of compromise. Preserve evidence and isolate the affected endpoint using the approved response process.'},
+ ],objectives:[{id:'email',label:'Unexpected invoice attachment was delivered to the finance user',weight:10},{id:'office',label:'WINWORD.EXE spawned PowerShell on the affected endpoint',weight:10},{id:'encoded',label:'PowerShell used a hidden or encoded command',weight:10},{id:'egress',label:'The endpoint made suspicious outbound HTTPS activity after execution',weight:10},{id:'scope',label:'A second-stage executable appeared in the user temporary directory',weight:10}],explain:'The sequence connects a suspicious email, Office spawning PowerShell, encoded execution and a subsequent outbound connection. Together these are strong indicators of compromise. Preserve evidence and isolate the affected endpoint using the approved response process.'},
  {id:'CYV-RANGE-002',title:'Password spray and account compromise',difficulty:'INTERMEDIATE',brief:'Identity monitoring detects failures across multiple accounts followed by a successful sign-in to a privileged account from an unfamiliar source. Correlate authentication and identity telemetry across all consoles.',host:'IDENTITY / FINANCE',expected:'True Positive',response:'Disable account, revoke sessions and block source',events:[
   {time:'14:02:11',source:'SIEM',title:'Authentication failure burst',detail:'Event ID 4625 failures appear against 18 user accounts from one external source over four minutes.'},
   {time:'14:04:32',source:'Windows',title:'Event ID 4624 — successful logon',detail:'A successful network logon is recorded for finance.admin shortly after repeated failures.'},
   {time:'14:04:35',source:'SIEM',title:'New source and unusual sign-in',detail:'Identity telemetry shows a source and device not previously associated with finance.admin.'},
   {time:'14:05:08',source:'EDR',title:'Privileged session activity',detail:'The account accesses a finance workstation it has not previously used.'},
   {time:'14:06:20',source:'Network',title:'Remote access session',detail:'A new remote session originates from the same unfamiliar source address.'}
- ],explain:'A distributed pattern of failures followed by a successful sign-in and unusual privileged activity is consistent with password spraying followed by account compromise. Validate MFA and identity-provider records, disable or secure the account, revoke sessions and block the source according to policy.'},
+ ],objectives:[{id:'spray',label:'Failures targeted many accounts from one external source',weight:10},{id:'success',label:'A successful logon followed the failure burst',weight:10},{id:'identity',label:'The sign-in source or device was unfamiliar for the privileged account',weight:10},{id:'privilege',label:'The account accessed a workstation it had not used before',weight:10},{id:'remote',label:'A remote session came from the same unfamiliar source',weight:10}],explain:'A distributed pattern of failures followed by a successful sign-in and unusual privileged activity is consistent with password spraying followed by account compromise. Validate MFA and identity-provider records, disable or secure the account, revoke sessions and block the source according to policy.'},
  {id:'CYV-RANGE-003',title:'Suspicious LSASS access on a server',difficulty:'ADVANCED',brief:'Endpoint telemetry on a backup server reports unusual process access to LSASS, followed by service creation. Determine the likely risk and immediate response.',host:'OPS-SRV-02',expected:'True Positive',response:'Isolate server and initiate incident response',events:[
   {time:'02:41:10',source:'EDR',title:'Untrusted process execution',detail:'An unsigned executable launched from a temporary directory on OPS-SRV-02.'},
   {time:'02:41:16',source:'Windows',title:'Sysmon Event ID 10 — process access',detail:'The process requests access to lsass.exe with an unusual access mask.'},
   {time:'02:41:22',source:'SIEM',title:'Credential access detection',detail:'Endpoint detection correlates suspicious LSASS access with an untrusted process.'},
   {time:'02:42:04',source:'Windows',title:'Event ID 7045 — service installed',detail:'A previously unseen service is installed shortly after the LSASS access event.'},
   {time:'02:42:19',source:'Network',title:'Unexpected server egress',detail:'OPS-SRV-02 initiates a new outbound connection not present in its baseline.'}
- ],explain:'Untrusted execution, LSASS process access, new service installation and unusual egress form a high-risk sequence consistent with credential access and possible persistence. Escalate immediately, isolate under the server containment procedure and preserve volatile and disk evidence.'}
+ ],objectives:[{id:'unsigned',label:'An unsigned executable ran from a temporary directory',weight:10},{id:'lsass',label:'The process accessed lsass.exe with an unusual access mask',weight:10},{id:'detect',label:'Endpoint detection correlated the LSASS access',weight:10},{id:'service',label:'A previously unseen service was installed shortly afterwards',weight:10},{id:'egress',label:'The server initiated unexpected outbound network activity',weight:10}],explain:'Untrusted execution, LSASS process access, new service installation and unusual egress form a high-risk sequence consistent with credential access and possible persistence. Escalate immediately, isolate under the server containment procedure and preserve volatile and disk evidence.'}
+ ,
+ {id:'CYV-RANGE-004',title:'MFA fatigue and suspicious cloud sign-in',difficulty:'INTERMEDIATE',brief:'A user reports repeated push notifications they did not initiate. Identity telemetry then records a successful sign-in from a new device. Establish whether the session is trustworthy and determine the containment priority.',host:'CLOUD / finance.user',expected:'True Positive',response:'Revoke sessions and reset credentials',events:[
+  {time:'08:21:03',source:'SIEM',title:'Repeated MFA push requests',detail:'Identity provider records 19 push challenges for finance.user in 90 seconds; the user denies initiating them.'},
+  {time:'08:22:11',source:'Windows',title:'Event ID 4624 — new interactive session',detail:'A successful sign-in is recorded from an unfamiliar device after the MFA burst.'},
+  {time:'08:22:18',source:'EDR',title:'New browser session on unmanaged device',detail:'Browser telemetry shows a new session with no managed endpoint posture signal.'},
+  {time:'08:23:02',source:'Network',title:'New geography and ASN',detail:'The session originates from a previously unseen network provider and source address.'},
+  {time:'08:24:40',source:'SIEM',title:'Mailbox rule created',detail:'A new inbox forwarding rule is created shortly after the suspicious session.'}
+ ],objectives:[{id:'mfa',label:'Repeated MFA prompts were not initiated by the user',weight:10},{id:'success',label:'A successful sign-in followed the MFA challenge burst',weight:10},{id:'device',label:'The new session used an unmanaged or unfamiliar device',weight:10},{id:'network',label:'The source network was previously unseen',weight:10},{id:'rule',label:'A mailbox forwarding rule appeared after sign-in',weight:10}],explain:'The denied MFA prompts, subsequent successful session, unfamiliar device/network and mailbox rule are consistent with an account takeover. Revoke active sessions and tokens, reset credentials, review MFA registration and mailbox rules, and preserve identity-provider evidence.'},
+ {id:'CYV-RANGE-005',title:'Ransomware precursor and mass file modification',difficulty:'ADVANCED',brief:'Endpoint and file telemetry show a backup utility spawning an unusual script, followed by rapid file renames across a shared directory. Determine whether this is authorised maintenance or a ransomware precursor.',host:'FILE-SRV-04',expected:'True Positive',response:'Isolate server and initiate incident response',events:[
+  {time:'01:12:04',source:'EDR',title:'Unusual script launched by backup utility',detail:'backup-agent.exe spawned powershell.exe from a temporary working directory outside the approved maintenance window.'},
+  {time:'01:12:19',source:'Windows',title:'Event ID 4688 — script process creation',detail:'PowerShell runs under svc.backup with a command line that enumerates shared folders.'},
+  {time:'01:13:02',source:'SIEM',title:'Mass file rename detection',detail:'More than 900 file rename operations occur in a shared directory within 45 seconds.'},
+  {time:'01:13:11',source:'Network',title:'SMB write burst',detail:'The server generates an unusual SMB write burst to a finance share.'},
+  {time:'01:13:29',source:'EDR',title:'Backup snapshot deletion attempt',detail:'A process attempts to remove local backup snapshots; the action is blocked by the training EDR policy.'}
+ ],objectives:[{id:'parent',label:'Backup utility spawned an unusual PowerShell process',weight:10},{id:'enumerate',label:'The script enumerated shared folders',weight:10},{id:'rename',label:'Hundreds of file renames occurred in a short interval',weight:10},{id:'smb',label:'SMB write activity increased abnormally',weight:10},{id:'snapshot',label:'A backup snapshot deletion attempt was observed',weight:10}],explain:'The script execution, rapid file changes, SMB write burst and snapshot deletion attempt are high-confidence ransomware indicators. Isolate the affected server under the approved response plan, protect backups, preserve volatile evidence and escalate to incident response.'},
+ {id:'CYV-RANGE-006',title:'DNS tunnelling and suspected data staging',difficulty:'ADVANCED',brief:'DNS analytics detects long, high-entropy subdomains from a workstation that also created an archive shortly before repeated outbound queries. Establish whether the pattern is benign software behaviour or possible covert transfer.',host:'ENG-WS-31',expected:'True Positive',response:'Isolate endpoint and preserve evidence',events:[
+  {time:'16:44:01',source:'SIEM',title:'High-entropy DNS labels',detail:'The workstation sends 380 DNS queries with long, variable subdomain labels to one rare domain in five minutes.'},
+  {time:'16:44:13',source:'Windows',title:'Event ID 4688 — archive utility execution',detail:'7z.exe is launched by an interactive user from a temporary directory.'},
+  {time:'16:44:29',source:'EDR',title:'Archive created from sensitive folder',detail:'A compressed archive is created from a project directory containing restricted engineering files.'},
+  {time:'16:45:02',source:'Network',title:'Repeated DNS requests to rare domain',detail:'DNS requests continue at a regular interval; query volume is outside the host baseline.'},
+  {time:'16:46:10',source:'SIEM',title:'Potential data staging correlation',detail:'Detection correlates archive creation and unusual DNS volume on the same endpoint.'}
+ ],objectives:[{id:'entropy',label:'Long, variable DNS labels were queried at abnormal volume',weight:10},{id:'archive',label:'An archive utility executed shortly before the DNS burst',weight:10},{id:'sensitive',label:'The archive contained restricted engineering files',weight:10},{id:'baseline',label:'DNS activity was outside the endpoint baseline',weight:10},{id:'correlate',label:'Detection correlated archive creation with DNS activity',weight:10}],explain:'The archive creation, sensitive source folder and abnormal DNS pattern warrant treating this as suspected staging and possible covert transfer. Validate the domain and process lineage, preserve the archive and DNS evidence, scope other hosts, and isolate under policy.'},
+ {id:'CYV-RANGE-007',title:'Lateral movement using remote service creation',difficulty:'ADVANCED',brief:'A workstation with suspicious PowerShell activity is followed by remote service creation on a file server. Correlate source and destination identities, process activity and network sessions to assess lateral movement.',host:'WS-22 → FILE-SRV-02',expected:'True Positive',response:'Isolate affected systems and disable compromised account',events:[
+  {time:'22:07:10',source:'EDR',title:'Suspicious PowerShell on workstation',detail:'Encoded PowerShell executes on WS-22 under user ops.user.'},
+  {time:'22:07:42',source:'Windows',title:'Event ID 4624 — network logon on server',detail:'A network logon for ops.user is recorded on FILE-SRV-02 from WS-22.'},
+  {time:'22:08:01',source:'Windows',title:'Event ID 7045 — remote service installed',detail:'A new service is installed on FILE-SRV-02 shortly after the network logon.'},
+  {time:'22:08:14',source:'Network',title:'SMB and RPC connection',detail:'WS-22 establishes SMB and RPC connections to FILE-SRV-02 outside the normal admin window.'},
+  {time:'22:08:33',source:'SIEM',title:'Cross-host lateral movement correlation',detail:'Detection links the originating workstation, account, remote logon and service creation.'}
+ ],objectives:[{id:'powershell',label:'Encoded PowerShell executed on the originating workstation',weight:10},{id:'logon',label:'The same account performed a network logon to the server',weight:10},{id:'service',label:'A new service was installed after the remote logon',weight:10},{id:'rpc',label:'SMB/RPC connections linked the two hosts',weight:10},{id:'correlation',label:'Detection correlated activity across both hosts',weight:10}],explain:'The originating execution, same-account remote logon, service creation and SMB/RPC activity form a coherent lateral-movement chain. Isolate affected systems, disable or secure the compromised account, preserve both hosts’ evidence and investigate additional destinations.'},
+ {id:'CYV-RANGE-008',title:'Web application exploit attempt and database access',difficulty:'INTERMEDIATE',brief:'A public application records suspicious requests followed by an unexpected database query pattern and a service account login from an unusual application node. Validate the attack path and business impact.',host:'WEB-APP-02 / DB-PROD-01',expected:'True Positive',response:'Block malicious source and escalate to application security',events:[
+  {time:'13:31:02',source:'Network',title:'Abnormal HTTP request sequence',detail:'A client sends repeated malformed requests to the search endpoint with encoded metacharacters.'},
+  {time:'13:31:07',source:'SIEM',title:'Web application attack detection',detail:'WAF telemetry flags a suspicious injection pattern against WEB-APP-02.'},
+  {time:'13:31:14',source:'EDR',title:'Unexpected child process on application node',detail:'The application worker spawns a shell process, which is not part of the approved service baseline.'},
+  {time:'13:31:22',source:'Windows',title:'Service account authentication',detail:'The web service identity authenticates to DB-PROD-01 from an unusual application process context.'},
+  {time:'13:32:01',source:'SIEM',title:'Database read anomaly',detail:'The service identity issues an unusually broad read query against a customer records table.'}
+ ],objectives:[{id:'http',label:'Malformed requests targeted the public search endpoint',weight:10},{id:'waf',label:'WAF telemetry detected a suspicious injection pattern',weight:10},{id:'shell',label:'The application worker spawned an unexpected shell',weight:10},{id:'db',label:'The service identity accessed the production database unexpectedly',weight:10},{id:'read',label:'A broad read query targeted customer records',weight:10}],explain:'The request pattern, WAF detection, unexpected shell and unusual database read suggest possible application compromise and data exposure. Block malicious traffic under policy, preserve request and application logs, involve application/database owners, rotate affected secrets if warranted and assess data access scope.'}
 ];
 const scenarioSources=['SIEM','EDR','Windows','Network'];
 const scenarioTasks={
@@ -1845,10 +1890,29 @@ const scenarioTasks={
  Network:'Review DNS, outbound connections and remote sessions. Compare the activity with the host or user baseline.'
 };
 let activeScenario=0, activeScenarioSource='all', scenarioAttempt=null, scenarioDiscovered=[];
-function scenarioStore(){try{return JSON.parse(localStorage.getItem('cyvanta-scenario-attempts')||'[]')}catch(e){return []}}
-function saveScenarioStore(rows){try{localStorage.setItem('cyvanta-scenario-attempts',JSON.stringify(rows))}catch(e){console.warn('Local training storage is unavailable.');}}
+function scenarioStorageKey(){return 'cyvanta-scenario-attempts:'+String(cyvantaStateOwner||'guest')}
+function scenarioStore(){try{const rows=JSON.parse(localStorage.getItem(scenarioStorageKey())||'[]');return Array.isArray(rows)?rows:[]}catch(e){return []}}
+function saveScenarioStore(rows){try{localStorage.setItem(scenarioStorageKey(),JSON.stringify(rows))}catch(e){console.warn('Local training storage is unavailable.');}}
+// One scenario dataset is projected into the SIEM and Windows workbenches. All records share a scenario ID and affected asset.
+function activeScenarioTelemetry(){
+ const sc=attackScenarios[activeScenario];
+ const user=sc.user||(sc.id.endsWith('001')?'finance.user':sc.id.endsWith('002')?'finance.admin':'svc.backup');
+ const ip=sc.sourceIp||(sc.id.endsWith('001')?'198.51.100.24':sc.id.endsWith('002')?'203.0.113.44':'192.0.2.66');
+ return sc.events.map((e,i)=>{
+  const m=e.detail.match(/Event ID (\d+)|Event ID (\d+)|Event ID (\d+)/i);
+  const eventCode=(e.detail.match(/Event ID (\d+)|Event ID (\d+)|Event ID (\d+)/i)||[]).slice(1).find(Boolean)|| (e.detail.includes('LSASS')?'10':e.detail.includes('service')?'7045':e.detail.includes('PowerShell')?'4688':'');
+  const process=e.detail.match(/(WINWORD\.EXE|powershell\.exe|wscript\.exe|unknown\.exe|lsass\.exe)/i)?.[0]||'training-telemetry';
+  const index=e.source==='Network'?'network':e.source==='EDR'?'endpoint':e.source==='Windows'?'security':'security';
+  return {_time:new Date().toISOString().slice(0,10)+' '+e.time,index,sourcetype:e.source==='Windows'?'WinEventLog:Security':e.source==='Network'?'Firewall':e.source==='EDR'?'EndpointDetection':'SecurityAlert',EventCode:eventCode||e.source,host:sc.host,user,src_ip:ip,process,scenario_id:sc.id,source_console:e.source,action:e.source==='Network'?'connect':e.source==='EDR'?'detect':'observe',message:e.title+' — '+e.detail};
+ });
+}
+function scenarioEvidenceOptions(){return attackScenarios[activeScenario].objectives||[]}
 function renderScenario(){
  const s=attackScenarios[activeScenario];
+ window.cyvantaActiveScenarioId=s.id;window.cyvantaScenarioTelemetry=activeScenarioTelemetry();
+ if(document.getElementById('console-siem')?.classList.contains('active'))runSiem();
+ if(document.getElementById('console-windows')?.classList.contains('active'))renderWindows();
+ if(document.getElementById('console-edr')?.classList.contains('active'))renderEndpoint();
  document.getElementById('scenario-number').textContent=String(activeScenario+1).padStart(2,'0');
  document.getElementById('scenario-difficulty').textContent=s.difficulty;
  document.getElementById('scenario-title').textContent=s.id+' · '+s.title;
@@ -1864,6 +1928,7 @@ function renderScenario(){
  document.getElementById('scenario-classification').value='';
  document.getElementById('scenario-notes').value='';
  document.getElementById('scenario-response').value='';
+ document.getElementById('scenario-objectives').innerHTML=scenarioEvidenceOptions().map(o=>`<label class="case-row" style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" class="scenario-objective" value="${o.id}" style="margin-top:3px"><span>${o.label}</span></label>`).join('');
  document.getElementById('scenario-report').disabled=true;
 }
 function collectScenarioSource(source){
@@ -1891,17 +1956,23 @@ function submitScenario(){
  if(notes.length<40){feedback.textContent='Add at least 40 characters explaining the evidence and reasoning.';return}
  if(!response){feedback.textContent='Select a recommended response before submitting.';return}
  const correct=classification===s.expected,responseCorrect=response===s.response;
- const terms=['siem','edr','windows','network','powershell','lsass','4625','4624','4688','7045','dns','outbound','process','logon','email','credential','session','service'];
- const lower=notes.toLowerCase(),matched=terms.filter(t=>lower.includes(t));
- const evidenceScore=Math.min(25,matched.length*5);
- const hostScore=lower.includes(s.host.toLowerCase())?5:0;
- const correlationScore=Math.min(15,Math.max(0,scenarioDiscovered.length-1)*5);
- const score=(correct?35:0)+evidenceScore+hostScore+correlationScore+(responseCorrect?20:0);
- const record={scenarioId:s.id,title:s.title,classification,expected:s.expected,response,expectedResponse:s.response,score,correct,responseCorrect,notes,consolesInspected:[...scenarioDiscovered],submittedAt:new Date().toISOString()};
+ const selected=[...document.querySelectorAll('.scenario-objective:checked')].map(x=>x.value);
+ const objectiveMap=new Map(s.objectives.map(o=>[o.id,o]));
+ const correctEvidence=selected.filter(id=>objectiveMap.has(id));
+ const evidenceScore=Math.min(50,correctEvidence.reduce((n,id)=>n+objectiveMap.get(id).weight,0));
+ const evidencePenalty=Math.max(0,selected.length-correctEvidence.length)*5;
+ const classificationScore=correct?20:0;
+ const coverageScore=scenarioDiscovered.length===4?10:0;
+ const reasoning=notes.toLowerCase();
+ const reasoningChecks=[s.host.toLowerCase(),...s.events.slice(0,3).map(e=>e.title.toLowerCase().split(/\s+/).slice(0,2).join(' '))];
+ const reasoningScore=Math.min(10,reasoningChecks.filter(t=>t.length>4&&reasoning.includes(t)).length*5);
+ const responseScore=responseCorrect?20:0;
+ const score=Math.max(0,Math.min(100,classificationScore+evidenceScore-evidencePenalty+coverageScore+reasoningScore+responseScore));
+ const record={scenarioId:s.id,title:s.title,classification,expected:s.expected,response,expectedResponse:s.response,score,correct,responseCorrect,notes,selectedEvidence:selected,validatedEvidence:correctEvidence,scoring:{classification:classificationScore,evidence:evidenceScore,coverage:coverageScore,reasoning:reasoningScore,response:responseScore,penalty:evidencePenalty},consolesInspected:[...scenarioDiscovered],submittedAt:new Date().toISOString()};
  const rows=scenarioStore();rows.push(record);saveScenarioStore(rows);
  document.getElementById('scenario-score').textContent=score+'/100';
  document.getElementById('scenario-report').disabled=false;
- feedback.innerHTML=`<strong>${correct?'Classification correct.':'Classification needs review.'}</strong> Score: ${score}/100.<br><br><strong>Scoring breakdown:</strong> Classification ${correct?35:0}/35 · Evidence ${evidenceScore+hostScore}/30 · Cross-console review ${correlationScore}/15 · Response ${responseCorrect?20:0}/20.<br><br>${responseCorrect?'Response choice is appropriate.':'Review the recommended containment strategy.'}<br><br>${s.explain}<br><br><strong>Expected classification:</strong> ${s.expected}<br><strong>Recommended response:</strong> ${s.response}`;
+ feedback.innerHTML=`<strong>${correct?'Classification correct.':'Classification needs review.'}</strong> Score: ${score}/100.<br><br><strong>Scoring breakdown:</strong> Classification ${classificationScore}/20 · Validated evidence ${evidenceScore}/50 · Four-console coverage ${coverageScore}/10 · Reasoning ${reasoningScore}/10 · Response ${responseScore}/20${evidencePenalty?' · Unsupported selections −'+evidencePenalty:''}.<br><br><strong>Evidence:</strong> ${correctEvidence.length}/${s.objectives.length} supported observations selected.<br>${responseCorrect?'Response choice is appropriate.':'Review the recommended containment strategy.'}<br><br>${s.explain}<br><br><strong>Expected classification:</strong> ${s.expected}<br><strong>Recommended response:</strong> ${s.response}`;
  scenarioAttempt=record;
 }
 function exportScenarioReport(){
@@ -1931,9 +2002,62 @@ DISCLAIMER: Fictional training data only. No real systems were accessed or chang
  const blob=new Blob([report],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=`${r.scenarioId}-investigation-report.txt`;a.click();URL.revokeObjectURL(url);
 }
-document.getElementById('scenario-picker').innerHTML=attackScenarios.map((s,i)=>`<option value="${i}">${s.id} · ${s.title}</option>`).join('');
-document.getElementById('scenario-picker').addEventListener('change',e=>{activeScenario=Number(e.target.value);renderScenario()});
-document.getElementById('scenario-new').addEventListener('click',()=>{const choices=attackScenarios.map((_,i)=>i).filter(i=>i!==activeScenario);activeScenario=choices[Math.floor(Math.random()*choices.length)];document.getElementById('scenario-picker').value=String(activeScenario);renderScenario();toast('New training scenario loaded.')});
+const scenarioPicker=document.getElementById('scenario-picker');
+const scenarioLevel=document.getElementById('scenario-level');
+// Procedural incident generation: clone a validated incident template, then mutate a
+// coherent set of entities, timestamps and telemetry. The objective rubric is mutated
+// with the same substitutions so grading remains aligned with the generated evidence.
+const proceduralPools={
+ hosts:['FIN-LT-07','HR-WS-14','ENG-WS-31','OPS-SRV-09','MKT-LAPTOP-06','DEV-WS-18','FILE-SRV-12','APP-NODE-03','SALES-LT-21','IT-ADMIN-05'],
+ users:['alex.morgan','priya.nair','svc_reports','finance.ops','dev.user','hr.analyst','backup.agent','cloud.admin','ops.user','maria.santos'],
+ ips:['192.0.2.44','198.51.100.27','203.0.113.86','192.0.2.119','198.51.100.63','203.0.113.142','10.24.8.19','10.31.6.42'],
+ domains:['cdn-sync.example-training.invalid','login-check.example-training.invalid','telemetry-edge.example-training.invalid','updates-node.example-training.invalid','files-cache.example-training.invalid'],
+ filenames:['Q3_Invoice.docm','Benefits_Update.zip','VPN_Notice.pdf','Project_Archive.7z','Payroll_Review.xlsm'],
+ benign:['Approved software inventory completed on schedule; no unusual child process was observed.','A signed enterprise updater contacted its documented vendor endpoint within the normal baseline.','A scheduled backup job accessed its assigned share during the approved maintenance window.','The user completed a normal MFA challenge from a managed device and familiar network.']
+};
+const proceduralNoise=[
+ {source:'SIEM',title:'Baseline activity observed',detail:'A routine authentication event from a managed device matches the established user baseline.'},
+ {source:'EDR',title:'Signed process activity',detail:'A signed enterprise process executed from its standard installation directory with no suspicious child process.'},
+ {source:'Windows',title:'Routine successful logon',detail:'A successful logon occurred during the user’s normal working window from a known workstation.'},
+ {source:'Network',title:'Expected internal service connection',detail:'The host connected to an approved internal service using its normal protocol and destination.'}
+];
+function pick(pool){return pool[Math.floor(Math.random()*pool.length)]}
+function randomIncidentId(){return 'CYV-GEN-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,7).toUpperCase()}
+function makeProceduralScenario(template,level){
+ const sc=JSON.parse(JSON.stringify(template)),seed=randomIncidentId();
+ const hostMap=new Map(),user=pick(proceduralPools.users),ip=pick(proceduralPools.ips),domain=pick(proceduralPools.domains),file=pick(proceduralPools.filenames);
+ const hostPattern=/FINANCE-LT-22|FINANCE-LT-\d+|OPS-SRV-02|FILE-SRV-04|ENG-WS-31|WS-22|FILE-SRV-02|WEB-APP-02|DB-PROD-01|DEV-WS-15|HR-LAPTOP-\d+|APP-NODE-\d+/g;
+ const replaceText=value=>String(value).replace(hostPattern,token=>{if(!hostMap.has(token))hostMap.set(token,pick(proceduralPools.hosts));return hostMap.get(token)}).replace(/finance\.user|finance\.admin|ops\.user|svc\.backup|svc\.reports|dev\.user|marketing\.user/gi,user).replace(/update-check\.example-training\.invalid|example-training\.invalid/gi,domain).replace(/Invoice_Q4\.docm|invoice-themed message|unexpected invoice/gi,file);
+ sc.id=seed;sc.templateId=template.id;sc.generated=true;sc.seed=seed;sc.difficulty=level;sc.host=replaceText(template.host);sc.user=user;sc.sourceIp=ip;sc.title=replaceText(sc.title);sc.brief=replaceText(sc.brief);sc.explain=replaceText(sc.explain);sc.response=template.response;
+ let minuteOffset=Math.floor(Math.random()*50),secondOffset=Math.floor(Math.random()*50);
+ const baseMinutes=minuteOffset;
+ sc.events=sc.events.map((event,index)=>{const e={...event,title:replaceText(event.title),detail:replaceText(event.detail)};const mins=baseMinutes+Math.floor(index/2),secs=(secondOffset+index*17)%60;e.time=String(8+Math.floor(mins/60)).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')+':'+String(secs).padStart(2,'0');e.detail=e.detail.replace(/10\.20\.\d+\.\d+|192\.168\.\d+\.\d+/g,ip);return e});
+ sc.objectives=sc.objectives.map(o=>({...o,label:replaceText(o.label)}));
+ // Harder levels add benign noise to the same timeline; noise is deliberately not
+ // included in the expected-evidence rubric, so students must distinguish signal.
+ const noiseCount=level==='BEGINNER'?0:level==='INTERMEDIATE'?1:3;
+ for(let i=0;i<noiseCount;i++){const n={...pick(proceduralNoise),time:String(8+Math.floor((baseMinutes+i+2)/60)).padStart(2,'0')+':'+String((baseMinutes+i*7+11)%60).padStart(2,'0')+':'+String((secondOffset+i*13)%60).padStart(2,'0')};n.detail=replaceText(n.detail);sc.events.push(n)}
+ sc.events.sort((a,b)=>a.time.localeCompare(b.time));
+ sc.brief += level==='BEGINNER'?' Guided practice: use the evidence checklist to build your assessment.':level==='INTERMEDIATE'?' Correlate the evidence and separate relevant activity from baseline noise.':' Advanced exercise: investigate independently, validate the timeline and challenge alternative explanations.';
+ sc.explain += ` Generated variation ${seed}. Training entities and telemetry were procedurally varied; all records are fictional.`;
+ return sc;
+}
+let generatedScenarioCount=0;
+function scenariosForSelectedLevel(){const level=scenarioLevel?.value||'ALL';return attackScenarios.map((s,i)=>({s,i})).filter(x=>level==='ALL'||x.s.difficulty===level).map(x=>x.i)}
+function refreshScenarioPicker(preferredIndex){const choices=scenariosForSelectedLevel();scenarioPicker.innerHTML=choices.map(i=>`<option value="${i}">${attackScenarios[i].id} · ${attackScenarios[i].title}</option>`).join('');if(choices.includes(preferredIndex)){scenarioPicker.value=String(preferredIndex)}else if(choices.length){scenarioPicker.value=String(choices[0]);activeScenario=choices[0]}return choices}
+function generateProceduralInvestigation(){
+ const level=scenarioLevel?.value||'ALL',pool=attackScenarios.filter(s=>!s.generated&&(level==='ALL'||s.difficulty===level));
+ if(!pool.length){toast('No validated base template exists for this difficulty yet.');return}
+ const template=pick(pool),chosenLevel=level==='ALL'?template.difficulty:level;
+ const generated=makeProceduralScenario(template,chosenLevel);attackScenarios.push(generated);activeScenario=attackScenarios.length-1;generatedScenarioCount++;
+ refreshScenarioPicker(activeScenario);scenarioPicker.value=String(activeScenario);renderScenario();
+ document.getElementById('scenario-level-help').textContent=`Generated investigation ${generated.id} · ${chosenLevel} · ${generated.events.length} timeline events · ${generatedScenarioCount} generated this session.`;
+ toast('New procedurally generated investigation created.');
+}
+refreshScenarioPicker(activeScenario);
+scenarioPicker.addEventListener('change',e=>{activeScenario=Number(e.target.value);renderScenario()});
+scenarioLevel.addEventListener('change',()=>{const choices=refreshScenarioPicker(activeScenario);if(!choices.length){document.getElementById('scenario-level-help').textContent='No scenarios are currently available at this difficulty.';return}document.getElementById('scenario-level-help').textContent=`${scenarioLevel.options[scenarioLevel.selectedIndex].text} selected. Generate a fresh investigation at this level.`;generateProceduralInvestigation()});
+document.getElementById('scenario-new').addEventListener('click',generateProceduralInvestigation);
 document.querySelectorAll('.scenario-source').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.source==='all'){activeScenarioSource='all'}else if(scenarioDiscovered.includes(b.dataset.source)){activeScenarioSource=b.dataset.source}renderScenarioEvidence()}));
 document.getElementById('scenario-submit').addEventListener('click',submitScenario);
 document.getElementById('scenario-reset').addEventListener('click',renderScenario);
