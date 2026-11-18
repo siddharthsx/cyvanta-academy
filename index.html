@@ -2209,59 +2209,32 @@ initCyvantaAuth().catch(err=>{console.error('Supabase authentication initializat
 
 <script id="cyvanta-universal-reading-controls">
 (function(){
- if(window.__cyvantaUniversalReadingControlsV2)return;
- window.__cyvantaUniversalReadingControlsV2=true;
- const $=(s,r=document)=>r.querySelector(s);
+ if(window.__cyvantaSidebarToggleV3)return;
+ window.__cyvantaSidebarToggleV3=true;
+ const app=document.querySelector('.app-shell');
+ const toggle=document.getElementById('cyvanta-sidebar-toggle');
  const readPrefs=()=>{try{return JSON.parse(localStorage.getItem('cyvantaLessonView')||'{}')}catch(e){return {}}};
  const savePrefs=p=>{try{localStorage.setItem('cyvantaLessonView',JSON.stringify(p))}catch(e){}};
- function ensureControls(){
-  const page=$('#page-learning'),content=$('#lesson-content');
-  if(!page||!content||!content.querySelector('.learning-studio,.lesson-head,.lesson-body,.article-rich-section'))return;
-  const studio=$('#page-learning .learning-studio')||content;
-  let bar=$('#cyvanta-reading-controls');
-  if(!bar){
-   bar=document.createElement('div');bar.id='cyvanta-reading-controls';bar.setAttribute('aria-label','Reading layout controls');
-   bar.innerHTML='<button type="button" data-view="hideRail" aria-pressed="false" title="Hide module lesson navigation"><span aria-hidden="true">☰</span><span>Hide lessons</span></button><button type="button" data-view="hideToc" aria-pressed="false" title="Hide the table of contents"><span aria-hidden="true">☷</span><span>Hide contents</span></button>';
-   studio.insertBefore(bar,studio.firstChild);
-   bar.addEventListener('click',e=>{
-    const b=e.target.closest('button[data-view]');if(!b)return;
-    const p=readPrefs(),key=b.dataset.view;p[key]=!p[key];savePrefs(p);apply();
-   });
-  }
-  const sideToggle=$('#cyvanta-sidebar-toggle');
-  if(sideToggle&&!sideToggle.dataset.bound){
-   sideToggle.dataset.bound='1';
-   sideToggle.addEventListener('click',()=>{const p=readPrefs();p.hideDashboard=!p.hideDashboard;savePrefs(p);apply()});
-  }
-  apply();
- }
+ let prefs=readPrefs();
  function apply(){
-  const p=readPrefs(),app=$('.app-shell'),studio=$('#page-learning .learning-studio');
-  app?.classList.toggle('lesson-dashboard-collapsed',!!p.hideDashboard);
-  studio?.classList.toggle('rail-hidden',!!p.hideRail);
-  studio?.classList.toggle('toc-hidden',!!p.hideToc);
-  const bar=$('#cyvanta-reading-controls'),sideToggle=$('#cyvanta-sidebar-toggle');
-  if(sideToggle){sideToggle.setAttribute('aria-expanded',String(!p.hideDashboard));sideToggle.setAttribute('aria-label',p.hideDashboard?'Expand sidebar':'Collapse sidebar');sideToggle.title=p.hideDashboard?'Expand sidebar':'Collapse sidebar';sideToggle.querySelector('span').textContent=p.hideDashboard?'›':'‹';}
-  if(bar)bar.querySelectorAll('button[data-view]').forEach(b=>{
-   const hidden=!!p[b.dataset.view],label={hideRail:'lessons',hideToc:'contents'}[b.dataset.view];
-   b.setAttribute('aria-pressed',String(hidden));b.querySelector('span:last-child').textContent=(hidden?'Show ':'Hide ')+label;
+  app?.classList.toggle('lesson-dashboard-collapsed',!!prefs.hideDashboard);
+  if(toggle){
+   toggle.setAttribute('aria-expanded',String(!prefs.hideDashboard));
+   toggle.setAttribute('aria-label',prefs.hideDashboard?'Expand sidebar':'Collapse sidebar');
+   toggle.title=prefs.hideDashboard?'Expand sidebar':'Collapse sidebar';
+   const glyph=toggle.querySelector('span');
+   if(glyph)glyph.textContent=prefs.hideDashboard?'›':'‹';
+  }
+ }
+ if(toggle){
+  toggle.addEventListener('click',()=>{
+   prefs=readPrefs();
+   prefs.hideDashboard=!prefs.hideDashboard;
+   savePrefs(prefs);
+   apply();
   });
  }
- function bindSidebarToggle(){
-  const toggle=$('#cyvanta-sidebar-toggle');
-  if(toggle&&!toggle.dataset.bound){
-   toggle.dataset.bound='1';
-   toggle.addEventListener('click',()=>{const p=readPrefs();p.hideDashboard=!p.hideDashboard;savePrefs(p);apply()});
-  }
- }
- function boot(){
-  bindSidebarToggle();
-  apply();
-  ensureControls();
-  const target=$('#lesson-content')||$('#page-learning');
-  if(target)new MutationObserver(()=>{bindSidebarToggle();ensureControls()}).observe(target,{childList:true,subtree:true});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+ apply();
 })();
 </script>
 
