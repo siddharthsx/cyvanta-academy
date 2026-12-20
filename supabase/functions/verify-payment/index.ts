@@ -138,9 +138,18 @@ Deno.serve(async (req) => {
   const { error: referralError } = await admin.rpc("cyvanta_record_referral_conversion", { p_order_id: order.id });
   if (referralError) console.error("Referral conversion will be reconciled by the payment webhook:", referralError.message);
 
+  // Browser attribution is opt-in, off by default, and never exposed for test payments.
+  // The UUID is an opaque, stable per-order event ID; no Razorpay or customer ID is shared.
+  const pixelId = Deno.env.get("META_DATASET_ID") || "";
+  const marketingEnabled = Deno.env.get("META_PURCHASE_TRACKING_ENABLED") === "true";
+  const marketingPurchase = marketingEnabled && keyId.startsWith("rzp_live_") && /^[0-9]{10,25}$/.test(pixelId)
+    ? { pixel_id: pixelId, event_id: `cyvanta-purchase-${order.id}`, amount_paise: order.amount_paise, currency: "INR" }
+    : undefined;
+
   return json({
     verified: true,
     access_activated: true,
+    marketing_purchase: marketingPurchase,
     already_processed: Boolean(result.already_processed),
     access: "ACADEMY_ALL_ACCESS",
   });
