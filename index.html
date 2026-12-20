@@ -1601,6 +1601,8 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
         <h2>Service providers</h2><p>We use infrastructure and service providers to operate the platform, including Supabase for authentication/database services, Cloudflare for website delivery, and Razorpay for payment processing. These providers process information as needed to provide their services under their own terms and privacy practices.</p>
         <h2>Retention and security</h2><p>Information is retained for as long as reasonably necessary for account operation, service delivery, legal/accounting obligations and dispute resolution. We use access controls and reasonable safeguards, but no online service can guarantee absolute security.</p>
         <h2>Your choices</h2><p>You may contact us to request access, correction or deletion of personal information, subject to applicable legal and operational retention requirements. Some information may need to be retained for transaction records or fraud prevention.</p>
+        <h2>Optional advertising measurement</h2><p>If you allow it, Meta Pixel can receive a purchase event when this browser completes and verifies a live payment. The event includes the amount, currency and an order-specific measurement ID. The Meta script may use browser and device information and cookies for attribution. We do not pass payment credentials, your email, or learning activity to the pixel. Refusing does not affect checkout or access. <a href="https://www.facebook.com/privacy/policy/" rel="noopener noreferrer" target="_blank">Meta Privacy Policy</a>.</p>
+        <button id="cyvanta-ad-measurement-settings" type="button" class="btn btn-quiet">Advertising measurement preferences</button>
         <h2>Children</h2><p>The service is intended for users who can legally enter into the applicable agreement. If you believe a child has provided personal information without appropriate authorization, contact us.</p>
         <p class="info-note"><strong>Privacy enquiries:</strong> For questions about personal information or to submit a privacy request, email <a href="mailto:siddharths0459@gmail.com">siddharths0459@gmail.com</a>. We will review requests in accordance with applicable law and any record-retention obligations.</p>
       </div></section>
@@ -3066,7 +3068,7 @@ async function buyCyvantaAccess(){
   const order=await invokeCyvantaFunction('create-order',{referral_code:localStorage.getItem(CYVANTA_REFERRAL_STORAGE_KEY)||null});localStorage.removeItem(CYVANTA_REFERRAL_STORAGE_KEY);if(order.already_unlocked){cyvantaPaidAccess=true;state.premium=true;renderModules();updatePremiumCardVisibility();hideLabGate();return;}
   await loadRazorpaySdk();
   let paymentHandlerStarted=false;const checkout=new Razorpay({key:order.key_id,amount:order.amount,currency:order.currency,name:order.name,description:order.description,order_id:order.order_id,prefill:order.prefill,theme:{color:'#278bcf'},handler:async response=>{    paymentHandlerStarted=true;try{checkout.close();}catch(closeError){console.warn("Razorpay checkout close:",closeError);}
-   try{await invokeCyvantaFunction('verify-payment',response);await refreshCyvantaEntitlement();document.getElementById('cyvanta-payment-retry')?.remove();toast('Payment verified. All access is now active.');hideLabGate();renderModules();updatePremiumCardVisibility();}
+   try{const verifiedPurchase=await invokeCyvantaFunction('verify-payment',response);window.CyvantaPurchaseMeasurement?.record(verifiedPurchase);await refreshCyvantaEntitlement();document.getElementById('cyvanta-payment-retry')?.remove();toast('Payment verified. All access is now active.');hideLabGate();renderModules();updatePremiumCardVisibility();}
    catch(err){
     toast('Do not pay again. Your payment verification can be retried.');
     let recovery=document.getElementById('cyvanta-payment-retry');
@@ -3075,7 +3077,7 @@ async function buyCyvantaAccess(){
     }
     const retryButton=document.getElementById('cyvanta-payment-retry-button');
     retryButton.disabled=false;retryButton.textContent='Retry payment verification';
-    retryButton.onclick=async()=>{retryButton.disabled=true;retryButton.textContent='Verifying…';try{await invokeCyvantaFunction('verify-payment',response);await refreshCyvantaEntitlement();recovery.remove();toast('Payment verified. All access is now active.');hideLabGate();renderModules();updatePremiumCardVisibility();}catch(retryError){retryButton.disabled=false;retryButton.textContent='Retry payment verification';toast('Verification is still pending. Please retry; do not pay again.');console.error('Cyvanta payment retry:',retryError);}};
+    retryButton.onclick=async()=>{retryButton.disabled=true;retryButton.textContent='Verifying…';try{const verifiedPurchase=await invokeCyvantaFunction('verify-payment',response);window.CyvantaPurchaseMeasurement?.record(verifiedPurchase);await refreshCyvantaEntitlement();recovery.remove();toast('Payment verified. All access is now active.');hideLabGate();renderModules();updatePremiumCardVisibility();}catch(retryError){retryButton.disabled=false;retryButton.textContent='Retry payment verification';toast('Verification is still pending. Please retry; do not pay again.');console.error('Cyvanta payment retry:',retryError);}};
    }
   },modal:{ondismiss:()=>{if(!paymentHandlerStarted)toast('Checkout closed. No access was changed.');}}});
   checkout.open();
@@ -3126,6 +3128,13 @@ initCyvantaAuth().catch(err=>{console.error('Supabase authentication initializat
 </script>
 
 
+<aside id="cyvanta-ad-measurement" hidden aria-label="Optional advertising measurement" style="position:fixed;bottom:16px;left:16px;right:16px;z-index:1000;max-width:475px;padding:14px 16px;border:1px solid #43628a;border-radius:12px;background:#101d2b;color:#e8eef8;box-shadow:0 8px 30px #0006">
+  <p style="margin:0 0 10px">Allow Meta to measure completed purchases from our ads? Your choice won’t affect checkout or course access.</p>
+  <button type="button" class="btn btn-quiet" value="deny">No thanks</button>
+  <button type="button" class="btn btn-quiet" value="allow">Allow measurement</button>
+</aside>
+<script src="assets/cyvanta-purchase-measurement.js"></script>
+<script>window.CyvantaPurchaseMeasurement?.mount();</script>
 <script src="soc-arena-engine.js"></script>
 <script src="soc-arena-integration.js"></script>
 </body>
