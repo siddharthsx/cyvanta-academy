@@ -1,0 +1,34 @@
+/* Keep the SOC workstation's dense display typography on the lab route. */
+body:not(:has(#page-lab.active)),
+body :is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) {
+  --font: "Atkinson Hyperlegible Next", "DM Sans", system-ui, sans-serif;
+  font-family: var(--font);
+}
+
+body:not(:has(#page-lab.active)) :is(.nav-item, .btn, .auth-trigger, .module-card h3, .text-link),
+body :is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(button, input, label) {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+body:not(:has(#page-lab.active)) :is(.hero-copy, .section-sub, .page-intro > p, .continue-info > p, .premium-card p, .premium-card li, .review-card blockquote) {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+body:not(:has(#page-lab.active)) :is(.side-progress small, .stat-card small, .continue-progress small, .fine-print, .module-card p),
+body :is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(.auth-sub, .fine-print, .lab-gate-note) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#page-learning #lesson-content .article-column :is(p, li, .article-prose, .lesson-intro) {
+  font-family: var(--font);
+  font-size: clamp(16px, 1.4vw, 18px) !important;
+  line-height: 1.65 !important;
+}
+
+#page-learning #lesson-content :is(.course-lesson-link, .article-toc-nav a, .quiz-option) {
+  font-size: 14px;
+  line-height: 1.45;
+}
