@@ -2,7 +2,6 @@
 
 ## Commercial model implemented in this package
 - ₹499 one-time payment for all 12 learning modules and unlimited SOC Simulation Lab access.
-- One five-minute Simulation Lab trial per signed-in account.
 - Certificate eligibility: 130 completed lessons and average recorded lesson quiz score of at least 70/100.
 - Module 01 remains free.
 
@@ -34,12 +33,10 @@ The browser only receives the Razorpay Key ID. Keep `RAZORPAY_KEY_SECRET` and `S
 5. `verify-payment` validates the HMAC signature server-side, checks the order belongs to the signed-in user and grants the all-access entitlement.
 6. The website refreshes entitlement from Supabase. No localStorage flag can grant paid access.
 
-## Five-minute lab trial
-- Learner must sign in.
-- First `lab-access` call starts a server-timestamped five-minute trial.
-- Trial is one-time per account; the server returns its expiry.
-- When the expiry is reached, the client locks the lab UI and presents the ₹499 unlock prompt.
-- An active all-access entitlement bypasses the trial and grants unlimited lab access.
+## Simulation Lab access
+- Learners must sign in and have an active All Access entitlement.
+- The lab checks access through the `lab-access` Edge Function. Existing trial records grant no access.
+- The designated owner retains test access.
 
 ## Certificate
 - Learner must have 130 unique completed lesson records in `lesson_progress` and an average recorded quiz score of at least 70.
