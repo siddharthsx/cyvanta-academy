@@ -1,0 +1,119 @@
+/* The academy and its dialogs share a light palette. The simulator uses the original dark tokens. */
+body {
+  --academy-bg: #e9eef4;
+  --academy-surface: #f0f4f8;
+  --academy-ink: #192b43;
+  --academy-muted: #495d76;
+  --academy-border: #c4cfdd;
+  --academy-accent: #17599a;
+  --academy-raised: 6px 6px 14px #bac7d780, -5px -5px 13px #fff;
+  --academy-inset: inset 2px 2px 5px #bac7d78c, inset -2px -2px 5px #fff;
+}
+
+body:not(:has(#page-lab.active)),
+:is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) {
+  color-scheme: light;
+  --bg: var(--academy-bg);
+  --panel: var(--academy-surface);
+  --panel2: #e4ebf3;
+  --panel3: #dae5f0;
+  --line: var(--academy-border);
+  --text: var(--academy-ink);
+  --muted: var(--academy-muted);
+  --dim: var(--academy-muted);
+  --blue: var(--academy-accent);
+  --blue2: var(--academy-accent);
+  --cyan: #176659;
+  color: var(--text);
+}
+
+body:not(:has(#page-lab.active)) :is(.sidebar, .topbar, .main-area) {
+  background: var(--academy-bg);
+  border-color: var(--academy-border);
+}
+
+body:not(:has(#page-lab.active)) .brand {
+  background: #111c30;
+  border-radius: 10px;
+  padding-inline: 8px;
+}
+
+body:not(:has(#page-lab.active)) :is(.nav-item, .breadcrumb, .side-label, .side-progress, .mobile-menu, .footer, .footer-links button) {
+  color: var(--academy-muted);
+}
+
+body:not(:has(#page-lab.active)) :is(.nav-item.active, .course-lesson-link.active) {
+  background: #dce7f2;
+  box-shadow: var(--academy-inset);
+  color: var(--academy-accent);
+}
+
+body:not(:has(#page-lab.active)) :is(
+  .stat-card, .continue-card, .premium-card, .module-card, .review-card,
+  .review-form-wrap, .help-card, .lesson-panel, .course-sidebar,
+  .lesson-section, .lesson-example, .lesson-mentor, .quiz-box,
+  .info-wrap, .info-note, .referral-hero, .referral-join, .referral-stats,
+  .referral-table-wrap, .certificate-panel, .coming-card
+),
+:is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) {
+  background: var(--academy-surface);
+  border-color: var(--academy-border);
+  color: var(--academy-ink);
+}
+
+body:not(:has(#page-lab.active)) :is(.stat-card, .continue-card, .premium-card, .module-card, .review-card, .help-card, .lesson-panel, .course-sidebar, .certificate-panel) {
+  box-shadow: var(--academy-raised);
+}
+
+:is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) {
+  box-shadow: 0 20px 55px #0b172a66, inset 1px 1px 0 #fff;
+}
+
+body:not(:has(#page-lab.active)) :is(.page:not(#page-lab), .sidebar) :is(h1, h2, h3, h4, p, blockquote, .fine-print, .module-meta, .muted-label, .course-lesson-link, .stat-card small, .review-author strong):not(.lab-preview *, .hero-visual *, .module-art *, .certificate-paper *),
+:is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(h2, h3, p, label, li, small) {
+  color: var(--academy-ink);
+}
+
+body:not(:has(#page-lab.active)) :is(.eyebrow, .text-link, .welcome-row h1 span, .page-intro h1 span, .auth-trigger, .stat-card > strong):not(.lab-preview *, .hero-visual *),
+:is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(.eyebrow, .auth-brand, .auth-link, [data-current-price]) {
+  color: var(--academy-accent);
+  -webkit-text-fill-color: currentColor;
+}
+
+body:not(:has(#page-lab.active)) :is(.btn-primary, .auth-trigger):not(.lab-preview *, .hero-visual *),
+:is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(.btn-primary, .auth-submit) {
+  background: var(--academy-accent);
+  border-color: var(--academy-accent);
+  color: #fff;
+  box-shadow: 0 3px 6px #14395833;
+}
+
+body:not(:has(#page-lab.active)) :is(.btn-quiet, .btn-outline, .quiz-option, .cyvanta-sidebar-toggle):not(.lab-preview *, .hero-visual *),
+:is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(.btn-quiet, .auth-close, .cyvanta-unlock-close) {
+  background: var(--academy-bg);
+  border-color: var(--academy-border);
+  color: var(--academy-ink);
+}
+
+body:not(:has(#page-lab.active)) :is(input, select, textarea, .progress-track, .mini-track, .price-line),
+:is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(input, .cyvanta-unlock-price) {
+  background: var(--academy-bg);
+  border-color: var(--academy-border);
+  color: var(--academy-ink);
+  box-shadow: var(--academy-inset);
+}
+
+:is(.cyvanta-unlock-price, .premium-card, .info-price) .old-price {
+  color: var(--academy-muted);
+}
+
+body:not(:has(#page-lab.active)) .price-line {
+  border-radius: 10px;
+  padding: 10px;
+}
+
+body:not(:has(#page-lab.active)) :focus-visible,
+:is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :focus-visible {
+  outline: 2px solid #1874bb;
+  outline-offset: 3px;
+}
