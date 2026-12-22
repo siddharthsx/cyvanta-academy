@@ -75,3 +75,15 @@ body :is(code, pre, kbd, samp, .terminal-body, .console-table) {
   --mono: "DM Mono", ui-monospace, monospace;
   font-family: var(--mono);
 }
+
+@media (max-width: 520px) {
+  .topbar .breadcrumb {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .topbar .top-actions { flex-shrink: 0; }
+  .topbar #auth-open { font-size: 12px; }
+}
