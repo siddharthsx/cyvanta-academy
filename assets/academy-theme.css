@@ -263,3 +263,9 @@ body:not(:has(#page-lab.active)) .page :is(.btn, .text-link),
     padding: 18px;
   }
 }
+
+@media (max-width: 820px) {
+  body:not(:has(#page-lab.active)) .sidebar:not(.open) {
+    box-shadow: none;
+  }
+}
