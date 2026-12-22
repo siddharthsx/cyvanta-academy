@@ -86,7 +86,7 @@ body:not(:has(#page-lab.active)) :is(
   color: var(--academy-ink);
 }
 
-body:not(:has(#page-lab.active)) :is(.stat-card, .continue-card, .premium-card, .module-card, .review-card, .help-card, .lesson-panel, .course-sidebar, .certificate-panel) {
+body:not(:has(#page-lab.active)) :is(.stat-card, .continue-card, .premium-card, .module-card, .help-card, .lesson-panel, .course-sidebar, .certificate-panel) {
   box-shadow: var(--academy-raised);
 }
 
@@ -156,4 +156,110 @@ body :is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(.auth-submit,
 
 body :is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(label, .auth-sub, .auth-foot, .fine-print) {
   color: var(--academy-muted);
+}
+
+/* Academy layout and reading scale */
+body {
+  --academy-bg: #f2f5f9;
+  --academy-surface: #fff;
+  --academy-border: #d5deea;
+  --academy-raised: 0 3px 8px #182f4910;
+  --academy-inset: inset 0 1px 3px #233d5b17;
+}
+
+body:not(:has(#page-lab.active)) :is(.sidebar, .topbar) {
+  background: #fff;
+}
+
+body:not(:has(#page-lab.active)) .app-shell .sidebar .brand {
+  padding-block: 10px !important;
+  margin-bottom: 22px !important;
+}
+
+body:not(:has(#page-lab.active)) .nav-item {
+  font-size: 13px;
+}
+
+body:not(:has(#page-lab.active)) .page {
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+body:not(:has(#page-lab.active)) .page :is(.btn, .text-link),
+:is(.auth-dialog, .lab-gate-card, .cyvanta-unlock-dialog) .btn {
+  font-size: 13px;
+  min-height: 42px;
+}
+
+#page-home .welcome-row {
+  gap: clamp(20px, 4vw, 56px);
+}
+
+#page-home .welcome-row h1 {
+  font-size: clamp(34px, 3.6vw, 56px);
+  letter-spacing: -.045em;
+  line-height: 1.06;
+}
+
+#page-home :is(.hero-copy, .continue-info p, .section-sub, .lab-preview-right p, .review-form-wrap p, .review-card blockquote) {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+#page-home h2 {
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -.025em;
+}
+
+#page-home :is(.stat-top, .stat-card small, .continue-progress small, .review-author strong) {
+  font-size: 11px;
+}
+
+#page-home :is(.stat-card, .continue-card, .lab-preview, .reviews-section) {
+  border-radius: 14px;
+}
+
+#page-home .reviews-section {
+  background: #eaf0f7;
+  border-color: var(--academy-border);
+}
+
+#page-home :is(.review-card, .review-form-wrap) {
+  background: var(--academy-surface);
+  border: 1px solid var(--academy-border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+#page-home .review-form-wrap {
+  padding: 18px;
+}
+
+#page-home .review-stars {
+  color: #8d5709;
+}
+
+#page-home .lab-preview {
+  --line: #2c4058;
+}
+
+#page-home .lab-preview .btn-primary {
+  background: #254c72;
+  border-color: #6a9ac3;
+  color: #fff;
+}
+
+@media (max-width: 560px) {
+  #page-home .reviews-section {
+    padding: 14px;
+  }
+
+  #page-home .reviews-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  #page-home .lab-preview-right {
+    padding: 18px;
+  }
 }
