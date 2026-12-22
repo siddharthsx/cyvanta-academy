@@ -32,10 +32,35 @@ body:not(:has(#page-lab.active)) :is(.sidebar, .topbar, .main-area) {
   border-color: var(--academy-border);
 }
 
-body:not(:has(#page-lab.active)) .brand {
-  background: #111c30;
+/* The supplied white wordmark needs a dark backing on the light sidebar. */
+body:not(:has(#page-lab.active)) .app-shell .sidebar .brand {
+  background: #111c30 !important;
   border-radius: 10px;
-  padding-inline: 8px;
+}
+
+body:not(:has(#page-lab.active)) :is(.side-progress, .nav-item[data-page="lab"]:not(.active)) {
+  background: var(--academy-surface);
+  border-color: var(--academy-border);
+}
+
+body:not(:has(#page-lab.active)) :is(.side-progress small, .breadcrumb strong, .environment, .stat-top, .stat-unit, .continue-progress small) {
+  color: var(--academy-muted);
+}
+
+body:not(:has(#page-lab.active)) :is(.progress-head strong, .help-card button, .stat-card .stat-icon) {
+  color: var(--academy-accent);
+}
+
+body:not(:has(#page-lab.active)) :is(.lab-preview, .hero-visual) {
+  --text: #edf1ff;
+  --muted: #a9b9cd;
+  --blue: #8ed0ff;
+  color-scheme: dark;
+  color: var(--text);
+}
+
+body:not(:has(#page-lab.active)) .lab-preview-right :is(h3, p) {
+  color: var(--text);
 }
 
 body:not(:has(#page-lab.active)) :is(.nav-item, .breadcrumb, .side-label, .side-progress, .mobile-menu, .footer, .footer-links button) {
@@ -74,13 +99,13 @@ body:not(:has(#page-lab.active)) :is(.page:not(#page-lab), .sidebar) :is(h1, h2,
   color: var(--academy-ink);
 }
 
-body:not(:has(#page-lab.active)) :is(.eyebrow, .text-link, .welcome-row h1 span, .page-intro h1 span, .auth-trigger, .stat-card > strong):not(.lab-preview *, .hero-visual *),
+body:not(:has(#page-lab.active)) :is(.eyebrow, .text-link, .welcome-row h1 span, .page-intro h1 span, .stat-card > strong):not(.lab-preview *, .hero-visual *),
 :is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(.eyebrow, .auth-brand, .auth-link, [data-current-price]) {
   color: var(--academy-accent);
   -webkit-text-fill-color: currentColor;
 }
 
-body:not(:has(#page-lab.active)) :is(.btn-primary, .auth-trigger):not(.lab-preview *, .hero-visual *),
+body:not(:has(#page-lab.active)) :is(.btn-primary, #auth-open):not(.lab-preview *, .hero-visual *),
 :is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(.btn-primary, .auth-submit) {
   background: var(--academy-accent);
   border-color: var(--academy-accent);
@@ -116,4 +141,19 @@ body:not(:has(#page-lab.active)) :focus-visible,
 :is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :focus-visible {
   outline: 2px solid #1874bb;
   outline-offset: 3px;
+}
+
+/* These dialogs also appear on the dark simulator route. */
+body :is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) {
+  background: var(--academy-surface) !important;
+  border-color: var(--academy-border) !important;
+}
+
+body :is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(.auth-submit, .btn-primary) {
+  background: var(--academy-accent) !important;
+  border-color: var(--academy-accent) !important;
+}
+
+body :is(.auth-dialog, .cyvanta-unlock-dialog, .lab-gate-card) :is(label, .auth-sub, .auth-foot, .fine-print) {
+  color: var(--academy-muted);
 }
