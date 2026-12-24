@@ -59,3 +59,28 @@
 .challenge-public ol { margin: 14px 0 0; padding-left: 23px; }
 .challenge-public ol li { padding: 8px 0 8px 4px; line-height: 1.5; }
 .challenge-public ol li + li { border-top: 1px solid var(--line); }
+
+.challenge-carousel {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f4f7fb;
+}
+.challenge-carousel h3 { margin: 0; font-size: 16px; line-height: 1.5; }
+.challenge-readonly-options { padding: 0; list-style: none; }
+.challenge-public .challenge-readonly-options li.challenge-option {
+  border: 1px solid #b6c7dd;
+  padding: 9px 12px;
+  background: var(--panel);
+  cursor: default;
+}
+.challenge-carousel-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--muted);
+}
+.challenge-carousel-controls button { min-width: 44px; }

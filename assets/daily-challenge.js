@@ -7,6 +7,15 @@
   const boardHistory = byId('challenge-board-history');
   const boardRefresh = byId('challenge-refresh');
   const adminDay = byId('challenge-admin-day');
+  const carousel = byId('challenge-carousel-controls');
+  const questionContent = byId('challenge-public-question');
+  const previousQuestion = byId('challenge-question-prev');
+  const nextQuestion = byId('challenge-question-next');
+  const dateInIndia = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' });
+  const sample = {
+    prompt: 'What is the name for a deceptive email that tries to trick you into sharing your password?',
+    options: ['Encryption', 'Phishing', 'Filtering', 'Patching']
+  };
   const buttons = (label, action) => `<button class="btn btn-primary" type="button" data-action="${action}">${label}</button>`;
   const html = value => String(value ?? '').replace(/[&<>"']/g, char => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]
@@ -24,6 +33,9 @@
   let publicRollover;
   let busy = false;
   let boardRequest = 0;
+  let boardTicker;
+  let publicQuestions = [];
+  let questionIndex = 0;
 
   async function rpc(action, args = {}) {
     if (!cyvantaSupabase || !cyvantaUser) throw new Error('Sign in to continue.');
@@ -40,35 +52,62 @@
     if (selected) select.value = String(selected);
   }
 
+  function renderPublicQuestion() {
+    const question = publicQuestions[questionIndex];
+    const count = publicQuestions.length;
+    carousel.hidden = count < 2;
+    previousQuestion.disabled = questionIndex === 0;
+    nextQuestion.disabled = questionIndex >= count - 1;
+    byId('challenge-question-position').textContent = count ? `Question ${questionIndex + 1} of ${count}` : '';
+    questionContent.innerHTML = question ? `<h3>${html(question.prompt)}</h3>${questionImage(question)}
+      <ul class="challenge-options challenge-readonly-options" aria-label="Answer choices, read only">
+        ${question.options.map((option, index) => `<li class="challenge-option"><span class="challenge-option-letter">${'ABCD'[index]}.</span><span>${html(option)}</span></li>`).join('')}
+      </ul>` : '';
+  }
+
   async function loadPublicQuestions() {
     const session = generation;
     const message = byId('challenge-public-status');
-    const list = byId('challenge-public-questions');
-    if (!cyvantaSupabase) {
-      message.textContent = 'Question preview unavailable. Please reopen Daily Challenge to retry.';
-      return;
-    }
+    const title = byId('challenge-public-title');
+    title.textContent = `Today’s Challenge · ${dateInIndia.format(new Date())}`;
     try {
+      if (!cyvantaSupabase) throw new Error('Challenge unavailable');
       const { data, error } = await cyvantaSupabase.rpc('cyvanta_daily_challenge_preview');
-      if (error || !data) throw new Error('Question preview unavailable.');
+      if (error || !data) throw new Error('Challenge unavailable');
       if (session !== generation) return;
+      title.textContent = `Today’s Challenge · ${dateInIndia.format(new Date(data.server_time))}`;
+      questionIndex = 0;
+      publicQuestions = data.status === 'open' ? data.questions : data.status === 'scheduled' ? [sample] : [];
       if (data.status === 'open') {
-        message.textContent = `Day ${data.day} of 30 · Anyone can read the questions. Verified learners can select answers in the timed round.`;
-        list.innerHTML = data.questions.map(question => `<li>${html(question.prompt)}</li>`).join('');
+        message.textContent = 'Browse the questions and choices. Enter the timed round to submit answers.';
       } else if (data.status === 'closed') {
         message.textContent = 'This 30-day season is complete.';
       } else {
         message.textContent = data.next_at
-          ? `Today’s questions become visible when the season opens ${ist.format(new Date(data.next_at))} IST. Here’s a sample question.`
+          ? `The season opens ${ist.format(new Date(data.next_at))} IST. Here’s a sample question.`
           : 'The season hasn’t started yet. Here’s a sample question.';
-        list.innerHTML = '<li>What is the name for a deceptive email that tries to trick you into sharing your password?</li>';
+      }
+      renderPublicQuestion();
+      const count = data.available_rounds || 0;
+      dayOptions(boardDay, count, count);
+      boardDay.disabled = count < 2;
+      boardHistory.hidden = count < 2;
+      boardRefresh.hidden = !count;
+      if (count) {
+        refreshBoard();
+        boardTicker = setInterval(() => { if (!document.hidden) refreshBoard(); }, 30000);
+      } else {
+        byId('challenge-board').textContent = 'Standings appear here once the season opens.';
       }
       if (data.next_at) {
         const delay = Date.parse(data.next_at) - Date.parse(data.server_time);
         if (delay >= 0 && delay < 2147483000) publicRollover = setTimeout(() => route('challenge'), delay + 250);
       }
     } catch {
-      if (session === generation) message.textContent = 'Question preview unavailable. Please reopen Daily Challenge to retry.';
+      if (session === generation) {
+        message.textContent = 'Today’s questions are temporarily unavailable.';
+        byId('challenge-board').textContent = 'Standings are temporarily unavailable.';
+      }
     }
   }
 
@@ -86,11 +125,12 @@
   }
 
   async function refreshBoard() {
-    if (!cyvantaUser || !boardDay.value || !round?.eligible) return;
+    if (!cyvantaSupabase || !boardDay.value || activePage !== 'challenge') return;
     const request = ++boardRequest;
     const session = generation;
     try {
-      const data = await rpc('board', { round_day: Number(boardDay.value) });
+      const { data, error } = await cyvantaSupabase.rpc('cyvanta_daily_challenge_board', { round_day: Number(boardDay.value) });
+      if (error || !data) throw new Error('Standings could not load. Please retry.');
       if (request === boardRequest && session === generation) renderBoard(data);
     } catch (error) {
       if (request === boardRequest && session === generation) byId('challenge-board').textContent = error.message;
@@ -137,7 +177,7 @@
 
     if (data.status === 'ineligible') {
       status.textContent = 'Daily Challenge is open to learners with a verified ₹499 purchase and active All Access.';
-      game.innerHTML = buttons('View All Access', 'pricing');
+      game.innerHTML = buttons('Participate', 'purchase');
       return;
     }
     if (data.status === 'scheduled') {
@@ -193,19 +233,6 @@
       const data = await rpc(action, args);
       if (session !== generation) return;
       busy = false;
-      if (action === 'view' || data.status === 'closed') {
-        const oldDay = Number(boardDay.value);
-        const count = data.eligible && data.current_day > 0 ? Math.min(30, data.current_day) : 0;
-        dayOptions(boardDay, count, oldDay && oldDay <= count ? oldDay : count);
-        boardDay.disabled = count < 2;
-        boardHistory.hidden = count < 2;
-        boardRefresh.hidden = !count;
-        if (!count) byId('challenge-board').textContent = data.eligible
-          ? 'Standings appear here once the season opens.'
-          : 'The leaderboard is available to eligible learners.';
-        else if (Number(boardDay.value) === data.day) renderBoard(data);
-        else refreshBoard();
-      }
       renderRound(data, action === 'answer');
     } catch (error) {
       if (session !== generation) return;
@@ -253,6 +280,7 @@
     clearInterval(timer);
     clearTimeout(rollover);
     clearTimeout(publicRollover);
+    clearInterval(boardTicker);
     busy = false;
     if (name === 'challenge-admin') {
       byId('challenge-admin-schedule').replaceChildren();
@@ -266,13 +294,14 @@
     boardDay.disabled = true;
     boardHistory.hidden = true;
     boardRefresh.hidden = true;
-    byId('challenge-board').textContent = 'Sign in with an eligible account to view standings.';
+    byId('challenge-board').textContent = 'Loading standings…';
     byId('challenge-public-status').textContent = 'Loading today’s questions…';
-    byId('challenge-public-questions').replaceChildren();
+    questionContent.replaceChildren();
+    carousel.hidden = true;
     loadPublicQuestions();
     if (!cyvantaUser) {
-      status.textContent = 'Sign in to check eligibility and start your daily round.';
-      game.innerHTML = buttons('Sign in', 'login');
+      status.textContent = 'A verified ₹499 All Access purchase is required to enter the timed round.';
+      game.innerHTML = buttons('Participate', 'purchase');
     } else {
       status.textContent = 'Loading today’s round…';
       update('view');
@@ -283,11 +312,16 @@
     const button = event.target.closest('[data-action]');
     if (!button || button.disabled) return;
     const { action, choice } = button.dataset;
-    if (action === 'login') { openAuth('login'); return; }
-    if (action === 'pricing') { showPage('pricing'); return; }
+    if (action === 'purchase') { openCyvantaUnlockModal(null, { dailyChallenge: true }); return; }
     if (action === 'answer' || action === 'next') {
       update(action, { round_day: round.day, question_number: round.number, ...(choice ? { selected_option: Number(choice) } : {}) });
     } else update(action);
+  });
+  previousQuestion.addEventListener('click', () => {
+    if (questionIndex > 0) { questionIndex--; renderPublicQuestion(); }
+  });
+  nextQuestion.addEventListener('click', () => {
+    if (questionIndex < publicQuestions.length - 1) { questionIndex++; renderPublicQuestion(); }
   });
   boardDay.addEventListener('change', refreshBoard);
   byId('challenge-refresh').addEventListener('click', refreshBoard);
@@ -309,5 +343,8 @@
       loadAdmin('paid', { winner_alias: event.target.dataset.winner, payment_reference: reference });
     }
   });
-  window.CyvantaChallenge = { route, sessionChanged: () => route(activePage) };
+  window.CyvantaChallenge = {
+    route, sessionChanged: () => route(activePage),
+    refreshEligibility: () => { if (activePage === 'challenge') update('view'); }
+  };
 })();
