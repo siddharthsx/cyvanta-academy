@@ -1,6 +1,11 @@
 /* Shared surfaces for the academy, reader, and simulator. */
 body {
-  --bg: #f7f5ef;
+  --bg: #ebeef3;
+  --nav-hover: #edf3fa;
+  --nav-selected: #dce8f8;
+  --surface-sheen: linear-gradient(145deg, #fffefc, #eef3fa);
+  --surface-edge: #becde0;
+  --surface-depth: inset 0 1px 0 #fff, 0 7px 19px #1c3e6910;
   --panel: #fffdf9;
   --panel2: #eeeee7;
   --panel3: #e4ebf4;
@@ -140,8 +145,16 @@ body .page :is(.module-card p,.premium-card p,.premium-card li,.module-side,.fin
   border-radius: 16px;
 }
 #page-learning #lesson-content .article-column :is(.lesson-head p,.article-prose,.lesson-intro) { color: #334a69 !important; }
-#page-learning .course-lesson-link { color: #405674; }
-#page-learning .course-lesson-link.active { background: #e0eafa; color: #162a47; }
+#page-learning .course-lesson-link { color: var(--muted); border-radius: 8px; }
+#page-learning :is(.course-lesson-link:not(.active),.toc-link):is(:hover,:focus-visible) {
+  background: var(--nav-hover);
+  color: var(--text);
+}
+#page-learning .course-lesson-link.active {
+  background: var(--nav-selected);
+  color: var(--text);
+  box-shadow: inset 2px 0 var(--blue);
+}
 #page-learning .lesson-head h2 { letter-spacing: -.032em; }
 
 body :is(.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) {
@@ -390,4 +403,53 @@ body :is(.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(.auth-tabs,.aut
 
 @media (max-width: 520px) {
   .main-area .topbar .breadcrumb > :is(span,b) { display: none; }
+}
+
+/* Frosted chrome and a soft surface highlight frame the solid reading area. */
+body {
+  background:
+    radial-gradient(ellipse at 82% 0%, #d8e7f9 0%, transparent 44rem),
+    radial-gradient(ellipse at 16% 0%, #f6efe3 0%, transparent 40rem),
+    var(--bg);
+}
+.app-shell .sidebar { background: linear-gradient(180deg, #fbfcfd, #edf3fa); }
+.main-area .topbar {
+  background: #f4f7fb;
+  box-shadow: inset 0 -1px 0 #fff, 0 4px 16px #20375712;
+}
+@supports (backdrop-filter: blur(12px)) {
+  .main-area .topbar {
+    background: #f4f7fbe8;
+    backdrop-filter: blur(12px) saturate(135%);
+  }
+}
+.academy-hero {
+  background: linear-gradient(145deg, #faf7f0, #e7eef8);
+  border-color: var(--surface-edge);
+  box-shadow: var(--surface-depth);
+}
+.academy-hero-media {
+  background-image: linear-gradient(90deg, #eff1f2, transparent 18%), url("images/academy-operations.webp");
+}
+#page-home :is(.stats-grid,.continue-card,.reviews-section),
+#page-learning :is(.module-list > .module-card,.path-summary,.premium-card),
+.module-overview-header {
+  background: var(--surface-sheen);
+  border-color: var(--surface-edge);
+  box-shadow: var(--surface-depth);
+}
+#page-home .stat-card { background: #ffffff65; }
+#page-learning .module-list > .module-card:is(:hover,:focus-visible) { background: var(--nav-hover); border-color: #879fbd; }
+#page-learning #lesson-content .learning-studio > :is(.course-sidebar,.article-toc) {
+  background: #f6f8fc !important;
+  border-radius: 10px !important;
+}
+#page-learning #lesson-content .learning-studio > .article-column { background: var(--panel) !important; }
+#page-learning .course-lesson-link > i { color: #24654a; }
+
+@media (max-width: 860px) {
+  .academy-hero-media { background-image: linear-gradient(180deg, #eff1f2, transparent 30%), url("images/academy-operations.webp"); }
+}
+@media (max-width: 820px) {
+  .app-shell .sidebar { background: linear-gradient(180deg, #fbfcfd, #edf3fa) !important; }
 }
