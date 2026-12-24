@@ -679,3 +679,6 @@ body .page .certificate-progress strong { color: var(--blue); }
 #page-learning #lesson-content .article-column :is(.article-eyebrow,.practice-label,.foundation-label,.article-meta-line span,figcaption) { color: var(--blue) !important; }
 #page-learning #lesson-content .article-column :is(.foundation-note,.reasoning-strip,.mentor-tip) :is(b,span) { color: var(--text); }
 #page-learning #lesson-content .article-column .section-index { background: #e4edf9; border-color: var(--surface-edge); }
+
+#page-pricing .info-price > div > span:not(.price-saving),
+#page-referrals .referral-hero p { color: var(--muted); }
