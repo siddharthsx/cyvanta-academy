@@ -54,3 +54,8 @@
 }
 .challenge-page .challenge-picture:has(img) { display: block !important; }
 .challenge-picture figcaption { color: var(--muted); font-size: 11px; margin-top: 5px; }
+
+.challenge-public { margin-top: 18px; }
+.challenge-public ol { margin: 14px 0 0; padding-left: 23px; }
+.challenge-public ol li { padding: 8px 0 8px 4px; line-height: 1.5; }
+.challenge-public ol li + li { border-top: 1px solid var(--line); }

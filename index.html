@@ -1505,13 +1505,20 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
             <div id="challenge-effect" class="challenge-effect" aria-hidden="true"></div>
           </section>
           <section class="challenge-card challenge-standings" aria-labelledby="challenge-board-title">
-            <header><h2 id="challenge-board-title">Leaderboard</h2><button type="button" class="btn btn-quiet" id="challenge-refresh">Refresh</button></header>
+            <header><h2 id="challenge-board-title">Leaderboard</h2><button type="button" class="btn btn-quiet" id="challenge-refresh" hidden>Refresh</button></header>
             <p>Points first, then time on correct answers. Top-score ties share the prize.</p>
-            <label for="challenge-board-day">Round</label>
-            <select id="challenge-board-day"></select>
+            <div id="challenge-board-history" hidden>
+              <label for="challenge-board-day">Leaderboard round</label>
+              <select id="challenge-board-day"></select>
+            </div>
             <div id="challenge-board" aria-live="polite"></div>
           </section>
         </div>
+        <section class="challenge-card challenge-public" aria-labelledby="challenge-public-title">
+          <h2 id="challenge-public-title">Question preview</h2>
+          <p id="challenge-public-status" role="status">Loading today’s questions…</p>
+          <ol id="challenge-public-questions"></ol>
+        </section>
       </section>
 
       <section class="page challenge-page" id="page-challenge-admin">

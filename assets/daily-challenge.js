@@ -4,6 +4,8 @@
   const game = byId('challenge-game');
   const status = byId('challenge-status');
   const boardDay = byId('challenge-board-day');
+  const boardHistory = byId('challenge-board-history');
+  const boardRefresh = byId('challenge-refresh');
   const adminDay = byId('challenge-admin-day');
   const buttons = (label, action) => `<button class="btn btn-primary" type="button" data-action="${action}">${label}</button>`;
   const html = value => String(value ?? '').replace(/[&<>"']/g, char => (
@@ -19,6 +21,7 @@
   let round;
   let timer;
   let rollover;
+  let publicRollover;
   let busy = false;
   let boardRequest = 0;
 
@@ -35,6 +38,38 @@
   function dayOptions(select, count, selected) {
     select.replaceChildren(...Array.from({ length: count }, (_, index) => new Option(`Day ${index + 1}`, index + 1)));
     if (selected) select.value = String(selected);
+  }
+
+  async function loadPublicQuestions() {
+    const session = generation;
+    const message = byId('challenge-public-status');
+    const list = byId('challenge-public-questions');
+    if (!cyvantaSupabase) {
+      message.textContent = 'Question preview unavailable. Please reopen Daily Challenge to retry.';
+      return;
+    }
+    try {
+      const { data, error } = await cyvantaSupabase.rpc('cyvanta_daily_challenge_preview');
+      if (error || !data) throw new Error('Question preview unavailable.');
+      if (session !== generation) return;
+      if (data.status === 'open') {
+        message.textContent = `Day ${data.day} of 30 · Anyone can read the questions. Verified learners can select answers in the timed round.`;
+        list.innerHTML = data.questions.map(question => `<li>${html(question.prompt)}</li>`).join('');
+      } else if (data.status === 'closed') {
+        message.textContent = 'This 30-day season is complete.';
+      } else {
+        message.textContent = data.next_at
+          ? `Today’s questions become visible when the season opens ${ist.format(new Date(data.next_at))} IST. Here’s a sample question.`
+          : 'The season hasn’t started yet. Here’s a sample question.';
+        list.innerHTML = '<li>What is the name for a deceptive email that tries to trick you into sharing your password?</li>';
+      }
+      if (data.next_at) {
+        const delay = Date.parse(data.next_at) - Date.parse(data.server_time);
+        if (delay >= 0 && delay < 2147483000) publicRollover = setTimeout(() => route('challenge'), delay + 250);
+      }
+    } catch {
+      if (session === generation) message.textContent = 'Question preview unavailable. Please reopen Daily Challenge to retry.';
+    }
   }
 
   function renderBoard(data) {
@@ -162,9 +197,12 @@
         const oldDay = Number(boardDay.value);
         const count = data.eligible && data.current_day > 0 ? Math.min(30, data.current_day) : 0;
         dayOptions(boardDay, count, oldDay && oldDay <= count ? oldDay : count);
-        boardDay.disabled = !count;
-        byId('challenge-refresh').disabled = !count;
-        if (!count) byId('challenge-board').textContent = 'Standings appear here once the season opens.';
+        boardDay.disabled = count < 2;
+        boardHistory.hidden = count < 2;
+        boardRefresh.hidden = !count;
+        if (!count) byId('challenge-board').textContent = data.eligible
+          ? 'Standings appear here once the season opens.'
+          : 'The leaderboard is available to eligible learners.';
         else if (Number(boardDay.value) === data.day) renderBoard(data);
         else refreshBoard();
       }
@@ -214,6 +252,7 @@
     generation++;
     clearInterval(timer);
     clearTimeout(rollover);
+    clearTimeout(publicRollover);
     busy = false;
     if (name === 'challenge-admin') {
       byId('challenge-admin-schedule').replaceChildren();
@@ -225,8 +264,12 @@
     game.replaceChildren();
     byId('challenge-admin-link').hidden = true;
     boardDay.disabled = true;
-    byId('challenge-refresh').disabled = true;
-    byId('challenge-board').replaceChildren();
+    boardHistory.hidden = true;
+    boardRefresh.hidden = true;
+    byId('challenge-board').textContent = 'Sign in with an eligible account to view standings.';
+    byId('challenge-public-status').textContent = 'Loading today’s questions…';
+    byId('challenge-public-questions').replaceChildren();
+    loadPublicQuestions();
     if (!cyvantaUser) {
       status.textContent = 'Sign in to check eligibility and start your daily round.';
       game.innerHTML = buttons('Sign in', 'login');

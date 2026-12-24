@@ -11,6 +11,7 @@ The Daily Challenge and Challenge admin pages use the `cyvanta_daily_challenge` 
 
 ## Scoring and prizes
 
+- Anyone can view the current round’s question prompts. Answer choices are available in the timed attempt, and the correct answer is revealed only after a response locks. Future rounds are visible only in Challenge admin. The leaderboard’s round selector appears once an eligible learner has more than one round to view.
 - A candidate must have an active All Access entitlement linked to a verified, unrefunded ₹499 order.
 - There is one attempt per account and day. Each question is timed from issuance, and the database accepts the first valid submitted choice within 15 seconds. Timed-out questions score zero. A submitted answer is locked and receives immediate feedback.
 - Completed attempts rank by score, then the sum of elapsed times on correct answers, then completion time. Highest-score ties share the ₹1,000 prize. Any indivisible paisa are allocated in leaderboard order. The board uses pseudonyms. Only the owner can see winner contact details.
