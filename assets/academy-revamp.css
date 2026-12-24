@@ -1,21 +1,22 @@
 /* Shared surfaces for the academy, reader, and simulator. */
 body {
-  --bg: #101117;
-  --panel: #181a23;
-  --panel2: #202330;
-  --panel3: #282c3b;
-  --line: #363a4c;
-  --text: #f4f3f8;
-  --muted: #bfc2d2;
-  --dim: #a4a9bf;
-  --blue: #c4c5ff;
-  --blue2: #8c92f4;
-  --cyan: #9edcdb;
-  color-scheme: dark;
+  --bg: #f7f5ef;
+  --panel: #fffdf9;
+  --panel2: #eeeee7;
+  --panel3: #e4ebf4;
+  --line: #d0d7e1;
+  --text: #162a47;
+  --muted: #405674;
+  --dim: #4c607a;
+  --blue: #254b7c;
+  --blue2: #386293;
+  --cyan: #1b6869;
+  color-scheme: light;
+  color: var(--text);
 }
 
 .app-shell .sidebar, .main-area .topbar {
-  background: #14151e;
+  background: #fffdf9;
   border-color: var(--line);
 }
 .main-area .topbar { position: sticky; top: 0; z-index: 4; }
@@ -23,28 +24,28 @@ body {
 .main-area .page { max-width: 1440px; margin-inline: auto; }
 .app-shell .sidebar .nav-item { font-size: 15px; color: var(--muted); }
 .app-shell .sidebar .nav-item[data-page="lab"]:not(.active):not(:hover) { background: transparent; }
-.app-shell .sidebar .nav-item:is(.active,:hover) { background: #2a2d43; color: #f4f3ff; }
+.app-shell .sidebar .nav-item:is(.active,:hover) { background: #e5edf8; color: #162a47; }
 .app-shell .sidebar .side-label { color: var(--dim); font-size: 12px; letter-spacing: .07em; }
 .app-shell .sidebar .side-progress { background: var(--panel2); border-color: var(--line); }
 .app-shell .sidebar .side-progress small { color: var(--muted); }
 
 body :is(.page,.lab-gate-card,.auth-dialog,.cyvanta-unlock-dialog) .btn-primary,
 body :is(#auth-open,.auth-dialog .auth-submit) {
-  background: #c6c8ff !important;
-  color: #181a34;
-  border: 1px solid #c6c8ff !important;
+  background: #254b7c !important;
+  color: #ffffff;
+  border: 1px solid #254b7c !important;
   box-shadow: none;
   font-weight: 700;
 }
 body :is(.page,.lab-gate-card,.auth-dialog,.cyvanta-unlock-dialog) .btn-primary:hover,
-body :is(#auth-open,.auth-dialog .auth-submit):hover { background: #dedfff !important; }
+body :is(#auth-open,.auth-dialog .auth-submit):hover { background: #19375f !important; }
 body :is(.page,.lab-gate-card,.cyvanta-unlock-dialog) :is(.btn-quiet,.btn-outline) {
   background: var(--panel2);
   border-color: var(--line);
   color: var(--text);
 }
 body :is(.page,.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(button,a,input,select,textarea):focus-visible {
-  outline: 2px solid #c6c8ff;
+  outline: 2px solid #254b7c;
   outline-offset: 3px;
 }
 
@@ -55,7 +56,7 @@ body :is(.page,.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(button,a,
   border: 1px solid var(--line);
   border-radius: 24px;
   overflow: hidden;
-  background: #191b29;
+  background: #f0eee5;
 }
 .academy-hero-copy { padding: clamp(24px, 4vw, 64px); }
 .academy-kicker {
@@ -64,10 +65,10 @@ body :is(.page,.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(button,a,
   align-items: center;
   gap: 8px;
   font-size: 13px;
-  color: #c5c8e6;
+  color: #425a79;
   margin: 0 0 22px;
 }
-.academy-kicker span { width: 4px; height: 4px; border-radius: 50%; background: #a7a9f2; }
+.academy-kicker span { width: 4px; height: 4px; border-radius: 50%; background: #386293; }
 .academy-hero h1 {
   font-size: clamp(38px, 4.2vw, 62px);
   font-weight: 700;
@@ -75,7 +76,7 @@ body :is(.page,.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(button,a,
   line-height: 1.02;
   margin: 0;
 }
-.academy-hero h1 em { color: #c6c8ff; font-weight: inherit; font-style: normal; }
+.academy-hero h1 em { color: #254b7c; font-weight: inherit; font-style: normal; }
 .academy-hero-copy > p:not(.academy-kicker) {
   max-width: 50ch;
   color: var(--muted);
@@ -87,7 +88,7 @@ body :is(.page,.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(button,a,
 .academy-hero .btn { min-height: 44px; font-size: 15px; }
 .academy-hero-media {
   min-height: 280px;
-  background: linear-gradient(90deg, #191b29 0%, transparent 32%), url("images/academy-operations.webp") center / cover, #232538;
+  background: linear-gradient(90deg, #f0eee5 0%, transparent 20%), url("images/academy-operations.webp") center / cover, #dce4ef;
 }
 
 #page-home .academy-progress-heading { margin-top: 30px; }
@@ -108,8 +109,8 @@ body :is(.page,.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(button,a,
 #page-home :is(.continue-card,.lab-preview,.reviews-section) { border-radius: 16px; border-color: var(--line); }
 #page-home .continue-card { background: var(--panel); padding: clamp(14px,2.5vw,25px); }
 #page-home .continue-info h3 { font-size: 21px; }
-#page-home .lab-preview { background: #1b1e2c; }
-#page-home .lab-preview-left { background: #131620; }
+#page-home .lab-preview { background: #eff2f7; }
+#page-home .lab-preview-left { background: #e7edf5; }
 #page-home .lab-preview-right :is(h3,p) { font-size: 16px; color: var(--muted); }
 #page-home .lab-preview-right h3 { font-size: 22px; color: var(--text); }
 #page-home .reviews-section { background: var(--panel); }
@@ -125,10 +126,10 @@ body .page :is(.premium-card,.module-card,.certificate-panel,.info-wrap,.info-no
 body .page :is(.module-card:hover,.module-card:focus-visible) { background: var(--panel2); }
 body .page :is(.module-card p,.premium-card p,.premium-card li,.module-side,.fine-print,.certificate-panel p,.info-wrap p,.info-wrap li) { color: var(--muted); }
 #page-learning .module-card h3 { color: var(--text); font-size: 17px; }
-#page-learning .module-number { background: #2a2d43; color: #d2d3ff; border-color: #444965; }
+#page-learning .module-number { background: #e5edf8; color: #254b7c; border-color: #c3d0e1; }
 #page-learning .premium-card { border-radius: 18px; }
 #page-learning .premium-card h3 { font-size: 24px; line-height: 1.15; }
-#page-learning .price-line { background: #222537; border-radius: 10px; padding: 12px; }
+#page-learning .price-line { background: #e8eef7; border-radius: 10px; padding: 12px; }
 #page-learning .lesson-item { width: 100%; text-align: left; cursor: pointer; }
 #page-learning .module-back { margin-bottom: 16px; }
 #page-learning:has(#lesson-panel:not(.hidden)) > :is(.learning-layout,.page-intro) { display: none; }
@@ -138,32 +139,32 @@ body .page :is(.module-card p,.premium-card p,.premium-card li,.module-side,.fin
   border-color: var(--line) !important;
   border-radius: 16px;
 }
-#page-learning #lesson-content .article-column :is(.lesson-head p,.article-prose,.lesson-intro) { color: #d6d8e5 !important; }
-#page-learning .course-lesson-link { color: #bfc2d2; }
-#page-learning .course-lesson-link.active { background: #303451; color: #f4f3ff; }
+#page-learning #lesson-content .article-column :is(.lesson-head p,.article-prose,.lesson-intro) { color: #334a69 !important; }
+#page-learning .course-lesson-link { color: #405674; }
+#page-learning .course-lesson-link.active { background: #e0eafa; color: #162a47; }
 #page-learning .lesson-head h2 { letter-spacing: -.032em; }
 
 body :is(.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) {
-  background: #202332 !important;
-  border-color: #484d68 !important;
+  background: #fffdf9 !important;
+  border-color: #c3d0e1 !important;
   border-radius: 18px;
   max-height: 88dvh;
   overflow: auto;
 }
-body :is(.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(p,small,label,li) { color: #d1d4e5; }
-body :is(.review-form,.auth-dialog) :is(input,textarea,select) { background: #12141f; color: var(--text); border-color: var(--line); }
+body :is(.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(p,small,label,li) { color: #405674; }
+body :is(.review-form,.auth-dialog) :is(input,textarea,select) { background: #f7f8fb; color: var(--text); border-color: var(--line); }
 
-#page-lab :is(.soc-shell,.soc-console) { border-color: #414660; border-radius: 15px; }
-#page-lab :is(.console-tab.active,.alert-item.selected) { border-color: #9197e6; }
-#page-lab .console-tab.active { background: #2e3457; color: #f4f3ff; }
+#page-lab :is(.soc-shell,.soc-console) { border-color: #c3d0e1; border-radius: 15px; }
+#page-lab :is(.console-tab.active,.alert-item.selected) { border-color: #5379aa; }
+#page-lab .console-tab.active { background: #e0eafa; color: #162a47; }
 
 @media (max-width: 860px) {
   .academy-hero { grid-template-columns: minmax(0,1fr); }
-  .academy-hero-media { min-height: 190px; background-image: linear-gradient(180deg,#191b29,transparent 35%),url("images/academy-operations.webp"); }
+  .academy-hero-media { min-height: 190px; background-image: linear-gradient(180deg,#f0eee5,transparent 35%),url("images/academy-operations.webp"); }
   .academy-hero h1 br { display: none; }
 }
 @media (max-width: 820px) {
-  .app-shell .sidebar { background: #14151e !important; }
+  .app-shell .sidebar { background: #fffdf9 !important; }
   .app-shell .sidebar:not(.open) { box-shadow: none !important; }
   .main-area .topbar { z-index: 4; }
   #page-home .stat-card:nth-child(2) { border-inline-end: 0; }
@@ -174,3 +175,97 @@ body :is(.review-form,.auth-dialog) :is(input,textarea,select) { background: #12
   .academy-hero h1 { font-size: clamp(31px, 9.8vw, 44px); }
   #page-home .reviews-section { padding: 14px; }
 }
+
+/* Legacy page templates still carry explicit dark-theme colors. */
+.app-shell .sidebar .brand { background: #162a47 !important; border-radius: 8px; padding-block: 10px !important; margin-bottom: 18px !important; }
+.app-shell .sidebar :is(.progress-head,.profile-copy strong,.profile-copy small,.nav-count,.soon),
+body .page :is(.eyebrow,.muted-label,.section-sub,.text-link,.continue-progress small,.stat-unit,.review-note,.review-author strong,.info-back,.policy-meta,.referral-terms,.referral-hold-note),
+.main-area .topbar :is(.breadcrumb strong,.environment,.mobile-menu) { color: var(--muted); }
+body .page :is(.page-intro h1 span,.text-link,.info-back,.price-line [data-current-price],.info-price [data-current-price]) { color: var(--blue); -webkit-text-fill-color: currentColor; }
+body .page :is(.pill-free,.pill-lab,.price-saving) { background: #e1f0e9; border-color: #b8d2c4; color: #245c47; }
+body .page .price-saving { background: #e0eafa; color: #254b7c; }
+body .page :is(.path-summary,.info-price,.review-form-wrap,.referral-link-box,.referral-admin,.referral-table-head) { background: var(--panel); border-color: var(--line); color: var(--text); }
+body .page :is(.old-price,.price-line > span,.info-price small) { color: var(--muted); }
+body .page .price-saving { color: var(--blue); }
+body .page .progress-track, body .page .mini-track, .sidebar .progress-track { background: #dce4ef; }
+body .page .progress-track i, body .page .mini-track i, .sidebar .progress-track i { background: #386293; }
+body .page .review-stars { color: #87520a; }
+body .page :is(.footer,.footer-links button,.review-form label) { color: var(--muted); }
+body .page :is(.terminal-top,.terminal-body) { color: var(--text); background: #e7edf5; border-color: var(--line); }
+body .page :is(.terminal-live,.terminal-line,.terminal-line span) { color: #405674; }
+body .page .text-red { color: #9b293b; }
+body .page .text-amber { color: #814b13; }
+
+#page-learning #lesson-content .learning-studio > :is(.course-sidebar,.article-column,.article-toc) {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+  color: var(--text);
+}
+#page-learning #lesson-content :is(.lesson-head,.lesson-section,.toc-divider,.course-sidebar-progress,.toc-mentor) { border-color: var(--line) !important; }
+#page-learning #lesson-content :is(.lesson-head h2,.article-column h3,.article-column h4,.course-sidebar-title,.toc-mentor b) { color: var(--text) !important; }
+#page-learning #lesson-content :is(.lesson-kicker,.chapter-stage,.rail-label,.classroom-back,.course-sidebar-progress b,.course-lesson-link > span,.article-toc a) { color: var(--blue) !important; }
+#page-learning #lesson-content :is(.article-column p,.article-column li,.article-toc p,.editorial-prose,.editorial-lead-paragraph) { color: var(--muted) !important; }
+#page-learning #lesson-content :is(.lesson-example,.lesson-mentor,.mentor-tip,.foundation-note,.quiz-box,.quiz-option,.article-column textarea,.article-column pre,.article-column details,.visual-chapter,.toc-mentor) {
+  background: #eef2f8 !important;
+  border-color: var(--line) !important;
+  color: var(--text);
+}
+/* Authored diagram labels keep their original contrast inside inline-colored diagrams. */
+#page-learning #lesson-content .article-column [style*="background:#"] :is(p,li,h3,h4) { color: #e8f1fb !important; }
+#page-learning #lesson-content .lesson-bottom-nav button,
+#page-learning #lesson-content #cyv-guide-hint { background: #e0eafa; color: #254b7c; border-color: #c3d0e1; }
+
+body :is(.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) { color: var(--text); }
+body :is(.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(.eyebrow,.auth-brand,.auth-link,[data-current-price],.old-price) { color: var(--blue); }
+body :is(.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(.auth-tabs,.auth-tabs button,.auth-close,.auth-password-toggle,.cyvanta-unlock-close,.cyvanta-unlock-benefits,.cyvanta-unlock-price,.cyvanta-unlock-lock) {
+  background: #eef2f8;
+  border-color: var(--line);
+  color: var(--text);
+}
+
+#page-lab :is(.soc-shell,.soc-console,.soc-topline,.soc-kpis,.alert-column,.investigation-column,.console-tabs,.console-view,.console-card,.console-stat,.score-tile,.evidence-box,.query-results,.case-row,.process-tree,.scenario-objective,.soc-evidence-strip) {
+  background: var(--panel) !important;
+  border-color: var(--line) !important;
+  color: var(--text);
+}
+#page-lab :is(.alert-item,.console-btn,.console-tab,.filter-button,.query-chip,.console-select,.console-textarea,.query-input,.response-actions button,.case-note-template) {
+  background: #eef2f8;
+  border-color: #c3d0e1;
+  color: var(--text);
+}
+#page-lab :is(.alert-item.selected,.console-tab.active,.console-btn.active) { background: #dce9fc; border-color: #5379aa; color: #162a47; }
+#page-lab :is(.panel-title,.console-heading,.console-card,.investigation-section,.soc-topline,.alert-item,.empty-investigation,.case-row) :is(p,small,label,th,td,li,code,pre) {
+  color: var(--muted);
+}
+#page-lab :is(.soc-top-meta,.queue-note,.alert-bottom,.console-help,.console-heading p,.empty-investigation p,.soc-kpis small) { color: var(--muted); }
+#page-lab :is(.soc-kpis strong,.console-stat strong,.score-tile strong,.panel-title h3,.console-card h3,.investigation-head h3) { color: var(--text); }
+#page-lab :is(.severity.high,.severity.critical,.console-btn.danger) { background: #f9e2e6; border-color: #dc9eaa; color: #8a2337; }
+#page-lab :is(.severity.medium,.severity.med) { background: #faecd6; border-color: #e0bb7e; color: #764614; }
+#page-lab .severity.low { background: #e1f0e9; border-color: #9dc5b4; color: #245c47; }
+#page-lab :is(table,thead,th,td) { background: var(--panel); border-color: var(--line); color: var(--text); }
+
+#page-learning :is(.module-list > .module-card,.lesson-body > .lesson-item) .module-meta p,
+#page-learning :is(.module-side small,.premium-card > p,#lesson-content > .lesson-head p) { color: var(--muted); }
+#page-learning :is(.module-list > .module-card,.lesson-body > .lesson-item) .module-meta p { font-size: 13px; }
+#page-learning :is(.premium-card,#lesson-content > .lesson-head,.lesson-body > .lesson-item) { background: var(--panel); border-color: var(--line); }
+#page-learning .lesson-body > .lesson-item:hover { background: #e8eef7; border-color: #879fbd; }
+#page-learning .lesson-body > .lesson-item .open-arrow { color: var(--blue); }
+
+#page-learning #lesson-content .article-column :is(.section-index,.editorial-section-label,.chapter-stage,.opening-label,.article-kicker) {
+  color: var(--blue) !important;
+}
+#page-learning #lesson-panel { scroll-margin-top: 90px !important; box-shadow: none; }
+#page-lab :is(.lab-intro > p,.investigation-head p,.investigation-section h4,.investigation-section p,.alert-bottom,.alert-bottom small) {
+  color: var(--muted) !important;
+}
+#page-lab :is(.lab-intro > p,.investigation-section p) { font-size: 13px !important; }
+#page-lab :is(.detail-cell,.soc-kpis > div,.console-stat,.score-tile) { border-color: var(--line); }
+#page-lab .detail-cell { background: #e8eef7; }
+#page-lab .detail-cell :is(small,strong) { color: var(--text); }
+
+#page-lab :is(#scenario-playbook-result,#scenario-feedback,#edr-feedback) {
+  background: #e8eef7;
+  border-color: #c3d0e1;
+  color: var(--text);
+}
+#page-lab :is(.console-stat small,.score-tile small) { color: var(--muted); }
