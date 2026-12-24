@@ -5,7 +5,7 @@ The Daily Challenge and Challenge admin pages use the `cyvanta_daily_challenge` 
 ## Setup and launch
 
 1. Apply the daily challenge migration and load the private question seed into the same Supabase project. The migration starts with an inactive schedule.
-2. Sign in as the academy owner and open **Daily Challenge → Challenge admin**. Review the 30 days, their answer keys, and the season terms before scheduling a first day. Scheduling is an explicit, one-time action. The season opens at midnight IST on the chosen date.
+2. Sign in as the academy owner and open **Daily Challenge → Challenge admin**. Review the 30 days, their answer keys, and the season terms before scheduling a first day. Scheduling is an explicit, one-time action. A date in the future opens at midnight IST. Choosing today opens the first round immediately if at least five minutes remain before midnight IST.
 3. The current day is calculated using the database clock and Asia/Kolkata time. No daily edits or scheduled tasks are required. Registration stops 150 seconds before each day closes. The season ends after Day 30.
 4. Past results are settled when an eligible learner or the owner opens a closed round. Use the owner dashboard to review the winners. After paying a winner separately, record the transfer reference. The application never sends money.
 

@@ -84,3 +84,6 @@
   color: var(--muted);
 }
 .challenge-carousel-controls button { min-width: 44px; }
+.challenge-carousel-controls:not([hidden]) {
+  margin-bottom: 14px;
+}

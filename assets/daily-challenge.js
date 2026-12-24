@@ -12,10 +12,20 @@
   const previousQuestion = byId('challenge-question-prev');
   const nextQuestion = byId('challenge-question-next');
   const dateInIndia = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeZone: 'Asia/Kolkata' });
-  const sample = {
-    prompt: 'What is the name for a deceptive email that tries to trick you into sharing your password?',
-    options: ['Encryption', 'Phishing', 'Filtering', 'Patching']
-  };
+  const samples = [
+    ['What is the name for a deceptive email asking for your password?', 'Encryption', 'Phishing', 'Filtering', 'Patching'],
+    ['Which tool is designed to store unique passwords securely?', 'File explorer', 'Media player', 'Password manager', 'Calculator'],
+    ['What is a safe first step when you receive an unexpected payment request?', 'Verify it using a known phone number', 'Pay immediately', 'Forward it publicly', 'Reply with your password'],
+    ['Which part of a web address shows that it uses an encrypted connection?', 'The file extension', 'A short page name', 'The page title', 'The https scheme'],
+    ['What does a backup help you do?', 'Restore lost files', 'Block every unwanted email', 'Name a computer', 'Speed up a screen'],
+    ['What should you do before leaving a shared computer?', 'Open a new tab', 'Sign out of your account', 'Turn down the sound', 'Rename the browser window'],
+    ['What does a security update often fix?', 'The screen resolution', 'The account display name', 'A known software weakness', 'The local time zone'],
+    ['Who should receive a report about a suspicious work email?', 'A random online forum', 'The suspected sender', 'Everyone in your address book', 'Your organisation’s security team'],
+    ['What is an example of a second sign-in factor?', 'A code from an authenticator app', 'Typing the same password twice', 'A different username', 'A bookmark'],
+    ['What does the padlock on an HTTPS connection tell you?', 'Everything on the page is accurate', 'The connection is encrypted', 'The sender is a coworker', 'The site can never be harmful']
+  ].map(([prompt, ...options]) => ({ prompt, options }));
+  const accessRequired = 'Purchase the course to participate.';
+  const todayInIndia = () => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const buttons = (label, action) => `<button class="btn btn-primary" type="button" data-action="${action}">${label}</button>`;
   const html = value => String(value ?? '').replace(/[&<>"']/g, char => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]
@@ -77,15 +87,15 @@
       if (session !== generation) return;
       title.textContent = `Today’s Challenge · ${dateInIndia.format(new Date(data.server_time))}`;
       questionIndex = 0;
-      publicQuestions = data.status === 'open' ? data.questions : data.status === 'scheduled' ? [sample] : [];
+      publicQuestions = data.status === 'open' ? data.questions : data.status === 'scheduled' ? samples : [];
       if (data.status === 'open') {
         message.textContent = 'Browse the questions and choices. Enter the timed round to submit answers.';
       } else if (data.status === 'closed') {
         message.textContent = 'This 30-day season is complete.';
       } else {
         message.textContent = data.next_at
-          ? `The season opens ${ist.format(new Date(data.next_at))} IST. Here’s a sample question.`
-          : 'The season hasn’t started yet. Here’s a sample question.';
+          ? `The season opens ${ist.format(new Date(data.next_at))} IST. Browse a sample round below.`
+          : 'The season hasn’t started yet. Browse a sample round below.';
       }
       renderPublicQuestion();
       const count = data.available_rounds || 0;
@@ -119,7 +129,7 @@
     }
     list.innerHTML = `<ol class="challenge-board-list">${data.leaderboard.map(row => `<li>
       <strong>#${row.rank} · ${row.is_you ? 'You' : 'Learner ' + html(row.alias.toUpperCase())}</strong>
-      <strong>${row.score}/10</strong><small>${seconds(row.time_ms)} on correct answers</small>
+      <strong>${row.score}/10 points</strong><small>Correct-answer time: ${seconds(row.time_ms)}</small>
       ${row.prize_paise ? `<small class="challenge-share">${money(row.prize_paise)} · ${row.paid ? 'Paid' : 'Prize share'}</small>` : ''}
     </li>`).join('')}</ol>`;
   }
@@ -176,7 +186,7 @@
     if (data.closes_at) status.textContent = `Day ${data.day} of 30 · Closes ${ist.format(new Date(data.closes_at))} IST`;
 
     if (data.status === 'ineligible') {
-      status.textContent = 'Daily Challenge is open to learners with a verified ₹499 purchase and active All Access.';
+      status.textContent = accessRequired;
       game.innerHTML = buttons('Participate', 'purchase');
       return;
     }
@@ -257,13 +267,19 @@
     const message = byId('challenge-admin-status');
     message.textContent = 'Loading schedule…';
     try {
+      if (action === 'activate') {
+        const { error } = await cyvantaSupabase.rpc('cyvanta_schedule_daily_challenge', args);
+        if (error) throw new Error(error.code === 'P0001' || error.code === '42501' ? error.message : 'The season could not be scheduled.');
+        if (session === generation) await loadAdmin();
+        return;
+      }
       const data = await rpc(action, { round_day: Number(adminDay.value) || null, ...args });
       if (session !== generation) return;
       if (action === 'paid') { await loadAdmin(); return; }
       dayOptions(adminDay, 30, data.day);
       message.textContent = `${data.question_count}/300 questions · ${data.start_date ? 'Starts ' + data.start_date + ' IST' : 'Scheduling is inactive'}`;
       byId('challenge-admin-schedule').innerHTML = `${data.start_date ? '' : `<form id="challenge-launch">
-        <label>First day (IST)<input type="date" name="start" required></label>
+        <label>First day (IST)<input type="date" name="start" min="${todayInIndia()}" value="${todayInIndia()}" required></label>
         <button type="submit" class="btn btn-primary" ${data.question_count !== 300 ? 'disabled' : ''}>Schedule prize season</button>
       </form>`}<ol class="challenge-key">${data.questions.map(q => `<li><details><summary>${q.number}. ${html(q.prompt)}</summary>${questionImage(q)}
         <ol type="A">${q.options.map((o, index) => `<li class="${index + 1 === q.correct ? 'correct' : ''}">${html(o)}${index + 1 === q.correct ? ' (Correct)' : ''}</li>`).join('')}</ol>
@@ -300,7 +316,7 @@
     carousel.hidden = true;
     loadPublicQuestions();
     if (!cyvantaUser) {
-      status.textContent = 'A verified ₹499 All Access purchase is required to enter the timed round.';
+      status.textContent = accessRequired;
       game.innerHTML = buttons('Participate', 'purchase');
     } else {
       status.textContent = 'Loading today’s round…';
@@ -331,7 +347,8 @@
     if (event.target.id !== 'challenge-launch') return;
     event.preventDefault();
     const date = new FormData(event.target).get('start');
-    if (confirm(`Schedule the 30-day cash-prize season starting ${date} IST? Daily prize budget is up to ₹30,000 in total.`)) {
+    const start = date === todayInIndia() ? 'Start the cash-prize season now? Day 1 closes at midnight IST.' : `Schedule the cash-prize season to open on ${date} IST?`;
+    if (confirm(`${start} The 30-day prize budget is up to ₹30,000.`)) {
       loadAdmin('activate', { launch_date: date });
     }
   });

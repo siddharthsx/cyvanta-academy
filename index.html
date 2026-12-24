@@ -1506,7 +1506,7 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
           </section>
           <section class="challenge-card challenge-standings" aria-labelledby="challenge-board-title">
             <header><h2 id="challenge-board-title">Leaderboard</h2><button type="button" class="btn btn-quiet" id="challenge-refresh" hidden>Refresh</button></header>
-            <p>Points first, then time on correct answers. Top-score ties share the prize.</p>
+            <p>Top-score ties share the prize.</p>
             <div id="challenge-board-history" hidden>
               <label for="challenge-board-day">Leaderboard round</label>
               <select id="challenge-board-day"></select>
@@ -1518,12 +1518,12 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
           <h2 id="challenge-public-title">Today’s Challenge</h2>
           <p id="challenge-public-status" role="status">Loading today’s questions…</p>
           <div class="challenge-carousel" id="challenge-public-questions">
-            <div id="challenge-public-question" aria-live="polite"></div>
             <div class="challenge-carousel-controls" id="challenge-carousel-controls" hidden>
               <button class="btn btn-quiet" id="challenge-question-prev" type="button" aria-label="Previous question">←</button>
               <span id="challenge-question-position"></span>
               <button class="btn btn-quiet" id="challenge-question-next" type="button" aria-label="Next question">→</button>
             </div>
+            <div id="challenge-public-question" aria-live="polite"></div>
           </div>
         </section>
       </section>
