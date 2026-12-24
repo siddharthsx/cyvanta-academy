@@ -387,3 +387,7 @@ body :is(.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(.auth-tabs,.aut
 ) :is(b,strong,small,span) { color: var(--text); }
 #page-learning #lesson-content .article-column .cia-card.c2 { background: #e7f2f4; }
 #page-learning #lesson-content .article-column .cia-card.c3 { background: #eef3e9; }
+
+@media (max-width: 520px) {
+  .main-area .topbar .breadcrumb > :is(span,b) { display: none; }
+}
