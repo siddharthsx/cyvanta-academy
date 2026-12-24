@@ -177,7 +177,14 @@ body :is(.review-form,.auth-dialog) :is(input,textarea,select) { background: #f7
 }
 
 /* Legacy page templates still carry explicit dark-theme colors. */
-.app-shell .sidebar .brand { background: #162a47 !important; border-radius: 8px; padding-block: 10px !important; margin-bottom: 18px !important; }
+/* Use the original symbol with type set directly on the light navigation surface. */
+.app-shell .sidebar .brand { background: transparent !important; padding-block: 10px !important; margin-bottom: 18px !important; }
+.app-shell .sidebar .academy-wordmark { color: var(--text); min-width: 0; }
+.app-shell .sidebar .academy-wordmark strong { font-size: 24px; line-height: 1; letter-spacing: -.055em; font-weight: 750; }
+.app-shell .sidebar .academy-wordmark small { color: var(--blue); font-weight: 700; font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+@media (min-width: 821px) {
+  .app-shell.lesson-dashboard-collapsed .sidebar .academy-wordmark { display: none !important; }
+}
 .app-shell .sidebar :is(.progress-head,.profile-copy strong,.profile-copy small,.nav-count,.soon),
 body .page :is(.eyebrow,.muted-label,.section-sub,.text-link,.continue-progress small,.stat-unit,.review-note,.review-author strong,.info-back,.policy-meta,.referral-terms,.referral-hold-note),
 .main-area .topbar :is(.breadcrumb strong,.environment,.mobile-menu) { color: var(--muted); }
@@ -247,8 +254,26 @@ body :is(.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(.auth-tabs,.aut
 #page-learning :is(.module-list > .module-card,.lesson-body > .lesson-item) .module-meta p,
 #page-learning :is(.module-side small,.premium-card > p,#lesson-content > .lesson-head p) { color: var(--muted); }
 #page-learning :is(.module-list > .module-card,.lesson-body > .lesson-item) .module-meta p { font-size: 13px; }
-#page-learning :is(.premium-card,#lesson-content > .lesson-head,.lesson-body > .lesson-item) { background: var(--panel); border-color: var(--line); }
-#page-learning .lesson-body > .lesson-item:hover { background: #e8eef7; border-color: #879fbd; }
+#page-learning #lesson-content > .lesson-head,
+#page-learning :is(.premium-card,.lesson-body > .lesson-item,.module-list > .module-card,.path-summary) {
+  background: var(--panel);
+  border-color: var(--line);
+}
+#page-learning :is(.lesson-body > .lesson-item,.module-list > .module-card):is(:hover,:focus-visible) {
+  background: #e8eef7;
+  border-color: #879fbd;
+}
+#page-learning .page-intro > p { color: var(--muted); }
+#page-learning .path-summary > div { border-color: var(--line); }
+#page-learning .path-summary strong { color: var(--text); }
+#page-learning .path-summary small { color: var(--muted); }
+#page-learning #lesson-content .article-column .article-note {
+  background: #e8eef7;
+  border-left-color: var(--blue);
+  color: var(--text);
+}
+#page-learning #lesson-content .article-column .article-note > b { color: var(--blue); }
+#page-learning #lesson-content .article-column .article-note > span { color: var(--text); }
 #page-learning .lesson-body > .lesson-item .open-arrow { color: var(--blue); }
 
 #page-learning #lesson-content .article-column :is(.section-index,.editorial-section-label,.chapter-stage,.opening-label,.article-kicker) {
