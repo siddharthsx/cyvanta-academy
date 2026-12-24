@@ -75,7 +75,7 @@ body :is(.page,.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(button,a,
   line-height: 1.02;
   margin: 0;
 }
-.academy-hero h1 em { color: #c6c8ff; font-weight: inherit; }
+.academy-hero h1 em { color: #c6c8ff; font-weight: inherit; font-style: normal; }
 .academy-hero-copy > p:not(.academy-kicker) {
   max-width: 50ch;
   color: var(--muted);
