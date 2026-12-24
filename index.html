@@ -1412,6 +1412,7 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
 
 <link rel="stylesheet" href="assets/academy-typography.css">
 <link rel="stylesheet" href="assets/academy-revamp.css">
+<link rel="stylesheet" href="assets/daily-challenge.css">
 </head>
 <body>
   <div class="app-shell">
@@ -1429,6 +1430,7 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
         <button class="nav-item" data-page="interview" aria-label="Interview arena" title="Interview arena"><span class="nav-icon"><svg class="nav-icon-expanded" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 10-9 10L3 12 12 2Z"/><circle cx="12" cy="12" r="2.5"/></svg><svg class="nav-icon-collapsed" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9.5 10L12 22 2.5 12 12 2Z" fill="currentColor" opacity=".2"/><path d="m12 2 9.5 10L12 22 2.5 12 12 2Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="#0D1526"/></svg></span> <span class="nav-label">Interview arena</span> <span class="soon">SOON</span></button>
         <button class="nav-item" data-page="certificate" aria-label="Certificate" title="Certificate"><span class="nav-icon"><svg class="nav-icon-expanded" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z"/></svg><svg class="nav-icon-collapsed" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.5 3.1 7.4 7.4 3.1-7.4 3.1-3.1 7.4-3.1-7.4-7.4-3.1 7.4-3.1 3.1-7.4Z" fill="currentColor" opacity=".28"/><path d="m12 1.5 3.1 7.4 7.4 3.1-7.4 3.1-3.1 7.4-3.1-7.4-7.4-3.1 7.4-3.1 3.1-7.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span> <span class="nav-label">Certificate</span></button>
         <button class="nav-item" data-page="referrals" aria-label="Refer & earn" title="Refer & earn"><span class="nav-icon"><svg class="nav-icon-expanded" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><svg class="nav-icon-collapsed" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 19 4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 4h10v10" fill="currentColor" opacity=".25"/><path d="M9 4h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5" cy="19" r="2" fill="currentColor"/></svg></span> <span class="nav-label">Refer & earn</span> <span class="soon">₹200</span></button>
+        <button class="nav-item" data-page="challenge" aria-label="Daily Challenge" title="Daily Challenge"><span class="nav-icon" aria-hidden="true">✦</span><span class="nav-label">Daily Challenge</span></button>
       </nav>
       <div class="side-label side-label-spaced">YOUR PROGRESS</div>
       <div class="side-progress"><div class="progress-head"><span>Learning progress</span><strong id="side-progress-text">0%</strong></div><div class="progress-track"><i id="side-progress-bar"></i></div><small id="side-progress-detail">0 of 12 modules started</small></div>
@@ -1488,6 +1490,43 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
         
         <div class="learning-layout"><div class="module-list" id="module-list"></div><aside class="premium-card"><div class="premium-symbol">✳</div><div class="eyebrow">UNLOCK THE FULL PATH</div><h3>Go from learning concepts to handling incidents.</h3><p>Unlock Modules 02–12, practical exercises, assessments, interview preparation and unlimited SOC Simulation Lab access.</p><div class="price-line"><strong data-current-price>₹499</strong><span class="old-price" data-regular-price>₹999</span><span class="price-saving" data-discount>50% OFF</span><span>one-time · lifetime access</span></div><ul><li>Premium learning path (Modules 02–12), with lessons released progressively</li><li>SOC Simulation Lab access subject to published usage limits</li><li>Practical exercises and assessments for published lessons</li><li>Progress tracking and certificate eligibility, subject to course requirements</li></ul><button class="btn btn-primary full-width" id="unlock-button">Unlock all access · <span data-button-price>₹499</span> <span>→</span></button><small class="fine-print">Premium lessons are released progressively.</small></aside></div>
         <div class="lesson-panel hidden" id="lesson-panel"><div id="lesson-content"></div></div>
+      </section>
+
+      <section class="page challenge-page" id="page-challenge">
+        <header class="challenge-hero">
+          <div><h1>Daily Challenge</h1><p>Ten beginner cybersecurity questions. Fifteen seconds per question.</p></div>
+          <div class="challenge-prize"><strong>₹1,000</strong><span>Daily prize pool</span></div>
+        </header>
+        <div class="challenge-layout">
+          <section class="challenge-card challenge-round" aria-labelledby="challenge-round-title">
+            <header><h2 id="challenge-round-title">Today’s round</h2><button type="button" class="text-link" id="challenge-admin-link" hidden>Challenge admin</button></header>
+            <p id="challenge-status" role="status"></p>
+            <div id="challenge-game"></div>
+            <div id="challenge-effect" class="challenge-effect" aria-hidden="true"></div>
+          </section>
+          <section class="challenge-card challenge-standings" aria-labelledby="challenge-board-title">
+            <header><h2 id="challenge-board-title">Leaderboard</h2><button type="button" class="btn btn-quiet" id="challenge-refresh">Refresh</button></header>
+            <p>Points first, then time on correct answers. Top-score ties share the prize.</p>
+            <label for="challenge-board-day">Round</label>
+            <select id="challenge-board-day"></select>
+            <div id="challenge-board" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page challenge-page" id="page-challenge-admin">
+        <div class="page-intro"><button type="button" class="text-link" data-page="challenge">← Daily Challenge</button><h1>Challenge admin</h1><p>Review the full question schedule and reconcile winners.</p></div>
+        <div class="challenge-layout">
+          <section class="challenge-card" aria-labelledby="challenge-admin-title">
+            <header><h2 id="challenge-admin-title">30-day schedule</h2><select id="challenge-admin-day" aria-label="Review challenge day"></select></header>
+            <p id="challenge-admin-status" role="status"></p>
+            <div id="challenge-admin-schedule"></div>
+          </section>
+          <section class="challenge-card" aria-labelledby="challenge-admin-results">
+            <h2 id="challenge-admin-results">Round results</h2>
+            <div id="challenge-admin-winners"></div>
+          </section>
+        </div>
       </section>
 
       <section class="page" id="page-lab" inert>
@@ -1802,7 +1841,7 @@ if(academySeasonDate.getMonth()===11&&academySeasonDate.getDate()>=15){
  document.getElementById('academy-seasonal').hidden=false;
 }
 let pageHistory=[];
-function showPage(name,remember=true){const active=document.querySelector('.page.active');const current=active?active.id.replace('page-',''):null;if(remember&&current&&current!==name){pageHistory.push(current);if(pageHistory.length>30)pageHistory.shift()}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb-current').textContent=name==='home'?'OVERVIEW':name.toUpperCase();document.getElementById('sidebar').classList.remove('open');if(name==='learning'){renderModules();document.getElementById('lesson-panel').classList.add('hidden')}if(name==='lab'){handleLabEntry();}else{document.getElementById('page-lab').inert=true;hideLabGate();}if(name==='certificate')renderCertificateProgress();if(current!==name)window.scrollTo(0,0);}
+function showPage(name,remember=true){const active=document.querySelector('.page.active');const current=active?active.id.replace('page-',''):null;if(remember&&current&&current!==name){pageHistory.push(current);if(pageHistory.length>30)pageHistory.shift()}document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('crumb-current').textContent=name==='home'?'OVERVIEW':name.toUpperCase();document.getElementById('sidebar').classList.remove('open');if(name==='learning'){renderModules();document.getElementById('lesson-panel').classList.add('hidden')}if(name==='lab'){handleLabEntry();}else{document.getElementById('page-lab').inert=true;hideLabGate();}if(name==='certificate')renderCertificateProgress();window.CyvantaChallenge?.route(name);if(current!==name)window.scrollTo(0,0);}
 function goBack(){const previous=pageHistory.pop()||'home';showPage(previous,false)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 (function(){
@@ -2957,6 +2996,7 @@ function updateAuthUI(user){
  const profileName=document.getElementById('profile-name');if(profileName)profileName.textContent=user?name:'Guest learner';
  const profileEmail=document.getElementById('profile-email');if(profileEmail)profileEmail.textContent=user?email:'Sign in to save your progress';
  document.getElementById('profile-mini')?.classList.toggle('signed-in',!!user);
+ if((nextUser?.id||null)!==previousId)window.CyvantaChallenge?.sessionChanged();
 }
 async function loadCyvantaPricing(){
  if(!cyvantaSupabase)return;
@@ -3234,5 +3274,6 @@ initCyvantaAuth().catch(err=>{console.error('Supabase authentication initializat
 <script>window.CyvantaPurchaseMeasurement?.mount();</script>
 <script src="soc-arena-engine.js"></script>
 <script src="soc-arena-integration.js"></script>
+<script src="assets/daily-challenge.js"></script>
 </body>
 </html>

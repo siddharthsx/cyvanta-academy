@@ -1,0 +1,270 @@
+/* Cash-round eligibility, answers and timing are decided by Supabase. */
+(() => {
+  const byId = id => document.getElementById(id);
+  const game = byId('challenge-game');
+  const status = byId('challenge-status');
+  const boardDay = byId('challenge-board-day');
+  const adminDay = byId('challenge-admin-day');
+  const buttons = (label, action) => `<button class="btn btn-primary" type="button" data-action="${action}">${label}</button>`;
+  const html = value => String(value ?? '').replace(/[&<>"']/g, char => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]
+  ));
+  const money = paise => (paise / 100).toLocaleString('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 });
+  const seconds = ms => (ms / 1000).toFixed(2) + 's';
+  const ist = new Intl.DateTimeFormat('en-IN', {
+    dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata'
+  });
+  let generation = 0;
+  let activePage;
+  let round;
+  let timer;
+  let rollover;
+  let busy = false;
+  let boardRequest = 0;
+
+  async function rpc(action, args = {}) {
+    if (!cyvantaSupabase || !cyvantaUser) throw new Error('Sign in to continue.');
+    const { data, error } = await cyvantaSupabase.rpc('cyvanta_daily_challenge', { action, ...args });
+    if (error) {
+      if (error.code === 'PGRST202') throw new Error('The Daily Challenge is being prepared.');
+      throw new Error(error.code === 'P0001' || error.code === '42501' ? error.message : 'The challenge could not load. Please retry.');
+    }
+    return data;
+  }
+
+  function dayOptions(select, count, selected) {
+    select.replaceChildren(...Array.from({ length: count }, (_, index) => new Option(`Day ${index + 1}`, index + 1)));
+    if (selected) select.value = String(selected);
+  }
+
+  function renderBoard(data) {
+    const list = byId('challenge-board');
+    if (!data.leaderboard?.length) {
+      list.textContent = 'No completed attempts yet.';
+      return;
+    }
+    list.innerHTML = `<ol class="challenge-board-list">${data.leaderboard.map(row => `<li>
+      <strong>#${row.rank} · ${row.is_you ? 'You' : 'Learner ' + html(row.alias.toUpperCase())}</strong>
+      <strong>${row.score}/10</strong><small>${seconds(row.time_ms)} on correct answers</small>
+      ${row.prize_paise ? `<small class="challenge-share">${money(row.prize_paise)} · ${row.paid ? 'Paid' : 'Prize share'}</small>` : ''}
+    </li>`).join('')}</ol>`;
+  }
+
+  async function refreshBoard() {
+    if (!cyvantaUser || !boardDay.value || !round?.eligible) return;
+    const request = ++boardRequest;
+    const session = generation;
+    try {
+      const data = await rpc('board', { round_day: Number(boardDay.value) });
+      if (request === boardRequest && session === generation) renderBoard(data);
+    } catch (error) {
+      if (request === boardRequest && session === generation) byId('challenge-board').textContent = error.message;
+    }
+  }
+
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const effect = byId('challenge-effect');
+    const colors = ['#386293','#e0a94f','#438277','#b44962'];
+    const pieces = Array.from({ length: 26 }, (_, i) => {
+      const piece = document.createElement('i');
+      piece.style.left = (Math.random() * 100) + '%';
+      piece.style.background = colors[i % colors.length];
+      piece.style.animationDelay = (Math.random() * 160) + 'ms';
+      piece.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+      return piece;
+    });
+    effect.replaceChildren(...pieces);
+    setTimeout(() => pieces.forEach(piece => piece.remove()), 1100);
+  }
+
+  function scheduleRollover(data) {
+    clearTimeout(rollover);
+    const stamp = data.closes_at || (data.start_date && data.status === 'scheduled' ? data.start_date + 'T00:00:00+05:30' : null);
+    if (!stamp) return;
+    const delay = Date.parse(stamp) - Date.now();
+    if (delay >= 0 && delay < 2147483000) rollover = setTimeout(() => route('challenge'), delay + 250);
+  }
+
+  function questionImage(data) {
+    if (!/^assets\/images\/challenge-[a-z0-9-]+[.]webp$/.test(data.illustration || '')) return '';
+    return `<figure class="challenge-picture"><img src="${html(data.illustration)}" alt="${html(data.illustration_alt)}" width="640" height="427"><figcaption>${html(data.illustration_credit)} <a href="README-DAILY-CHALLENGE.md#photo-credit" target="_blank" rel="noopener">Photo credit</a></figcaption></figure>`;
+  }
+
+  function renderRound(data, revealed = false) {
+    clearInterval(timer);
+    round = data;
+    byId('challenge-admin-link').hidden = !data.is_admin;
+    status.textContent = '';
+    game.innerHTML = '';
+    scheduleRollover(data);
+    if (data.closes_at) status.textContent = `Day ${data.day} of 30 · Closes ${ist.format(new Date(data.closes_at))} IST`;
+
+    if (data.status === 'ineligible') {
+      status.textContent = 'Daily Challenge is open to learners with a verified ₹499 purchase and active All Access.';
+      game.innerHTML = buttons('View All Access', 'pricing');
+      return;
+    }
+    if (data.status === 'scheduled') {
+      status.textContent = data.start_date ? `The season opens ${ist.format(new Date(data.start_date + 'T00:00:00+05:30'))} IST.` : 'The next season is being prepared.';
+      return;
+    }
+    if (data.status === 'ready') {
+      game.innerHTML = buttons('Start today’s round', 'start');
+      return;
+    }
+    if (data.status === 'finished' || data.status === 'closed') {
+      if (data.status === 'finished') game.innerHTML = `<h3>Round complete · ${data.score}/10</h3><p>${seconds(data.time_ms)} total on correct answers. Winners are confirmed after the round closes.</p>`;
+      else game.innerHTML = data.current_day > 30 ? '<p>The 30-day season is complete.</p>' : '<p>This round has closed.</p>';
+      return;
+    }
+    if (data.status !== 'question' && data.status !== 'answered') return;
+
+    const answered = data.status === 'answered';
+    game.innerHTML = `<div class="challenge-question-meter"><span>Question ${data.number} of 10</span>
+      <span class="challenge-clock" id="challenge-clock">${answered ? `${data.score}/10 points` : ''}</span></div>
+      <p>${html(data.topic)}</p><h3>${html(data.prompt)}</h3>${questionImage(data)}
+      <div class="challenge-options">${data.options.map((option, index) => `<button class="challenge-option${answered && index + 1 === data.correct_option ? ' correct' : ''}${answered && index + 1 === data.choice && !data.correct ? ' incorrect' : ''}"
+        type="button" data-action="answer" data-choice="${index + 1}" ${answered ? 'disabled' : ''}><span class="challenge-option-letter" aria-hidden="true">${'ABCD'[index]}</span><span>${html(option)}</span></button>`).join('')}</div>
+      ${answered ? `<div class="challenge-feed${data.correct ? '' : ' incorrect'}" role="status"><strong>${data.correct ? 'Correct' : data.choice === null ? 'Time’s up' : 'Not quite'}</strong><p>Answer: ${html(data.options[data.correct_option - 1])}. ${html(data.explanation)}</p></div>
+      ${buttons(data.finished ? 'See result' : 'Next question', 'next')}` : ''}`;
+    if (answered) {
+      if (revealed && data.correct) confetti();
+      if (data.finished) refreshBoard();
+      return;
+    }
+
+    const end = performance.now() + data.remaining_ms;
+    const clock = byId('challenge-clock');
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((end - performance.now()) / 1000));
+      clock.textContent = `${left}s left`;
+      clock.classList.toggle('urgent', left <= 5);
+      if (!left && !busy) {
+        clearInterval(timer);
+        update('answer', { selected_option: null, question_number: data.number });
+      }
+    };
+    timer = setInterval(tick, 100);
+    tick();
+  }
+
+  async function update(action, args = {}) {
+    if (busy || activePage !== 'challenge') return;
+    const session = generation;
+    busy = true;
+    game.querySelectorAll('button').forEach(button => { button.disabled = true; });
+    try {
+      const data = await rpc(action, args);
+      if (session !== generation) return;
+      busy = false;
+      if (action === 'view' || data.status === 'closed') {
+        const oldDay = Number(boardDay.value);
+        const count = data.eligible && data.current_day > 0 ? Math.min(30, data.current_day) : 0;
+        dayOptions(boardDay, count, oldDay && oldDay <= count ? oldDay : count);
+        boardDay.disabled = !count;
+        byId('challenge-refresh').disabled = !count;
+        if (!count) byId('challenge-board').textContent = 'Standings appear here once the season opens.';
+        else if (Number(boardDay.value) === data.day) renderBoard(data);
+        else refreshBoard();
+      }
+      renderRound(data, action === 'answer');
+    } catch (error) {
+      if (session !== generation) return;
+      busy = false;
+      clearInterval(timer);
+      status.textContent = error.message;
+      game.innerHTML = buttons('Reload round', 'view');
+    }
+  }
+
+  function adminWinners(rows) {
+    if (!rows.length) return '<p>No settled prizes for this round.</p>';
+    return rows.map(winner => `<div class="challenge-winner"><strong>${html(winner.email)}</strong>
+      <p>${winner.score}/10 · ${seconds(winner.time_ms)} · ${money(winner.prize_paise)}</p>
+      ${winner.paid_at ? `<p>Paid · ${html(winner.payout_reference)}</p>` :
+        `<form data-winner="${html(winner.alias)}"><label>Transfer reference<input required maxlength="120" minlength="3" name="reference"></label>
+        <button type="submit" class="btn btn-quiet">Record manual payout</button></form>`}</div>`).join('');
+  }
+
+  async function loadAdmin(action = 'admin', args = {}) {
+    const session = ++generation;
+    const message = byId('challenge-admin-status');
+    message.textContent = 'Loading schedule…';
+    try {
+      const data = await rpc(action, { round_day: Number(adminDay.value) || null, ...args });
+      if (session !== generation) return;
+      if (action === 'paid') { await loadAdmin(); return; }
+      dayOptions(adminDay, 30, data.day);
+      message.textContent = `${data.question_count}/300 questions · ${data.start_date ? 'Starts ' + data.start_date + ' IST' : 'Scheduling is inactive'}`;
+      byId('challenge-admin-schedule').innerHTML = `${data.start_date ? '' : `<form id="challenge-launch">
+        <label>First day (IST)<input type="date" name="start" required></label>
+        <button type="submit" class="btn btn-primary" ${data.question_count !== 300 ? 'disabled' : ''}>Schedule prize season</button>
+      </form>`}<ol class="challenge-key">${data.questions.map(q => `<li><details><summary>${q.number}. ${html(q.prompt)}</summary>${questionImage(q)}
+        <ol type="A">${q.options.map((o, index) => `<li class="${index + 1 === q.correct ? 'correct' : ''}">${html(o)}${index + 1 === q.correct ? ' (Correct)' : ''}</li>`).join('')}</ol>
+        <p>${html(q.explanation)}</p></details></li>`).join('')}</ol>`;
+      byId('challenge-admin-winners').innerHTML = `<p>${data.attempts} started · ${data.finished} completed</p>${adminWinners(data.winners)}`;
+    } catch (error) {
+      if (session === generation) message.textContent = error.message;
+    }
+  }
+
+  function route(name) {
+    activePage = name;
+    generation++;
+    clearInterval(timer);
+    clearTimeout(rollover);
+    busy = false;
+    if (name === 'challenge-admin') {
+      byId('challenge-admin-schedule').replaceChildren();
+      byId('challenge-admin-winners').replaceChildren();
+      loadAdmin();
+    }
+    if (name !== 'challenge') return;
+    round = null;
+    game.replaceChildren();
+    byId('challenge-admin-link').hidden = true;
+    boardDay.disabled = true;
+    byId('challenge-refresh').disabled = true;
+    byId('challenge-board').replaceChildren();
+    if (!cyvantaUser) {
+      status.textContent = 'Sign in to check eligibility and start your daily round.';
+      game.innerHTML = buttons('Sign in', 'login');
+    } else {
+      status.textContent = 'Loading today’s round…';
+      update('view');
+    }
+  }
+
+  game.addEventListener('click', event => {
+    const button = event.target.closest('[data-action]');
+    if (!button || button.disabled) return;
+    const { action, choice } = button.dataset;
+    if (action === 'login') { openAuth('login'); return; }
+    if (action === 'pricing') { showPage('pricing'); return; }
+    if (action === 'answer' || action === 'next') {
+      update(action, { round_day: round.day, question_number: round.number, ...(choice ? { selected_option: Number(choice) } : {}) });
+    } else update(action);
+  });
+  boardDay.addEventListener('change', refreshBoard);
+  byId('challenge-refresh').addEventListener('click', refreshBoard);
+  byId('challenge-admin-link').addEventListener('click', () => showPage('challenge-admin'));
+  adminDay.addEventListener('change', () => loadAdmin());
+  byId('challenge-admin-schedule').addEventListener('submit', event => {
+    if (event.target.id !== 'challenge-launch') return;
+    event.preventDefault();
+    const date = new FormData(event.target).get('start');
+    if (confirm(`Schedule the 30-day cash-prize season starting ${date} IST? Daily prize budget is up to ₹30,000 in total.`)) {
+      loadAdmin('activate', { launch_date: date });
+    }
+  });
+  byId('challenge-admin-winners').addEventListener('submit', event => {
+    if (!event.target.dataset.winner) return;
+    event.preventDefault();
+    const reference = new FormData(event.target).get('reference');
+    if (confirm('Record this prize as paid? Use this only after making the transfer.')) {
+      loadAdmin('paid', { winner_alias: event.target.dataset.winner, payment_reference: reference });
+    }
+  });
+  window.CyvantaChallenge = { route, sessionChanged: () => route(activePage) };
+})();
