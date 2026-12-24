@@ -294,3 +294,96 @@ body :is(.auth-dialog,.cyvanta-unlock-dialog,.lab-gate-card) :is(.auth-tabs,.aut
   color: var(--text);
 }
 #page-lab :is(.console-stat small,.score-tile small) { color: var(--muted); }
+
+/* The module overview and the reader share one set of learning surfaces. */
+.module-overview-header {
+  padding: clamp(20px, 4vw, 48px);
+  background: #eef2f8;
+  border-bottom: 1px solid var(--line);
+  border-radius: 15px 15px 0 0;
+}
+.module-overview-header .module-back { margin-bottom: 22px; }
+.module-overview-label { color: var(--blue); font-size: 13px; font-weight: 650; }
+.module-overview-header h2 { margin: 8px 0; font-size: clamp(27px, 4vw, 42px); letter-spacing: -.035em; line-height: 1.16; }
+.module-overview-description { margin: 12px 0 22px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 62ch; }
+.module-overview-progress { display: grid; gap: 8px; max-width: 300px; color: var(--muted); font-size: 13px; }
+.module-overview-progress progress { width: 100%; height: 8px; accent-color: var(--blue); }
+#page-learning .module-overview-lessons { background: var(--panel); padding: clamp(16px, 4vw, 42px); border-radius: 0 0 15px 15px; }
+#page-learning .module-overview-lessons > h3 { font-size: 20px; margin: 0 0 14px; }
+#page-learning .module-overview-lessons .module-meta { display: grid; gap: 4px; }
+#page-learning .module-overview-lessons .module-meta strong { color: var(--text); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
+#page-learning .module-overview-lessons .module-meta small { color: #245c47; font-size: 12px; }
+
+#page-learning #lesson-content .article-column :is(.article-table-wrap,.evidence-table-wrap,.article-rich-section) { border-color: var(--line); }
+#page-learning #lesson-content .article-table { min-width: 0; table-layout: fixed; }
+#page-learning #lesson-content .article-table :is(th,td) {
+  padding: clamp(8px, 1.3vw, 15px);
+  border-color: var(--line);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font-size: clamp(12px, 1vw, 14px);
+  line-height: 1.5;
+}
+#page-learning #lesson-content .article-table th { background: #dfe9f7; color: var(--text); }
+#page-learning #lesson-content .article-table td { background: var(--panel); color: var(--muted); }
+#page-learning #lesson-content .article-table tr:nth-child(even) td { background: #f2f5fa; }
+#page-learning #lesson-content .article-table td:first-child { color: var(--text); }
+#page-learning #lesson-content .article-column :is(
+  .attack-flow-article,.cia-grid-article > div,.control-matrix > div,.case-note-template > div,
+  .soc-evidence-strip > div,.finding-grid > div,.network-topic-node,.network-topic-visual
+) {
+  background: #eef2f8;
+  border-color: #c3d0e1;
+  color: var(--text);
+}
+#page-learning #lesson-content .article-column :is(
+  .attack-flow-article,.cia-grid-article,.control-matrix,.case-note-template,
+  .soc-evidence-strip,.finding-grid,.network-topic-visual
+) :is(b,strong,small,span,i) { color: var(--text); }
+
+#page-learning #lesson-content :is([id^="lesson-section-"],#lesson-practice,#lesson-check) { scroll-margin-top: 84px; }
+
+.lesson-table-label { display: none; }
+
+@media (max-width: 560px) {
+  #page-learning #lesson-content .article-table { display: block; }
+  #page-learning #lesson-content .article-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  #page-learning #lesson-content .article-table :is(tbody,tr) { display: block; }
+  #page-learning #lesson-content .article-table tr + tr { border-top: 1px solid var(--line); }
+  #page-learning #lesson-content .article-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    width: auto;
+    padding: 8px 13px;
+    border: 0;
+    font-size: 13px;
+  }
+  #page-learning #lesson-content .article-table td:first-child { padding-top: 13px; }
+  #page-learning #lesson-content .article-table td:last-child { padding-bottom: 13px; }
+  #page-learning #lesson-content .lesson-table-label {
+    display: block;
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 650;
+  }
+}
+
+#page-learning #lesson-content .article-column :is(
+  .pipeline-step,.visual-callout,.cia-card,.visual-hub,.visual-node,.visual-outcome,.risk-column,.life-step
+) {
+  background: #eef2f8;
+  border-color: #c3d0e1;
+  color: var(--text);
+}
+#page-learning #lesson-content .article-column :is(
+  .pipeline-step,.visual-callout,.cia-card,.visual-hub,.visual-node,.visual-outcome,.risk-column,.life-step
+) :is(b,strong,small,span) { color: var(--text); }
+#page-learning #lesson-content .article-column .cia-card.c2 { background: #e7f2f4; }
+#page-learning #lesson-content .article-column .cia-card.c3 { background: #eef3e9; }
