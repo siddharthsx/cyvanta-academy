@@ -69,3 +69,9 @@
 #page-lab .endpoint-row .status-bad, #page-lab .process-tree .suspicious { color: #9a2f42; }
 #page-lab .endpoint-row .status-ok { color: #1d644c; }
 #page-lab .process-tree .parent { color: #214f81; }
+
+#page-referrals .referral-status { background: #e7effa; color: #214f81; font-size: .75rem; }
+#page-referrals .referral-status.paid { background: #e2f3eb; color: #1a5b42; }
+#page-referrals .referral-status.reversed { background: #fae8e9; color: #842b3c; }
+#page-referrals .referral-action { background: #e7effa; color: #214f81; border-color: #9eb6d3; }
+#page-referrals .referral-action:hover { background: #dce9f8; }
