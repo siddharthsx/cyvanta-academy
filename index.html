@@ -1415,6 +1415,7 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
 <link rel="stylesheet" href="assets/soc-workstation.css">
 <link rel="stylesheet" href="assets/daily-challenge.css">
   <link rel="stylesheet" href="assets/referral-payouts.css">
+<link rel="stylesheet" href="assets/reviewer-invites.css">
 </head>
 <body>
   <div class="app-shell">
@@ -1444,6 +1445,14 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
       <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><div class="breadcrumb"><span>CYVANTA</span><b>/</b><strong id="crumb-current">OVERVIEW</strong></div><div class="top-actions"><span class="environment"><i></i> TRAINING ENVIRONMENT</span><button class="auth-trigger" id="auth-open">Log in / Sign up</button><div class="top-avatar" id="top-avatar">SA</div></div></header>
 
       <section class="page active" id="page-home">
+        <section class="review-invites" id="review-invitation" aria-labelledby="review-invitation-title" hidden>
+          <h2 id="review-invitation-title">Cyvanta Academy review invitation</h2>
+          <p id="review-invitation-message" role="status"></p>
+          <div class="review-invite-actions">
+            <button class="btn btn-primary" id="review-invite-signup" type="button">Create an account</button>
+            <button class="btn btn-outline" id="review-invite-login" type="button">Sign in</button>
+          </div>
+        </section>
         <section class="academy-hero" aria-labelledby="academy-title">
           <div class="academy-hero-copy">
             <p class="academy-kicker">Cyvanta Academy <span></span> SOC analyst training</p>
@@ -1615,6 +1624,20 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
             <div class="referral-table-wrap"><div class="referral-table-head"><div><div class="eyebrow">COMMISSION HISTORY</div><h3>Your earnings</h3></div><span class="referral-hold-note">7-day hold · Manual UPI payout</span></div><div class="referral-table-scroll"><table class="referral-table"><thead><tr><th>Date</th><th>Reward</th><th>Status</th></tr></thead><tbody id="referral-rows"><tr><td colspan="3">No referrals yet. Share your link to get started.</td></tr></tbody></table></div></div>
             <div id="referral-admin" class="referral-admin" hidden><div class="eyebrow">OWNER CONTROLS</div><h3>Commission review & manual payouts</h3><div class="referral-table-scroll"><table class="referral-table"><thead><tr><th>Promoter</th><th>Reward</th><th>Status</th><th>Action</th></tr></thead><tbody id="referral-admin-rows"></tbody></table></div></div>
           </div>
+          <section class="review-invites" id="review-invites-admin" aria-labelledby="review-invite-title" hidden>
+            <h2 id="review-invite-title">Reviewer invites</h2>
+            <p>Create a single-use link for a reviewer. Course and SOC Lab access lasts 30 days after they accept.</p>
+            <form id="review-invite-form">
+              <label>Recipient email<input name="email" type="email" maxlength="254" required></label>
+              <button class="btn btn-primary" type="submit">Create invite</button>
+            </form>
+            <div id="review-invite-result" hidden>
+              <input id="review-invite-url" aria-label="Reviewer invite link" readonly>
+              <button class="btn btn-outline" id="review-invite-copy" type="button">Copy invite link</button>
+            </div>
+            <p id="review-invite-status" role="status"></p>
+            <ul id="review-invite-list" aria-label="Reviewer invites"></ul>
+          </section>
           <div class="referral-terms"><strong>Programme rules</strong><ul><li>₹200 is earned only after a referred learner’s payment is confirmed by Razorpay.</li><li>Self-referrals, duplicate/fraudulent accounts and failed or cancelled payments are not eligible.</li><li>Commissions remain pending for seven days and require owner approval before manual payout.</li><li>Any refund reverses an unpaid commission and revokes the referred learner’s Academy access.</li><li>Approved payouts are sent manually by UPI. Use Request payout when your approved balance is available.</li></ul></div>
         </div>
       </section>
@@ -3089,6 +3112,8 @@ function setAuthMode(mode){
 }
 function updateAuthUI(user){
  if (cyvantaUser?.id !== user?.id) {
+   clearTimeout(cyvantaReviewTimer);
+   cyvantaReviewUntil = 0;
    document.getElementById('referral-dashboard').hidden = true;
    window.CyvantaPayouts?.refresh(null, null, false, false);
  }
@@ -3111,6 +3136,7 @@ function updateAuthUI(user){
  const profileEmail=document.getElementById('profile-email');if(profileEmail)profileEmail.textContent=user?email:'Sign in to save your progress';
  document.getElementById('profile-mini')?.classList.toggle('signed-in',!!user);
  if((nextUser?.id||null)!==previousId)window.CyvantaChallenge?.sessionChanged();
+ window.CyvantaReviewInvites?.sync(cyvantaSupabase, nextUser, cyvantaIsOwner);
 }
 async function loadCyvantaPricing(){
  if(!cyvantaSupabase)return;
@@ -3281,6 +3307,9 @@ document.getElementById('auth-form')?.addEventListener('submit',async e=>{
 // =========================================
 const CYVANTA_CHECKOUT_ENABLED = true; // Test-mode checkout enabled for controlled payment testing. Keep Razorpay secrets in Supabase.
 let cyvantaPaidAccess = false;
+let cyvantaReviewUntil = 0;
+let cyvantaReviewTimer;
+let cyvantaEntitlementRequest = 0;
 let labAccessRequest = 0;
 function showLabGate(message){
  let gate=document.getElementById('lab-access-gate');
@@ -3298,15 +3327,41 @@ async function invokeCyvantaFunction(name,body={}){
 }
 function updatePremiumCardVisibility(){
  const card=document.querySelector('#page-learning .premium-card');
- if(card)card.classList.toggle('hidden',!!cyvantaPaidAccess);
+ if(card)card.classList.toggle('hidden',!!state.premium);
 }
 async function refreshCyvantaEntitlement(){
- if(!cyvantaSupabase||!cyvantaUser){cyvantaPaidAccess=false;state.premium=false;renderModules();updatePremiumCardVisibility();return false;}
- if(cyvantaIsOwner){cyvantaPaidAccess=true;state.premium=true;renderModules();updatePremiumCardVisibility();return true;}
- const {data,error}=await cyvantaSupabase.from('cyvanta_entitlements').select('active').eq('user_id',cyvantaUser.id).maybeSingle();
- if(error){console.warn('Entitlement lookup failed:',error.message);cyvantaPaidAccess=false;state.premium=false;renderModules();updatePremiumCardVisibility();return false;}
- cyvantaPaidAccess=!!data?.active;state.premium=cyvantaPaidAccess;renderModules();updatePremiumCardVisibility();return cyvantaPaidAccess;
+ const request=++cyvantaEntitlementRequest;
+ const userId=cyvantaUser?.id;
+ let paid=cyvantaIsOwner;
+ let reviewUntil=0;
+ if(cyvantaSupabase&&userId&&!paid){
+   const {data,error}=await cyvantaSupabase.from('cyvanta_entitlements').select('active').eq('user_id',userId).maybeSingle();
+   if(error) console.warn('Entitlement lookup failed:',error.message);
+   paid=!!data?.active;
+   if(!paid){
+     const {data:until,error:reviewError}=await cyvantaSupabase.rpc('cyvanta_review_access_until');
+     if(!reviewError&&until) reviewUntil=Date.parse(until);
+   }
+ }
+ if(request!==cyvantaEntitlementRequest||cyvantaUser?.id!==userId)return false;
+ const previousReview=cyvantaReviewUntil;
+ clearTimeout(cyvantaReviewTimer);
+ cyvantaPaidAccess=paid;
+ cyvantaReviewUntil=reviewUntil>Date.now()?reviewUntil:0;
+ state.premium=paid||!!cyvantaReviewUntil;
+ renderModules();
+ updatePremiumCardVisibility();
+ if(cyvantaReviewUntil){
+   cyvantaReviewTimer=setTimeout(()=>void refreshCyvantaEntitlement(),Math.min(cyvantaReviewUntil-Date.now(),2147000000));
+ }else if(previousReview&&!paid){
+   document.getElementById('lesson-panel').classList.add('hidden');
+   if(document.getElementById('page-lab').classList.contains('active'))void handleLabEntry();
+ }
+ return state.premium;
 }
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden&&cyvantaReviewUntil)void refreshCyvantaEntitlement();
+});
 async function handleLabEntry(){
  const lab=document.getElementById('page-lab');
  if(!lab.classList.contains('active'))return;
@@ -3319,7 +3374,7 @@ async function handleLabEntry(){
  try{
   const access=await invokeCyvantaFunction('lab-access');
   if(!isCurrent())return;
-  if(access.allowed!==true||access.paid!==true){
+  if(access.allowed!==true||(access.paid!==true&&access.review!==true)){
    showLabGate('The SOC Simulation Lab requires All Access.');
    return;
   }
@@ -3373,7 +3428,9 @@ document.getElementById('certificate-request')?.addEventListener('click',async()
  catch(err){if(result)result.textContent=err.message||'Certificate eligibility could not be checked.';}
 });
 
-initCyvantaAuth().catch(err=>{console.error('Supabase authentication initialization failed:',err);});
+document.addEventListener('DOMContentLoaded',()=>{
+ initCyvantaAuth().catch(err=>console.error('Supabase authentication initialization failed:',err));
+});
 
   </script>
 
@@ -3411,5 +3468,6 @@ initCyvantaAuth().catch(err=>{console.error('Supabase authentication initializat
 <script src="soc-arena-integration.js"></script>
 <script src="assets/daily-challenge.js"></script>
 <script src="assets/referral-payouts.js"></script>
+<script src="assets/reviewer-invites.js"></script>
 </body>
 </html>
