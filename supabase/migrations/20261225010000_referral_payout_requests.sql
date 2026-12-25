@@ -171,4 +171,3 @@ revoke all on function public.cyvanta_submit_payout(text) from public, anon;
 revoke all on function public.cyvanta_resolve_payout(uuid,boolean,text) from public, anon;
 grant execute on function public.cyvanta_payout_accounts(boolean), public.cyvanta_submit_payout(text),
   public.cyvanta_resolve_payout(uuid,boolean,text) to authenticated;
-
