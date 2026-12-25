@@ -4,15 +4,16 @@
 
   const learner = document.createElement("section");
   learner.className = "referral-payout";
+  learner.hidden = true;
   learner.innerHTML = `
     <div class="payout-heading">
       <div><h3>Referral payouts</h3><p id="payout-balance"></p></div>
-      <button class="btn btn-primary" type="button" id="payout-open" aria-expanded="false" aria-controls="payout-form" disabled>Request payout</button>
+      <button class="btn btn-primary" type="button" id="payout-open" aria-expanded="false" aria-controls="payout-form" hidden disabled>Request payout</button>
     </div>
     <p id="payout-feedback" role="status"></p>
     <form id="payout-form" hidden>
-      <label>UPI ID
-        <input name="upi" maxlength="185" placeholder="name@bank" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <label>UPI ID or UPI number
+        <input name="upi" maxlength="185" placeholder="Type your UPI ID or UPI number" autocomplete="off" autocapitalize="none" spellcheck="false" required>
       </label>
       <p>Your request covers the approved balance shown above. The owner reviews it and sends the transfer by UPI.</p>
       <button class="btn btn-primary" type="submit">Send payout request</button>
@@ -41,6 +42,7 @@
   nav?.append(navAlert);
   const unread = new Set();
   const states = { requested: "Awaiting review", paid: "Paid", declined: "Declined" };
+  const minimumPayoutPaise = 20000;
   let generation = 0;
   let context;
 
@@ -90,11 +92,14 @@
         });
       }
       card.append(element("p", new Date(item.created_at).toLocaleString("en-IN")));
+      if (item.promoter_email) card.append(element("p", item.promoter_email, "payout-destination"));
+      if (item.referral_code) card.append(element("p", `Referral code · ${item.referral_code}`));
       if (item.upi_id) {
         if (!item.payable) {
           card.append(element("p", "The commission balance changed. Decline this request before sending a transfer."));
         } else {
-          card.append(element("p", `UPI ID · ${item.upi_id}`, "payout-destination"));
+          const label = item.upi_id.includes("@") ? "UPI ID" : "UPI number";
+          card.append(element("p", `${label} · ${item.upi_id}`, "payout-destination"));
         }
         const controls = document.createElement("form");
         controls.className = "payout-owner-actions";
@@ -152,7 +157,7 @@
       history.replaceChildren();
     }
     context = { client, account, owner, active };
-    learner.hidden = !active;
+    if (changedAccount || !active) learner.hidden = true;
     ownerPanel.hidden = !owner;
     if (!owner) {
       queue.replaceChildren();
@@ -161,18 +166,23 @@
     }
     open.disabled = true;
     if (!client || !account) return;
-    if (active) balance.textContent = "Checking available balance…";
     const calls = [];
     if (active) calls.push((async () => {
       const { data, error } = await client.rpc("cyvanta_payout_accounts");
       if (ticket !== generation) return;
-      if (error) { balance.textContent = "Payout balance unavailable. Try reopening Refer & earn."; return; }
+      if (error) {
+        learner.hidden = true;
+        open.hidden = true;
+        formVisibility(false);
+        return;
+      }
       balance.textContent = `${formatReferralMoney(data.available_paise)} available for payout`;
       const pending = data.requests.some(item => item.status === "requested");
-      open.disabled = pending || Number(data.available_paise) <= 0;
+      open.hidden = open.disabled = pending || Number(data.available_paise) < minimumPayoutPaise;
       if (open.disabled) formVisibility(false);
       history.replaceChildren(...data.requests.map(item =>
         element("li", `${new Date(item.created_at).toLocaleDateString("en-IN")} · ${formatReferralMoney(item.amount_paise)} · ${states[item.status]}`)));
+      learner.hidden = false;
     })());
     if (owner) calls.push((async () => {
       const { data, error } = await client.rpc("cyvanta_payout_accounts", { p_owner: true });

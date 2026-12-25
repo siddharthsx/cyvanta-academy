@@ -55,6 +55,8 @@ begin
   from (
     select q.id, q.amount_paise, q.status, q.created_at,
       case when p_owner then f.display_name end as promoter,
+      case when p_owner then u.email end as promoter_email,
+      case when p_owner then f.referral_code end as referral_code,
       case when p_owner then q.upi_id end as upi_id,
       case when p_owner then q.owner_seen_at end as owner_seen_at,
       case when p_owner and q.status = 'requested' then
@@ -63,6 +65,7 @@ begin
       end as payable
     from cyvanta_payout.requests q
     left join public.cyvanta_referrals f on f.user_id = q.promoter_id
+    left join auth.users u on u.id = q.promoter_id
     where p_owner or q.promoter_id = account
     order by (q.status = 'requested') desc, q.created_at desc
   ) r;
@@ -86,8 +89,8 @@ begin
     raise exception 'You already have a payout request awaiting review.';
   end if;
 
-  if coalesce(trim(p_upi), '') !~ '^[a-zA-Z0-9._-]{2,120}@[a-zA-Z0-9.-]{2,64}$' then
-    raise exception 'Enter a valid UPI ID.';
+  if coalesce(trim(p_upi), '') !~ '^([a-zA-Z0-9._-]{2,120}@[a-zA-Z0-9.-]{2,64}|[0-9]{8,10})$' then
+    raise exception 'Enter a valid UPI ID or UPI number.';
   end if;
 
   select array_agg(id), sum(amount_paise) into ids, total
@@ -96,7 +99,7 @@ begin
     where promoter_user_id = account and status = 'approved' and available_at <= now() and payout_request_id is null
     order by id for update
   ) eligible;
-  if coalesce(total, 0) <= 0 then raise exception 'There are no approved commissions available for payout.'; end if;
+  if coalesce(total, 0) < 20000 then raise exception 'At least ₹200 in approved commission is required.'; end if;
 
   insert into cyvanta_payout.requests (promoter_id, amount_paise, upi_id)
     values (account, total, trim(p_upi)) returning id into request_id;
