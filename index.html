@@ -1412,6 +1412,7 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
 
 <link rel="stylesheet" href="assets/academy-typography.css">
 <link rel="stylesheet" href="assets/academy-revamp.css">
+<link rel="stylesheet" href="assets/soc-workstation.css">
 <link rel="stylesheet" href="assets/daily-challenge.css">
   <link rel="stylesheet" href="assets/referral-payouts.css">
 </head>
@@ -1545,18 +1546,18 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
       </section>
 
       <section class="page" id="page-lab" inert>
-        <div class="page-intro lab-intro"><div class="eyebrow"><span class="eyebrow-line"></span> CYVANTA RANGE / SOC ENVIRONMENT</div><h1>Welcome to the <span>operations floor.</span></h1><p>Investigate fictional security telemetry. Every alert is a learning opportunity.</p><div class="lab-toolbar"><span class="pill pill-lab"><i class="live-dot"></i> SIMULATION ACTIVE</span><span class="muted-label">ENVIRONMENT: CYVANTA-TRAINING-01</span><label class="console-help lab-difficulty-control" for="scenario-level">DIFFICULTY <select class="console-select" id="scenario-level" aria-label="Choose training alert difficulty"><option value="ALL">Mixed</option><option value="BEGINNER">L1</option><option value="INTERMEDIATE">L2</option><option value="ADVANCED">L3</option></select></label><button class="btn btn-outline" id="generate-alert">＋ Generate new alert</button></div></div>
+        <div class="page-intro lab-intro"><div class="eyebrow"><span class="eyebrow-line"></span> CYVANTA RANGE / SOC ENVIRONMENT</div><h1>SOC <span>Simulation Lab</span></h1><p>Select an alert, trace the evidence across your tools, and record your findings.</p><div class="lab-toolbar"><span class="pill pill-lab"><i class="live-dot"></i> SIMULATION ACTIVE</span><span class="muted-label">ENVIRONMENT: CYVANTA-TRAINING-01</span><label class="console-help lab-difficulty-control" for="scenario-level">DIFFICULTY <select class="console-select" id="scenario-level" aria-label="Choose training alert difficulty"><option value="ALL">Mixed</option><option value="BEGINNER">L1</option><option value="INTERMEDIATE">L2</option><option value="ADVANCED">L3</option></select></label><button class="btn btn-outline" id="generate-alert">＋ Generate new alert</button></div></div>
         <div class="soc-workstation" aria-label="Unified SOC analyst workstation"><div class="soc-shell"><div class="soc-topline"><div><span class="soc-brand-dot"></span><strong>CYVANTA</strong><small>SECURITY OPERATIONS CENTER</small></div><div class="soc-top-meta"><span>● SIMULATED DATA</span><span id="lab-clock">--:--:--</span></div></div><div class="soc-kpis"><div><small>OPEN ALERTS</small><strong id="open-alerts">3</strong></div><div><small>INVESTIGATED</small><strong id="investigated-count">0</strong></div><div><small>CRITICAL / HIGH</small><strong id="high-alerts">2</strong></div><div><small>ENVIRONMENT</small><strong class="healthy">HEALTHY</strong></div></div><div class="soc-workspace"><div class="alert-column"><div class="panel-title"><div><span class="eyebrow">DETECTION QUEUE</span><h3>Security alerts <span class="count-badge" id="alert-count">3</span></h3></div><button class="filter-button" id="filter-alerts">ALL ▾</button></div><div class="alert-list" id="alert-list"></div><div class="queue-note"><span>ⓘ</span> All alerts are fictional training data.</div></div><div class="investigation-column" id="investigation-panel"><div class="empty-investigation"><div class="empty-crosshair">⌖</div><h3>Select an alert to investigate</h3><p>Choose an alert from the detection queue to review its details, inspect evidence and make an analyst decision.</p></div></div></div></div>
         <section class="soc-console" aria-label="SOC analyst consoles">
-          <div class="console-heading"><div><div class="eyebrow">SAME WORKSTATION / ANALYST TOOLKIT</div><h2>Investigation consoles</h2><p>Select a console tab to investigate the selected incident using the same training telemetry.</p></div><span class="pill pill-lab">● LOCAL TRAINING DATA</span></div>
+          <header class="console-heading"><h2>Investigation tools</h2></header>
           <div class="console-tabs" role="tablist" aria-label="Investigation tools">
-            <button class="console-tab active" data-console="siem">⌕ SIEM Search</button><button class="console-tab" data-console="edr">▣ EDR Explorer</button><button class="console-tab" data-console="windows">▤ Windows Events</button><button class="console-tab" data-console="network">⌁ Network</button><button class="console-tab" data-console="cases">▧ Case Management</button><button class="console-tab" data-console="scenario">⚡ SOAR & Assessment</button>
+            <button type="button" role="tab" id="tool-tab-siem" aria-controls="console-siem" aria-selected="true" tabindex="0" class="console-tab active" data-console="siem">⌕ SIEM Search</button><button type="button" role="tab" id="tool-tab-edr" aria-controls="console-edr" aria-selected="false" tabindex="-1" class="console-tab" data-console="edr">▣ EDR Explorer</button><button type="button" role="tab" id="tool-tab-windows" aria-controls="console-windows" aria-selected="false" tabindex="-1" class="console-tab" data-console="windows">▤ Windows Events</button><button type="button" role="tab" id="tool-tab-network" aria-controls="console-network" aria-selected="false" tabindex="-1" class="console-tab" data-console="network">⌁ Network</button><button type="button" role="tab" id="tool-tab-cases" aria-controls="console-cases" aria-selected="false" tabindex="-1" class="console-tab" data-console="cases">▧ Case Management</button><button type="button" role="tab" id="tool-tab-scenario" aria-controls="console-scenario" aria-selected="false" tabindex="-1" class="console-tab" data-console="scenario">⚡ SOAR & Assessment</button>
           </div>
-          <div class="console-view active" id="console-siem"><div class="console-grid"><div class="console-card"><h3>SIMULATED SPLUNK-STYLE SEARCH</h3><p>Use the training query language to search the fictional event dataset. This is a teaching parser, not a live Splunk connection.</p><div class="query-hints"><button class="query-chip" data-query="search index=security">All security events</button><button class="query-chip" data-query="search index=security EventCode=4625">Failed logons</button><button class="query-chip" data-query="search index=endpoint powershell">PowerShell activity</button><button class="query-chip" data-query="search index=dns | stats count by host">DNS by host</button></div><form class="query-form" id="siem-query-form"><input class="query-input" id="siem-query" value="search index=security" aria-label="SIEM query"/><button class="btn btn-primary" type="submit">Run search ▶</button></form><div class="query-results" id="siem-results" aria-live="polite"></div></div><aside class="console-card"><h3>QUERY QUICK REFERENCE</h3><p class="console-help"><b>search index=security</b><br/>Filter by data index.</p><p class="console-help"><b>EventCode=4625</b><br/>Match a field value.</p><p class="console-help"><b>| stats count by user</b><br/>Count matching events by field.</p><p class="console-help"><b>| table _time, host, user</b><br/>Choose visible fields.</p><p class="console-help"><b>| head 10</b><br/>Limit the result rows.</p><p class="console-help">Try a query chip above, then change one field to explore how filtering changes the evidence.</p></aside></div></div>
-          <div class="console-view" id="console-edr"><div class="console-stat-row"><div class="console-stat"><small>ENDPOINTS</small><strong>04</strong></div><div class="console-stat"><small>ACTIVE DETECTIONS</small><strong>02</strong></div><div class="console-stat"><small>ISOLATED (SIMULATED)</small><strong id="edr-isolated-count">00</strong></div></div><div class="console-grid"><div class="console-card"><h3>ENDPOINT INVENTORY</h3><div class="endpoint-list" id="endpoint-list"></div></div><div class="console-card"><h3>PROCESS TREE / DEV-WS-15</h3><p>Example endpoint process ancestry. Select an endpoint to load its training process tree.</p><div class="process-tree" id="process-tree"><div class="parent">explorer.exe (PID 4120)</div><div class="child">└─ chrome.exe (PID 5228)</div><div class="grandchild">└─ updater.exe (PID 6092)</div><div class="grandchild suspicious">└─ powershell.exe (PID 7316) [REVIEW]</div></div><div class="console-actions"><button class="console-btn" id="edr-view-events">View related events</button><button class="console-btn danger" id="edr-isolate">Simulate endpoint isolation</button></div><p class="console-help" id="edr-feedback">Isolation is a fictional action recorded only in this browser session.</p></div></div></div>
-          <div class="console-view" id="console-windows"><div class="console-card"><h3>WINDOWS SECURITY & SYSMON EVENT VIEWER</h3><p>Filter common event IDs and inspect the fields an L1 analyst should understand.</p><div class="event-filter"><input id="windows-filter" placeholder="Filter host, user, process or event ID…"/><select id="windows-event-filter"><option value="ALL">All event IDs</option><option>4624</option><option>4625</option><option>4688</option><option>4104</option><option>7045</option><option>1</option><option>3</option><option>10</option></select></div><div class="query-results" id="windows-results"></div><p class="console-help">Training notes: 4624 = successful logon; 4625 = failed logon; 4688 = process creation (when enabled); 4104 = PowerShell script block logging; Sysmon 1 = process creation, 3 = network connection, 10 = process access. Event meaning depends on audit configuration and context.</p></div></div>
-          <div class="console-view" id="console-network"><div class="console-grid"><div class="console-card"><h3>NETWORK CONNECTION TELEMETRY</h3><p>Pivot on the affected host, source IP, destination, DNS query and connection timing. Training records are derived from the selected incident.</p><form id="network-search-form" class="query-form"><input class="query-input" id="network-search" placeholder="Filter by host, IP, domain, port or event…"><button class="btn btn-primary" type="submit">Filter traffic</button></form><div id="network-results" class="table-scroll"></div></div><aside class="console-card"><h3>INVESTIGATION CHECKS</h3><ul class="console-help"><li>Identify the initiating process and host.</li><li>Review destination reputation and port.</li><li>Compare traffic volume and timing.</li><li>Correlate DNS and endpoint events.</li><li>Determine whether egress is authorised.</li></ul></aside></div></div><div class="console-view" id="console-cases"><div class="console-grid"><div class="console-card"><h3>INVESTIGATION REGISTER</h3><p>Submitted decisions, analyst notes and training scores are stored locally in this browser.</p><div id="case-register" class="case-list"></div></div><div class="console-card"><h3>ANALYST SCORECARD</h3><div class="score-panel"><div class="score-tile"><strong id="score-average">—</strong><small>AVG SCORE / 100</small></div><div class="score-tile"><strong id="score-accuracy">—</strong><small>DECISION ACCURACY</small></div><div class="score-tile"><strong id="score-reviewed">0</strong><small>CASES REVIEWED</small></div></div><p class="console-help">Scores reward a correct classification and evidence-based notes. Use the feedback to improve your next investigation.</p><button class="console-btn" id="export-cases">Export investigation report (CSV)</button></div></div></div>
-        <div class="console-view" id="console-scenario"><div id="attack-engine" aria-label="SOAR response and analyst assessment">
+          <div class="console-view active" id="console-siem" role="tabpanel" aria-labelledby="tool-tab-siem"><div class="console-grid"><div class="console-card"><h3>SIMULATED SPLUNK-STYLE SEARCH</h3><p>Use the training query language to search the fictional event dataset. This is a teaching parser, not a live Splunk connection.</p><div class="query-hints"><button class="query-chip" data-query="search index=security">All security events</button><button class="query-chip" data-query="search index=security EventCode=4625">Failed logons</button><button class="query-chip" data-query="search index=endpoint powershell">PowerShell activity</button><button class="query-chip" data-query="search index=dns | stats count by host">DNS by host</button></div><form class="query-form" id="siem-query-form"><input class="query-input" id="siem-query" value="search index=security" aria-label="SIEM query"/><button class="btn btn-primary" type="submit">Run search ▶</button></form><div class="query-results" id="siem-results" aria-live="polite"></div></div><aside class="console-card"><h3>QUERY QUICK REFERENCE</h3><p class="console-help"><b>search index=security</b><br/>Filter by data index.</p><p class="console-help"><b>EventCode=4625</b><br/>Match a field value.</p><p class="console-help"><b>| stats count by user</b><br/>Count matching events by field.</p><p class="console-help"><b>| table _time, host, user</b><br/>Choose visible fields.</p><p class="console-help"><b>| head 10</b><br/>Limit the result rows.</p><p class="console-help">Try a query chip above, then change one field to explore how filtering changes the evidence.</p></aside></div></div>
+          <div class="console-view" id="console-edr" role="tabpanel" aria-labelledby="tool-tab-edr"><div class="console-stat-row"><div class="console-stat"><small>ENDPOINTS</small><strong>04</strong></div><div class="console-stat"><small>ACTIVE DETECTIONS</small><strong>02</strong></div><div class="console-stat"><small>ISOLATED (SIMULATED)</small><strong id="edr-isolated-count">00</strong></div></div><div class="console-grid"><div class="console-card"><h3>ENDPOINT INVENTORY</h3><div class="endpoint-list" id="endpoint-list"></div></div><div class="console-card"><h3>PROCESS TREE / DEV-WS-15</h3><p>Example endpoint process ancestry. Select an endpoint to load its training process tree.</p><div class="process-tree" id="process-tree"><div class="parent">explorer.exe (PID 4120)</div><div class="child">└─ chrome.exe (PID 5228)</div><div class="grandchild">└─ updater.exe (PID 6092)</div><div class="grandchild suspicious">└─ powershell.exe (PID 7316) [REVIEW]</div></div><div class="console-actions"><button class="console-btn" id="edr-view-events">View related events</button><button class="console-btn danger" id="edr-isolate">Simulate endpoint isolation</button></div><p class="console-help" id="edr-feedback">Isolation is a fictional action recorded only in this browser session.</p></div></div></div>
+          <div class="console-view" id="console-windows" role="tabpanel" aria-labelledby="tool-tab-windows"><div class="console-card"><h3>WINDOWS SECURITY & SYSMON EVENT VIEWER</h3><p>Filter common event IDs and inspect the fields an L1 analyst should understand.</p><div class="event-filter"><input id="windows-filter" placeholder="Filter host, user, process or event ID…"/><select id="windows-event-filter"><option value="ALL">All event IDs</option><option>4624</option><option>4625</option><option>4688</option><option>4104</option><option>7045</option><option>1</option><option>3</option><option>10</option></select></div><div class="query-results" id="windows-results"></div><p class="console-help">Training notes: 4624 = successful logon; 4625 = failed logon; 4688 = process creation (when enabled); 4104 = PowerShell script block logging; Sysmon 1 = process creation, 3 = network connection, 10 = process access. Event meaning depends on audit configuration and context.</p></div></div>
+          <div class="console-view" id="console-network" role="tabpanel" aria-labelledby="tool-tab-network"><div class="console-grid"><div class="console-card"><h3>NETWORK CONNECTION TELEMETRY</h3><p>Pivot on the affected host, source IP, destination, DNS query and connection timing. Training records are derived from the selected incident.</p><form id="network-search-form" class="query-form"><input class="query-input" id="network-search" placeholder="Filter by host, IP, domain, port or event…"><button class="btn btn-primary" type="submit">Filter traffic</button></form><div id="network-results" class="table-scroll"></div></div><aside class="console-card"><h3>INVESTIGATION CHECKS</h3><ul class="console-help"><li>Identify the initiating process and host.</li><li>Review destination reputation and port.</li><li>Compare traffic volume and timing.</li><li>Correlate DNS and endpoint events.</li><li>Determine whether egress is authorised.</li></ul></aside></div></div><div class="console-view" id="console-cases" role="tabpanel" aria-labelledby="tool-tab-cases"><div class="console-grid"><div class="console-card"><h3>INVESTIGATION REGISTER</h3><p>Submitted decisions, analyst notes and training scores are stored locally in this browser.</p><div id="case-register" class="case-list"></div></div><div class="console-card"><h3>ANALYST SCORECARD</h3><div class="score-panel"><div class="score-tile"><strong id="score-average">—</strong><small>AVG SCORE / 100</small></div><div class="score-tile"><strong id="score-accuracy">—</strong><small>DECISION ACCURACY</small></div><div class="score-tile"><strong id="score-reviewed">0</strong><small>CASES REVIEWED</small></div></div><p class="console-help">Scores reward a correct classification and evidence-based notes. Use the feedback to improve your next investigation.</p><button class="console-btn" id="export-cases">Export investigation report (CSV)</button></div></div></div>
+        <div class="console-view" id="console-scenario" role="tabpanel" aria-labelledby="tool-tab-scenario"><div id="attack-engine" aria-label="SOAR response and analyst assessment">
           <div class="scenario-panel-content">
             <div class="console-stat-row">
               <div class="console-stat"><small>ACTIVE CASE</small><strong id="scenario-number">01</strong></div>
@@ -2491,7 +2492,37 @@ function openLesson(title,moduleIndex){
  document.getElementById('lesson-next')?.addEventListener('click',()=>{if(lessonIndex<m.lessons.length-1)openLesson(m.lessons[lessonIndex+1],moduleIndex)});
  document.getElementById('lesson-panel').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function renderAlerts(){const list=document.getElementById('alert-list');const visible=alerts.filter(a=>alertFilter==='ALL'||a.severity===alertFilter);list.innerHTML=visible.map(a=>`<div class="alert-item ${selectedAlert===a.id?'selected':''} ${state.investigated.includes(a.id)?'resolved':''}" data-id="${a.id}"><div class="alert-title-row"><span class="severity ${a.severity.toLowerCase()}">${a.severity}</span><small>${a.time}</small></div><h4>${a.title}</h4><div class="alert-bottom"><span>${a.id}</span><span>${state.investigated.includes(a.id)?'REVIEWED':'OPEN'}</span></div></div>`).join('');list.querySelectorAll('.alert-item').forEach(el=>el.addEventListener('click',()=>selectAlert(el.dataset.id)));document.getElementById('alert-count').textContent=alerts.length;document.getElementById('open-alerts').textContent=alerts.filter(a=>!state.investigated.includes(a.id)).length;document.getElementById('investigated-count').textContent=state.investigated.length;document.getElementById('high-alerts').textContent=alerts.filter(a=>['HIGH','CRITICAL'].includes(a.severity)&&!state.investigated.includes(a.id)).length;if(selectedAlert&&!alerts.some(a=>a.id===selectedAlert))selectedAlert=null;if(selectedAlert)renderInvestigation(selectedAlert)}
+function renderAlerts(){
+ const list = document.getElementById('alert-list');
+ const focusedAlert = list.contains(document.activeElement) ? document.activeElement.dataset.id : null;
+ const visible = alerts.filter(a=>alertFilter==='ALL'||a.severity===alertFilter);
+ list.innerHTML = visible.map(a=>{
+   const selected = selectedAlert === a.id;
+   const reviewed = state.investigated.includes(a.id);
+   return `<button type="button" class="alert-item ${selected?'selected':''} ${reviewed?'resolved':''}" data-id="${a.id}" aria-pressed="${selected}">
+     <span class="alert-title-row"><span class="severity ${a.severity.toLowerCase()}">${a.severity}</span><small>${a.time}</small></span>
+     <span class="alert-card-title">${a.title}</span>
+     <span class="alert-bottom"><span>${a.id}</span><span>${reviewed?'Reviewed':'Open'}</span></span>
+   </button>`;
+ }).join('') || '<p class="alert-list-empty">No alerts match this severity.</p>';
+ list.querySelectorAll('.alert-item').forEach(button=>{
+   button.addEventListener('click',()=>{
+     selectAlert(button.dataset.id);
+     if(window.matchMedia('(max-width: 760px)').matches){
+       const heading = document.querySelector('#investigation-panel h3');
+       heading?.focus({preventScroll:true});
+       heading?.scrollIntoView({block:'start'});
+     }
+   });
+   if(button.dataset.id === focusedAlert) button.focus({preventScroll:true});
+ });
+ document.getElementById('alert-count').textContent=alerts.length;
+ document.getElementById('open-alerts').textContent=alerts.filter(a=>!state.investigated.includes(a.id)).length;
+ document.getElementById('investigated-count').textContent=state.investigated.length;
+ document.getElementById('high-alerts').textContent=alerts.filter(a=>['HIGH','CRITICAL'].includes(a.severity)&&!state.investigated.includes(a.id)).length;
+ if(selectedAlert&&!alerts.some(a=>a.id===selectedAlert))selectedAlert=null;
+ if(selectedAlert)renderInvestigation(selectedAlert);
+}
 function selectAlert(id){
  selectedAlert=id;
  const alert=alerts.find(x=>x.id===id);
@@ -2514,10 +2545,49 @@ function selectAlert(id){
      renderScenario();
    }
  }
- renderAlerts();renderInvestigation(id);
+ renderAlerts();
 }
-function renderInvestigation(id){const a=alerts.find(x=>x.id===id);if(!a)return;document.getElementById('investigation-panel').innerHTML=`<div class="investigation-head"><div><div class="eyebrow">INVESTIGATION / ${a.id}</div><h3>${a.title}</h3><p>${a.source} · ${a.time} UTC (SIMULATED)</p></div><span class="severity ${a.severity.toLowerCase()}">${a.severity}</span></div><div class="investigation-section"><h4>ALERT CONTEXT</h4><p style="font-size:10px;color:#91a3b8;line-height:1.7;margin:0 0 10px">${a.summary}</p><div class="detail-grid">${[['HOST',a.host],['USER',a.user],['SOURCE IP',a.ip],['EVENTS',a.events],['MITRE ATT&CK',a.mitre],['ALERT ID',a.id]].map(x=>`<div class="detail-cell"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('')}</div></div><div class="investigation-section"><h4>SUPPORTING EVIDENCE / RAW EVENTS</h4><div class="evidence-box">${a.evidence.map((line,i)=>`<div><span class="dim">[${i+1}]</span> ${line.replace(/(4625|ALLOW|winword.exe)/g,'<span class="warn">$1</span>').replace(/(185\.220\.101\.45|203\.0\.113\.77)/g,'<span class="bad">$1</span>')}</div>`).join('')}</div></div><div class="investigation-section"><h4>ANALYST GUIDANCE</h4><p style="font-size:10px;line-height:1.7;color:#a1b3c7;margin:0">${a.hint}</p></div><div class="investigation-section"><h4>NEXT STEP / INVESTIGATE</h4><p style="font-size:10px;line-height:1.7;color:#a1b3c7;margin:0 0 12px">Pivot into the investigation consoles to validate the alert. Your classification, evidence checklist, response playbook and final assessment are completed in the SOAR / Assessment workspace.</p><div class="response-actions"><button class="btn btn-primary" id="open-investigation-tools">Open investigation workspace →</button></div></div>`;
- document.getElementById('open-investigation-tools').addEventListener('click',()=>{activateConsole('siem');document.querySelector('.console-tabs')?.scrollIntoView({behavior:'smooth',block:'start'});toast('Investigation workspace opened for the selected alert.')});
+function renderInvestigation(id){
+ const alert = alerts.find(item=>item.id===id);
+ if(!alert)return;
+
+ const panel = document.getElementById('investigation-panel');
+ const evidenceWasOpen = panel.dataset.alertId === id && panel.querySelector('details')?.open;
+ panel.dataset.alertId = id;
+ const facts = [
+   ['Host',alert.host], ['User',alert.user], ['Source IP',alert.ip],
+   ['Event sources',alert.events], ['MITRE ATT&CK',alert.mitre], ['Alert ID',alert.id],
+ ];
+ const events = alert.evidence.map(line=>{
+   const escaped = line.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+   return `<li>${escaped.replace(/(4625|ALLOW|winword.exe)/g,'<mark>$1</mark>')}</li>`;
+ }).join('');
+ panel.innerHTML = `
+   <header class="investigation-head">
+     <div><div class="eyebrow">Selected alert</div><h3 tabindex="-1">${alert.title}</h3>
+     <p>${alert.source} · ${alert.time} UTC</p></div>
+     <span class="severity ${alert.severity.toLowerCase()}">${alert.severity}</span>
+   </header>
+   <section class="investigation-section">
+     <h4>Alert context</h4>
+     <p>${alert.summary}</p>
+     <dl class="detail-grid">${facts.map(([label,value])=>`<div class="detail-cell"><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
+   </section>
+   <section class="investigation-section soc-next-step">
+     <h4>Investigation guidance</h4>
+     <p>${alert.hint}</p>
+     <div class="response-actions"><button class="btn btn-primary" id="open-investigation-tools">Open investigation tools →</button></div>
+   </section>
+   <details class="soc-raw-events"${evidenceWasOpen?' open':''}>
+     <summary><span>Supporting evidence</span><span>${alert.evidence.length} raw events</span></summary>
+     <ol class="evidence-box">${events}</ol>
+   </details>`;
+ document.getElementById('open-investigation-tools').addEventListener('click',()=>{
+   activateConsole('siem');
+   const tab = document.querySelector('.console-tab.active');
+   tab.focus({preventScroll:true});
+   document.querySelector('.console-tabs').scrollIntoView({block:'start'});
+ });
 }
 document.getElementById('generate-alert').addEventListener('click',()=>{
  try{
@@ -2575,8 +2645,29 @@ function renderWindows(){const term=(document.getElementById('windows-filter')?.
 function renderNetwork(){const term=(document.getElementById('network-search')?.value||'').toLowerCase();const rows=(window.cyvantaScenarioTelemetry||[]).filter(e=>e.source_console==='Network'&&(!term||Object.values(e).some(v=>String(v).toLowerCase().includes(term))));document.getElementById('network-results').innerHTML=rows.length?renderTable(rows,['_time','host','user','src_ip','process','action','message']):'<div class="case-row">No network telemetry for the active incident. Select an alert from the detection queue first.</div>'}
 
 function renderWorkbench(){const records=Object.values(state.investigationRecords||{}).sort((a,b)=>b.submittedAt.localeCompare(a.submittedAt));document.getElementById('case-register').innerHTML=records.length?records.map(r=>`<div class="case-row"><strong>${r.id} · ${r.title}</strong><p>${r.classification} · ${r.score}/100 · ${r.correct?'Correct':'Review recommended'}</p><p>${r.notes.replace(/</g,'&lt;')}</p></div>`).join(''):'<p>No submitted investigations yet. Complete an alert investigation to create your first case record.</p>';const avg=records.length?Math.round(records.reduce((s,r)=>s+r.score,0)/records.length):null;const accuracy=records.length?Math.round(records.filter(r=>r.correct).length/records.length*100):null;document.getElementById('score-average').textContent=avg===null?'—':avg;document.getElementById('score-accuracy').textContent=accuracy===null?'—':accuracy+'%';document.getElementById('score-reviewed').textContent=records.length;}
-function activateConsole(name){document.querySelectorAll('.console-tab').forEach(b=>b.classList.toggle('active',b.dataset.console===name));document.querySelectorAll('.console-view').forEach(v=>v.classList.toggle('active',v.id==='console-'+name));if(name==='siem')runSiem();if(name==='edr')renderEndpoint();if(name==='windows')renderWindows();if(name==='network')renderNetwork();if(name==='cases')renderWorkbench();const sourceMap={siem:'SIEM',edr:'EDR',windows:'Windows',network:'Network'};if(sourceMap[name]&&typeof collectScenarioSource==='function')collectScenarioSource(sourceMap[name]);}
-document.querySelectorAll('.console-tab').forEach(b=>b.addEventListener('click',()=>activateConsole(b.dataset.console)));
+function activateConsole(name){document.querySelectorAll('.console-tab').forEach(button=>{
+ const active = button.dataset.console === name;
+ button.classList.toggle('active',active);
+ button.setAttribute('aria-selected',String(active));
+ button.tabIndex = active ? 0 : -1;
+});document.querySelectorAll('.console-view').forEach(v=>v.classList.toggle('active',v.id==='console-'+name));if(name==='siem')runSiem();if(name==='edr')renderEndpoint();if(name==='windows')renderWindows();if(name==='network')renderNetwork();if(name==='cases')renderWorkbench();const sourceMap={siem:'SIEM',edr:'EDR',windows:'Windows',network:'Network'};if(sourceMap[name]&&typeof collectScenarioSource==='function')collectScenarioSource(sourceMap[name]);}
+const investigationTabs = [...document.querySelectorAll('.console-tab')];
+investigationTabs.forEach(button=>button.addEventListener('click',()=>activateConsole(button.dataset.console)));
+document.querySelector('.console-tabs').addEventListener('keydown',event=>{
+ const index = investigationTabs.indexOf(event.target);
+ if(index < 0)return;
+ const nextIndex = {
+   ArrowLeft: (index + investigationTabs.length - 1) % investigationTabs.length,
+   ArrowRight: (index + 1) % investigationTabs.length,
+   Home: 0,
+   End: investigationTabs.length - 1,
+ }[event.key];
+ if(nextIndex === undefined)return;
+ event.preventDefault();
+ const next = investigationTabs[nextIndex];
+ activateConsole(next.dataset.console);
+ next.focus();
+});
 document.getElementById('siem-query-form').addEventListener('submit',e=>{e.preventDefault();runSiem()});document.querySelectorAll('[data-query]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('siem-query').value=b.dataset.query;runSiem()}));
 document.getElementById('network-search-form').addEventListener('submit',e=>{e.preventDefault();renderNetwork()});
 document.getElementById('windows-filter').addEventListener('input',renderWindows);document.getElementById('windows-event-filter').addEventListener('change',renderWindows);
