@@ -1,0 +1,87 @@
+#page-referrals {
+  --ref-ink: #172c49;
+  --ref-muted: #48617e;
+  --ref-line: #c6d3e2;
+  --ref-soft: #edf3fa;
+  --ref-paper: #fffcf7;
+  color: var(--ref-ink);
+}
+#page-referrals :is(.referral-hero, .referral-join, .referral-link-box, .referral-table-wrap, .referral-admin, .referral-terms, .referral-stats article, .referral-payout) {
+  background: var(--ref-paper);
+  border: 1px solid var(--ref-line);
+  color: var(--ref-ink);
+}
+#page-referrals .referral-reward {
+  background: var(--ref-soft);
+  border-color: var(--ref-line);
+  min-width: min(190px, 100%);
+}
+#page-referrals :is(.referral-reward strong, .referral-stats strong) { color: #204d7f; }
+#page-referrals :is(small, .referral-reward span, .referral-hero p, .referral-join p, .referral-hold-note, .referral-table th, .referral-message, .referral-terms strong) {
+  color: var(--ref-muted);
+}
+#page-referrals :is(.referral-table tbody td, .referral-table th) {
+  border-color: var(--ref-line);
+  font-size: .875rem;
+}
+#page-referrals .referral-table tbody td { color: var(--ref-ink); }
+#page-referrals .referral-table-scroll { overflow-x: auto; }
+#page-referrals .referral-link-box > div { min-width: 0; }
+#referral-url {
+  display: block;
+  margin-top: .4rem;
+  color: #214f81;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  overflow-wrap: anywhere;
+}
+#referral-copy-status { display: block; color: #315173; margin-top: .25rem; }
+#page-referrals .referral-payout { margin-top: 1.25rem; padding: clamp(1rem, 3vw, 1.5rem); border-radius: 10px; }
+#page-referrals [hidden] { display: none !important; }
+.payout-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem; }
+.payout-heading h3 { margin: 0; }
+.referral-payout p { margin: .5rem 0; font-size: .9rem; color: var(--ref-muted); }
+.referral-payout p:empty { display: none; }
+.referral-payout label { display: grid; gap: .35rem; font-weight: 600; min-width: 0; }
+.referral-payout form { display: grid; gap: .85rem; margin-top: 1rem; }
+.referral-payout input {
+  box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px;
+  background: var(--ref-soft); color: var(--ref-ink);
+  border: 1px solid var(--ref-line); border-radius: 6px; padding: .6rem .75rem; font: inherit;
+}
+.referral-payout form button { justify-self: start; }
+.payout-history { padding-left: 1.25rem; margin: 1rem 0 0; }
+.payout-history:empty { display: none; }
+.payout-queue details { border-top: 1px solid var(--ref-line); padding: .8rem 0; }
+.payout-queue summary { font-weight: 650; cursor: pointer; }
+.payout-destination { overflow-wrap: anywhere; }
+#page-lab :is(.endpoint-row, .process-tree) {
+  color: #172c49;
+  background: #edf3fa;
+  border-color: #c6d3e2;
+}
+#page-lab .endpoint-row { font-size: .875rem; cursor: pointer; }
+#page-lab .endpoint-row:hover { background: #e2ebf7; }
+#page-lab .endpoint-row small { color: #48617e; font-size: .75rem; }
+#page-lab .endpoint-row .status-watch { color: #754a12; }
+#page-lab .endpoint-row .status-bad, #page-lab .process-tree .suspicious { color: #9a2f42; }
+#page-lab .endpoint-row .status-ok { color: #1d644c; }
+#page-lab .process-tree .parent { color: #214f81; }
+
+#page-referrals .referral-status { background: #e7effa; color: #214f81; font-size: .75rem; }
+#page-referrals .referral-status.paid { background: #e2f3eb; color: #1a5b42; }
+#page-referrals .referral-status.reversed { background: #fae8e9; color: #842b3c; }
+#page-referrals .referral-action { background: #e7effa; color: #214f81; border-color: #9eb6d3; }
+#page-referrals .referral-action:hover { background: #dce9f8; }
+
+.payout-alert {
+  display: inline-block; border-radius: 999px; padding: .125rem .5rem;
+  background: #dceaff; color: #214f81; font-size: .75rem; font-weight: 700;
+}
+.payout-alert[hidden] { display: none !important; }
+.nav-item[data-page="referrals"] { position: relative; }
+.nav-item[data-page="referrals"]:has(.payout-alert:not([hidden])) > .soon { visibility: hidden; }
+.nav-item[data-page="referrals"] > .payout-alert:not([hidden]) {
+  position: absolute; top: .25rem; right: .25rem;
+}
