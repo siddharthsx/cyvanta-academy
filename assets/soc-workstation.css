@@ -154,6 +154,18 @@
   min-height: 40px;
   font: 400 14px/1.4 var(--font);
   color: var(--soc-ink);
+  color-scheme: light;
+  background: var(--soc-tint);
+  border-color: #7c90a9;
+}
+#page-lab :is(.query-input, .console-textarea, .event-filter input)::placeholder {
+  color: var(--soc-muted);
+  opacity: 1;
+}
+#page-lab #console-windows .event-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(132px, auto);
+  max-width: 640px;
 }
 #page-lab :is(.query-form > *, .event-filter > *) { min-width: 0; }
 #page-lab :is(.query-results, .process-tree, .case-list) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
@@ -188,6 +200,7 @@
   #page-lab .soc-workstation .console-tabs { flex-wrap: wrap; white-space: normal; }
 }
 @media (max-width: 520px) {
+  #page-lab #console-windows .event-filter { grid-template-columns: minmax(0, 1fr); }
   #page-lab .detail-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #page-lab .soc-topline small { display: none; }
   #page-lab .soc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
