@@ -5,16 +5,12 @@ create table cyvanta_payout.requests (
   id uuid primary key default gen_random_uuid(),
   promoter_id uuid not null references auth.users(id) on delete cascade,
   amount_paise bigint not null check (amount_paise > 0),
-  method text not null check (method in ('upi', 'bank')),
-  destination jsonb,
+  upi_id text,
   status text not null default 'requested' check (status in ('requested', 'paid', 'declined')),
   created_at timestamptz not null default now(),
   resolved_at timestamptz,
-  email_sent_at timestamptz,
-  email_request_id bigint,
-  email_attempts integer not null default 0,
-  email_attempted_at timestamptz,
-  check ((status = 'requested') = (destination is not null))
+  owner_seen_at timestamptz,
+  check ((status = 'requested') = (upi_id is not null))
 );
 
 create unique index cyvanta_one_open_payout
@@ -57,10 +53,10 @@ begin
   select coalesce(jsonb_agg(to_jsonb(r) order by (r.status = 'requested') desc, r.created_at desc), '[]'::jsonb)
   into items
   from (
-    select q.id, q.amount_paise, q.method, q.status, q.created_at,
+    select q.id, q.amount_paise, q.status, q.created_at,
       case when p_owner then f.display_name end as promoter,
-      case when p_owner then q.destination end as destination,
-      case when p_owner then q.email_sent_at end as email_sent_at,
+      case when p_owner then q.upi_id end as upi_id,
+      case when p_owner then q.owner_seen_at end as owner_seen_at,
       case when p_owner and q.status = 'requested' then
         q.amount_paise = (select coalesce(sum(c.amount_paise), 0) from public.cyvanta_commissions c
                           where c.payout_request_id = q.id and c.status = 'approved' and c.available_at <= now())
@@ -74,7 +70,7 @@ begin
 end;
 $$;
 
-create function public.cyvanta_submit_payout(p_method text, p_upi text, p_holder text, p_account text, p_ifsc text)
+create function public.cyvanta_submit_payout(p_upi text)
 returns uuid language plpgsql security definer set search_path = ''
 as $$
 declare
@@ -82,7 +78,6 @@ declare
   ids uuid[];
   total bigint;
   request_id uuid;
-  destination jsonb;
 begin
   if account is null then raise exception 'Sign in to request a payout.' using errcode = '42501'; end if;
   perform 1 from public.cyvanta_referrals where user_id = account and is_active for update;
@@ -91,15 +86,8 @@ begin
     raise exception 'You already have a payout request awaiting review.';
   end if;
 
-  if p_method = 'upi' and coalesce(trim(p_upi), '') ~ '^[a-zA-Z0-9._-]{2,120}@[a-zA-Z0-9.-]{2,64}$' then
-    destination := jsonb_build_object('upi', trim(p_upi));
-  elsif p_method = 'bank'
-    and length(coalesce(trim(p_holder), '')) between 2 and 100
-    and coalesce(trim(p_account), '') ~ '^[0-9]{6,20}$'
-    and upper(coalesce(trim(p_ifsc), '')) ~ '^[A-Z]{4}0[A-Z0-9]{6}$' then
-    destination := jsonb_build_object('holder', trim(p_holder), 'account', trim(p_account), 'ifsc', upper(trim(p_ifsc)));
-  else
-    raise exception 'Enter valid UPI or bank details.';
+  if coalesce(trim(p_upi), '') !~ '^[a-zA-Z0-9._-]{2,120}@[a-zA-Z0-9.-]{2,64}$' then
+    raise exception 'Enter a valid UPI ID.';
   end if;
 
   select array_agg(id), sum(amount_paise) into ids, total
@@ -110,8 +98,8 @@ begin
   ) eligible;
   if coalesce(total, 0) <= 0 then raise exception 'There are no approved commissions available for payout.'; end if;
 
-  insert into cyvanta_payout.requests (promoter_id, amount_paise, method, destination)
-    values (account, total, p_method, destination) returning id into request_id;
+  insert into cyvanta_payout.requests (promoter_id, amount_paise, upi_id)
+    values (account, total, trim(p_upi)) returning id into request_id;
   update public.cyvanta_commissions set payout_request_id = request_id where id = any(ids);
   return request_id;
 end;
@@ -144,7 +132,7 @@ begin
   end if;
 
   update cyvanta_payout.requests set status = case when p_paid then 'paid' else 'declined' end,
-    destination = null, resolved_at = now() where id = p_id;
+    upi_id = null, owner_seen_at = coalesce(owner_seen_at, now()), resolved_at = now() where id = p_id;
 end;
 $$;
 
@@ -163,55 +151,21 @@ begin
 end;
 $$;
 
-revoke all on function public.cyvanta_payout_accounts(boolean) from public, anon;
-revoke all on function public.cyvanta_submit_payout(text,text,text,text,text) from public, anon;
-revoke all on function public.cyvanta_resolve_payout(uuid,boolean,text) from public, anon;
-grant execute on function public.cyvanta_payout_accounts(boolean), public.cyvanta_submit_payout(text,text,text,text,text),
-  public.cyvanta_resolve_payout(uuid,boolean,text) to authenticated;
-
--- Configure Vault secrets payout_resend_api_key and payout_email_from (verified Resend sender).
--- Requests remain visible in-app while email is waiting for configuration.
-create extension if not exists pg_net;
-create extension if not exists pg_cron;
-
-create function cyvanta_payout.send_notices()
-returns void language plpgsql set search_path = ''
+create function public.cyvanta_acknowledge_payout(p_id uuid)
+returns void language plpgsql security definer set search_path = ''
 as $$
-declare
-  api_key text;
-  sender text;
-  item record;
-  queued_id bigint;
 begin
-  select decrypted_secret into api_key from vault.decrypted_secrets where name = 'payout_resend_api_key';
-  select decrypted_secret into sender from vault.decrypted_secrets where name = 'payout_email_from';
-  if nullif(api_key, '') is null or nullif(sender, '') is null then return; end if;
-
-  update cyvanta_payout.requests r set email_sent_at = now()
-    from net._http_response h where h.id = r.email_request_id and h.status_code between 200 and 299
-    and r.email_sent_at is null;
-
-  for item in
-    select id, amount_paise from cyvanta_payout.requests
-    where status = 'requested' and email_sent_at is null and email_attempts < 8
-      and (email_attempted_at is null or email_attempted_at < now() - interval '10 minutes')
-    order by created_at limit 25 for update skip locked
-  loop
-    select net.http_post(
-      url := 'https://api.resend.com/emails',
-      headers := jsonb_build_object('Authorization', 'Bearer ' || api_key, 'Content-Type', 'application/json',
-         'Idempotency-Key', 'cyvanta-payout-' || item.id::text),
-      body := jsonb_build_object('from', sender, 'to', jsonb_build_array('siddharths0459@gmail.com'),
-        'subject', 'Cyvanta Academy payout request',
-        'text', 'A referral payout of INR ' || (item.amount_paise::numeric / 100)::numeric(12,2)
-          || ' has been requested. Sign in and open Refer & earn > Payout requests to review. '
-          || 'https://cyvanta-academy.pages.dev/'))
-    into queued_id;
-    update cyvanta_payout.requests set email_request_id = queued_id,
-      email_attempts = email_attempts + 1, email_attempted_at = now() where id = item.id;
-  end loop;
+  if not cyvanta_payout.is_owner() then raise exception 'Owner access required.' using errcode = '42501'; end if;
+  update cyvanta_payout.requests set owner_seen_at = now()
+  where id = p_id and status = 'requested' and owner_seen_at is null;
 end;
 $$;
 
-revoke all on function cyvanta_payout.send_notices() from public, anon, authenticated;
-select cron.schedule('cyvanta-referral-payout-notices', '* * * * *', 'select cyvanta_payout.send_notices()');
+revoke all on function public.cyvanta_acknowledge_payout(uuid) from public, anon;
+grant execute on function public.cyvanta_acknowledge_payout(uuid) to authenticated;
+revoke all on function public.cyvanta_payout_accounts(boolean) from public, anon;
+revoke all on function public.cyvanta_submit_payout(text) from public, anon;
+revoke all on function public.cyvanta_resolve_payout(uuid,boolean,text) from public, anon;
+grant execute on function public.cyvanta_payout_accounts(boolean), public.cyvanta_submit_payout(text),
+  public.cyvanta_resolve_payout(uuid,boolean,text) to authenticated;
+

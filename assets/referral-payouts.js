@@ -11,18 +11,10 @@
     </div>
     <p id="payout-feedback" role="status"></p>
     <form id="payout-form" hidden>
-      <label>Transfer method
-        <select name="method"><option value="upi">UPI</option><option value="bank">Bank transfer</option></select>
+      <label>UPI ID
+        <input name="upi" maxlength="185" placeholder="name@bank" autocomplete="off" autocapitalize="none" spellcheck="false" required>
       </label>
-      <fieldset data-method="upi">
-        <label>UPI ID<input name="upi" maxlength="185" placeholder="name@bank" autocomplete="off" required></label>
-      </fieldset>
-      <fieldset data-method="bank" hidden disabled>
-        <label>Account holder<input name="holder" maxlength="100" autocomplete="off" required></label>
-        <label>Account number<input name="account" inputmode="numeric" pattern="[0-9]{6,20}" autocomplete="off" required></label>
-        <label>IFSC<input name="ifsc" maxlength="11" pattern="[A-Za-z]{4}0[A-Za-z0-9]{6}" autocomplete="off" required></label>
-      </fieldset>
-      <p>Your request covers the approved balance shown above. The owner reviews it and sends the transfer manually.</p>
+      <p>Your request covers the approved balance shown above. The owner reviews it and sends the transfer by UPI.</p>
       <button class="btn btn-primary" type="submit">Send payout request</button>
     </form>
     <ul class="payout-history" aria-label="Your payout requests"></ul>`;
@@ -41,6 +33,13 @@
   const balance = learner.querySelector("#payout-balance");
   const queue = ownerPanel.querySelector(".payout-queue");
   const ownerFeedback = ownerPanel.querySelector('[role="status"]');
+  const ownerTitle = ownerPanel.querySelector("h3");
+  const nav = document.querySelector('.nav-item[data-page="referrals"]');
+  const navAlert = document.createElement("span");
+  navAlert.className = "payout-alert";
+  navAlert.hidden = true;
+  nav?.append(navAlert);
+  const unread = new Set();
   const states = { requested: "Awaiting review", paid: "Paid", declined: "Declined" };
   let generation = 0;
   let context;
@@ -48,13 +47,7 @@
   function formVisibility(visible) {
     form.hidden = !visible;
     open.setAttribute("aria-expanded", String(visible));
-    if (visible) form.elements.method.focus();
-  }
-
-  function updateFields() {
-    for (const fields of form.querySelectorAll("fieldset")) {
-      fields.disabled = fields.hidden = fields.dataset.method !== form.elements.method.value;
-    }
+    if (visible) form.elements.upi.focus();
   }
 
   function element(tag, text, className = "") {
@@ -64,23 +57,44 @@
     return node;
   }
 
+  function updateNotification() {
+    const count = unread.size;
+    navAlert.textContent = count ? String(count) : "";
+    navAlert.hidden = !count;
+    nav?.setAttribute("aria-label", count ? `Refer & earn, ${count} unread payout request${count === 1 ? "" : "s"}` : "Refer & earn");
+    ownerTitle.textContent = count ? `Payout requests (${count} new)` : "Payout requests";
+  }
+
   function renderOwner(items) {
+    unread.clear();
+    for (const item of items) if (item.status === "requested" && !item.owner_seen_at) unread.add(item.id);
+    updateNotification();
     queue.replaceChildren();
     if (!items.length) queue.append(element("p", "No requests yet."));
     for (const item of items) {
       const card = document.createElement("details");
-      card.append(element("summary", `${item.promoter || "Referral partner"} · ${formatReferralMoney(item.amount_paise)} · ${states[item.status]}`));
+      const summary = element("summary", `${item.promoter || "Referral partner"} · ${formatReferralMoney(item.amount_paise)} · ${states[item.status]}`);
+      card.append(summary);
+      if (unread.has(item.id)) {
+        const badge = element("span", "New", "payout-alert");
+        summary.append(" ", badge);
+        card.addEventListener("toggle", async () => {
+          if (!card.open || !unread.has(item.id)) return;
+          const current = context;
+          const { error } = await current.client.rpc("cyvanta_acknowledge_payout", { p_id: item.id });
+          if (context !== current) return;
+          if (error) { ownerFeedback.textContent = "Could not mark this request as seen."; return; }
+          unread.delete(item.id);
+          badge.remove();
+          updateNotification();
+        });
+      }
       card.append(element("p", new Date(item.created_at).toLocaleString("en-IN")));
-      if (item.destination) {
-        card.append(element("p", item.email_sent_at ? "Email notification sent" : "Email notification pending"));
+      if (item.upi_id) {
         if (!item.payable) {
           card.append(element("p", "The commission balance changed. Decline this request before sending a transfer."));
-        } else if (item.method === "upi") {
-          card.append(element("p", `UPI ID · ${item.destination.upi}`, "payout-destination"));
         } else {
-          for (const [label, value] of [["Account holder", item.destination.holder], ["Account number", item.destination.account], ["IFSC", item.destination.ifsc]]) {
-            card.append(element("p", `${label} · ${value}`, "payout-destination"));
-          }
+          card.append(element("p", `UPI ID · ${item.upi_id}`, "payout-destination"));
         }
         const controls = document.createElement("form");
         controls.className = "payout-owner-actions";
@@ -131,7 +145,6 @@
     const changedAccount = context?.account !== account;
     if (changedAccount) {
       form.reset();
-      updateFields();
       formVisibility(false);
       feedback.textContent = "";
       ownerFeedback.textContent = "";
@@ -141,7 +154,11 @@
     context = { client, account, owner, active };
     learner.hidden = !active;
     ownerPanel.hidden = !owner;
-    if (!owner) queue.replaceChildren();
+    if (!owner) {
+      queue.replaceChildren();
+      unread.clear();
+      updateNotification();
+    }
     open.disabled = true;
     if (!client || !account) return;
     if (active) balance.textContent = "Checking available balance…";
@@ -168,7 +185,6 @@
   }
 
   open.addEventListener("click", () => formVisibility(form.hidden));
-  form.elements.method.addEventListener("change", updateFields);
   ownerPanel.querySelector("button").addEventListener("click", () => {
     if (context) refresh(context.client, context.account, context.owner, context.active);
   });
@@ -183,13 +199,11 @@
     feedback.textContent = "Sending request…";
     try {
       const { error } = await current.client.rpc("cyvanta_submit_payout", {
-        p_method: fields.get("method"), p_upi: fields.get("upi"), p_holder: fields.get("holder"),
-        p_account: fields.get("account"), p_ifsc: fields.get("ifsc")
+        p_upi: fields.get("upi")
       });
       if (error) throw error;
       if (context !== current) return;
       form.reset();
-      updateFields();
       formVisibility(false);
       feedback.textContent = "Payout request sent for review.";
     } catch (error) {

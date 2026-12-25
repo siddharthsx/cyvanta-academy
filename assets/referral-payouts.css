@@ -45,12 +45,11 @@
 .referral-payout p:empty { display: none; }
 .referral-payout label { display: grid; gap: .35rem; font-weight: 600; min-width: 0; }
 .referral-payout form { display: grid; gap: .85rem; margin-top: 1rem; }
-.referral-payout input, .referral-payout select {
+.referral-payout input {
   box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px;
   background: var(--ref-soft); color: var(--ref-ink);
   border: 1px solid var(--ref-line); border-radius: 6px; padding: .6rem .75rem; font: inherit;
 }
-.referral-payout fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: .75rem; }
 .referral-payout form button { justify-self: start; }
 .payout-history { padding-left: 1.25rem; margin: 1rem 0 0; }
 .payout-history:empty { display: none; }
@@ -75,3 +74,14 @@
 #page-referrals .referral-status.reversed { background: #fae8e9; color: #842b3c; }
 #page-referrals .referral-action { background: #e7effa; color: #214f81; border-color: #9eb6d3; }
 #page-referrals .referral-action:hover { background: #dce9f8; }
+
+.payout-alert {
+  display: inline-block; border-radius: 999px; padding: .125rem .5rem;
+  background: #dceaff; color: #214f81; font-size: .75rem; font-weight: 700;
+}
+.payout-alert[hidden] { display: none !important; }
+.nav-item[data-page="referrals"] { position: relative; }
+.nav-item[data-page="referrals"]:has(.payout-alert:not([hidden])) > .soon { visibility: hidden; }
+.nav-item[data-page="referrals"] > .payout-alert:not([hidden]) {
+  position: absolute; top: .25rem; right: .25rem;
+}
