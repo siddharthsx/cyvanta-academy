@@ -14,5 +14,8 @@ Deno.serve(async (req) => {
   const { data: ent, error: entitlementError } = await admin.from("cyvanta_entitlements").select("active").eq("user_id", user.id).maybeSingle();
   if (entitlementError) return json({ error: "Could not verify lab access." }, 500);
   if (ent?.active) return json({ allowed: true, paid: true, unlimited: true });
+  const { data: reviewUntil, error: reviewError } = await client.rpc("cyvanta_review_access_until");
+  if (reviewError) return json({ error: "Could not verify review access." }, 500);
+  if (reviewUntil) return json({ allowed: true, paid: false, review: true, expires_at: reviewUntil });
   return json({ allowed: false, paid: false });
 });
