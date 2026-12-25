@@ -1413,6 +1413,7 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
 <link rel="stylesheet" href="assets/academy-typography.css">
 <link rel="stylesheet" href="assets/academy-revamp.css">
 <link rel="stylesheet" href="assets/daily-challenge.css">
+  <link rel="stylesheet" href="assets/referral-payouts.css">
 </head>
 <body>
   <div class="app-shell">
@@ -1608,12 +1609,12 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
           <div class="referral-hero"><div><div class="eyebrow">YOUR REFERRAL LINK</div><h2>Grow the blue-team community.</h2><p>Anyone can join. Share your link with people who would genuinely benefit from practical SOC training.</p></div><div class="referral-reward"><small>REWARD PER ELIGIBLE SALE</small><strong>₹200</strong><span>per successful referral</span></div></div>
           <div id="referral-join" class="referral-join"><h3>Start referring</h3><p>Sign in to create your free promoter account and get a unique referral link.</p><button class="btn btn-primary" id="referral-register">Create my referral link →</button><div id="referral-message" class="referral-message" role="status"></div></div>
           <div id="referral-dashboard" hidden>
-            <div class="referral-link-box"><div><small>YOUR UNIQUE LINK</small><strong id="referral-url">—</strong></div><button class="btn btn-primary" id="referral-copy">Copy link</button></div>
+            <div class="referral-link-box"><div><small>YOUR UNIQUE LINK</small><a id="referral-url">—</a><span id="referral-copy-status" role="status"></span></div><button class="btn btn-primary" id="referral-copy">Copy link</button></div>
             <div class="referral-stats"><article><small>LINK CLICKS</small><strong id="ref-clicks">0</strong></article><article><small>SUCCESSFUL REFERRALS</small><strong id="ref-conversions">0</strong></article><article><small>PENDING</small><strong id="ref-pending">₹0</strong></article><article><small>APPROVED / PAID</small><strong id="ref-earned">₹0</strong></article></div>
             <div class="referral-table-wrap"><div class="referral-table-head"><div><div class="eyebrow">COMMISSION HISTORY</div><h3>Your earnings</h3></div><span class="referral-hold-note">7-day hold · Manual UPI/bank payout</span></div><div class="referral-table-scroll"><table class="referral-table"><thead><tr><th>Date</th><th>Reward</th><th>Status</th></tr></thead><tbody id="referral-rows"><tr><td colspan="3">No referrals yet. Share your link to get started.</td></tr></tbody></table></div></div>
             <div id="referral-admin" class="referral-admin" hidden><div class="eyebrow">OWNER CONTROLS</div><h3>Commission review & manual payouts</h3><div class="referral-table-scroll"><table class="referral-table"><thead><tr><th>Promoter</th><th>Reward</th><th>Status</th><th>Action</th></tr></thead><tbody id="referral-admin-rows"></tbody></table></div></div>
           </div>
-          <div class="referral-terms"><strong>Programme rules</strong><ul><li>₹200 is earned only after a referred learner’s payment is confirmed by Razorpay.</li><li>Self-referrals, duplicate/fraudulent accounts and failed or cancelled payments are not eligible.</li><li>Commissions remain pending for seven days and require owner approval before manual payout.</li><li>Any refund reverses an unpaid commission and revokes the referred learner’s Academy access.</li><li>Approved payouts are made manually by UPI or bank transfer. Keep your payment details ready when contacting the owner.</li></ul></div>
+          <div class="referral-terms"><strong>Programme rules</strong><ul><li>₹200 is earned only after a referred learner’s payment is confirmed by Razorpay.</li><li>Self-referrals, duplicate/fraudulent accounts and failed or cancelled payments are not eligible.</li><li>Commissions remain pending for seven days and require owner approval before manual payout.</li><li>Any refund reverses an unpaid commission and revokes the referred learner’s Academy access.</li><li>Approved payouts are made manually by UPI or bank transfer. Use Request payout when your approved balance is available.</li></ul></div>
         </div>
       </section>
 
@@ -2996,6 +2997,10 @@ function setAuthMode(mode){
  clearAuthMessage();
 }
 function updateAuthUI(user){
+ if (cyvantaUser?.id !== user?.id) {
+   document.getElementById('referral-dashboard').hidden = true;
+   window.CyvantaPayouts?.refresh(null, null, false, false);
+ }
  const nextUser=user||null;
  const previousId=cyvantaStateOwner;
  cyvantaUser=nextUser;
@@ -3058,13 +3063,33 @@ async function loadReferralDashboard(){
  const join=document.getElementById('referral-join'),dash=document.getElementById('referral-dashboard');if(!join||!dash)return;
  if(!cyvantaUser){join.hidden=false;dash.hidden=true;return;}
  join.hidden=false;dash.hidden=true;
- const {data:ref,error}=await cyvantaSupabase.from('cyvanta_referrals').select('referral_code,display_name,is_active').eq('user_id',cyvantaUser.id).maybeSingle();
+ const account = cyvantaUser.id;
+ const {data:ref,error}=await cyvantaSupabase.from('cyvanta_referrals').select('referral_code,display_name,is_active').eq('user_id',account).maybeSingle();
+ if (cyvantaUser?.id !== account) return;
+ const payoutRefresh = window.CyvantaPayouts?.refresh(cyvantaSupabase, account, cyvantaIsOwner, Boolean(ref?.is_active));
+ payoutRefresh?.catch(console.error);
  if(error){console.warn('Referral profile read:',error.message);return;}
  if(!ref){join.hidden=false;dash.hidden=true;const register=document.getElementById('referral-register');if(register)register.textContent='Create my referral link →';const message=document.getElementById('referral-message');if(message)message.textContent='';return;}
  join.hidden=true;dash.hidden=false;document.querySelector('#referral-dashboard .referral-link-box')?.removeAttribute('hidden');document.querySelector('#referral-dashboard .referral-stats')?.removeAttribute('hidden');
  const url=window.location.origin+window.location.pathname+'?ref='+encodeURIComponent(ref.referral_code);
- document.getElementById('referral-url').textContent=url;
- document.getElementById('referral-copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);document.getElementById('referral-message').textContent='Referral link copied.';}catch{document.getElementById('referral-message').textContent=url;}};
+ const link = document.getElementById('referral-url');
+ link.href = url;
+ link.textContent = url;
+ const copyStatus = document.getElementById('referral-copy-status');
+ copyStatus.textContent = '';
+ document.getElementById('referral-copy').onclick = async () => {
+   try {
+     await navigator.clipboard.writeText(url);
+     copyStatus.textContent = 'Link copied.';
+   } catch {
+     const selection = window.getSelection();
+     const range = document.createRange();
+     range.selectNodeContents(link);
+     selection.removeAllRanges();
+     selection.addRange(range);
+     copyStatus.textContent = 'Select Copy to save the highlighted link.';
+   }
+ };
  const [clicks,conversions,commissions]=await Promise.all([
   cyvantaSupabase.from('cyvanta_referral_clicks').select('id',{count:'exact',head:true}).eq('referral_code',ref.referral_code),
   cyvantaSupabase.from('cyvanta_referral_conversions').select('id',{count:'exact',head:true}).eq('promoter_user_id',cyvantaUser.id),
@@ -3076,6 +3101,7 @@ async function loadReferralDashboard(){
  document.getElementById('ref-pending').textContent=formatReferralMoney(sum(['pending']));document.getElementById('ref-earned').textContent=formatReferralMoney(sum(['approved','paid']));
  document.getElementById('referral-rows').innerHTML=rows.length?rows.map(r=>`<tr><td>${new Date(r.created_at).toLocaleDateString('en-IN')}</td><td>${formatReferralMoney(r.amount_paise)}</td><td><span class="referral-status ${r.status}">${safeReferralText(r.status)}</span></td></tr>`).join(''):'<tr><td colspan="3">No referrals yet. Share your link to get started.</td></tr>';
  if(cyvantaIsOwner)await loadReferralAdmin();
+ await payoutRefresh;
 }
 async function loadReferralAdmin(){
  const panel=document.getElementById('referral-admin');if(!panel||!cyvantaIsOwner)return;panel.hidden=false;
@@ -3293,5 +3319,6 @@ initCyvantaAuth().catch(err=>{console.error('Supabase authentication initializat
 <script src="soc-arena-engine.js"></script>
 <script src="soc-arena-integration.js"></script>
 <script src="assets/daily-challenge.js"></script>
+<script src="assets/referral-payouts.js"></script>
 </body>
 </html>
