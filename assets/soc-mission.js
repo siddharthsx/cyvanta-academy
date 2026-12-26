@@ -34,6 +34,7 @@
       else button.removeAttribute("aria-current");
       button.disabled = !linkedCase && button.dataset.missionStep !== "brief";
     }
+    window.CyvantaFirstCase?.refresh();
   }
 
   function setPhase(next) {

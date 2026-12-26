@@ -86,7 +86,7 @@
 
   function openQueuedCase() {
     if (!queuedCase) return false;
-    const { scenario } = queuedCase;
+    const { scenario, guided } = queuedCase;
     queuedCase = null;
     const id = scenario.id;
     if (!alerts.some(alert => alert.id === id)) {
@@ -108,6 +108,7 @@
     document.getElementById("scenario-level-help").textContent =
       "Start with any clue. Check all four sources before making your final call.";
     refreshJournal();
+    if (guided) window.CyvantaFirstCase?.start();
     return true;
   }
 
@@ -131,13 +132,16 @@
     }
   }
 
-  document.addEventListener("click", event => {
-    const button = event.target.closest("[data-case-id]");
-    if (!button) return;
-    const item = cases.find(entry => entry.scenario.id === button.dataset.caseId);
+  function openCase(id, { guided = false } = {}) {
+    const item = cases.find(entry => entry.scenario.id === id);
     if (!item) return;
-    queuedCase = item;
+    queuedCase = { ...item, guided };
     showPage("lab");
+  }
+
+  document.addEventListener("click", event => {
+    const card = event.target.closest("[data-case-id]");
+    if (card) openCase(card.dataset.caseId);
   });
   for (const tool of journalTools) {
     tool.addEventListener("click", () => {
@@ -158,6 +162,7 @@
   }
 
   window.CyvantaInvestigations = {
+    openCase,
     openQueuedCase,
     hasQueuedCase: () => Boolean(queuedCase),
     refresh,
