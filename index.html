@@ -1655,6 +1655,23 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
           <button type="button" data-mission-step="clues"><span>2</span> Find clues</button>
           <button type="button" data-mission-step="decision"><span>3</span> Make the call</button>
         </nav>
+        <section class="mission-guide" id="mission-guide" aria-labelledby="mission-guide-title" hidden>
+          <div class="mission-guide-copy">
+            <p class="mission-guide-step" id="mission-guide-step">Guided case</p>
+            <h2 id="mission-guide-title" tabindex="-1">Your first investigation</h2>
+            <p id="mission-guide-instructions">Work an after-hours sign-in with step-by-step coaching in the lab tools.</p>
+            <fieldset id="mission-guide-options" hidden>
+              <legend id="mission-guide-question"></legend>
+              <div id="mission-guide-answers"></div>
+            </fieldset>
+            <p id="mission-guide-feedback" role="status"></p>
+          </div>
+          <div class="mission-guide-actions">
+            <button type="button" class="case-open" id="mission-guide-action">Start guided case →</button>
+            <button type="button" class="text-link" id="mission-guide-records" hidden>Go to records ↓</button>
+            <button type="button" class="text-link" id="mission-guide-exit" hidden>Continue without hints</button>
+          </div>
+        </section>
         <section class="case-journal" id="case-journal" aria-labelledby="case-journal-title" hidden>
           <div>
             <button type="button" class="text-link" data-page="investigations">← Case files</button>
@@ -1676,7 +1693,10 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
         </section>
         <div class="soc-workstation" aria-label="Unified SOC analyst workstation"><div class="soc-shell"><div class="soc-topline"><div><span class="soc-brand-dot"></span><strong>CYVANTA</strong><small>SECURITY OPERATIONS CENTER</small></div><div class="soc-top-meta"><span>● SIMULATED DATA</span><span id="lab-clock">--:--:--</span></div></div><div class="soc-kpis"><div><small>OPEN ALERTS</small><strong id="open-alerts">3</strong></div><div><small>INVESTIGATED</small><strong id="investigated-count">0</strong></div><div><small>CRITICAL / HIGH</small><strong id="high-alerts">2</strong></div><div><small>ENVIRONMENT</small><strong class="healthy">HEALTHY</strong></div></div><div class="soc-workspace"><div class="alert-column"><div class="panel-title"><div><span class="eyebrow">DETECTION QUEUE</span><h3>Security alerts <span class="count-badge" id="alert-count">3</span></h3></div><button class="filter-button" id="filter-alerts">ALL ▾</button></div><div class="alert-list" id="alert-list"></div><div class="queue-note"><span>ⓘ</span> All alerts are fictional training data.</div></div><div class="investigation-column" id="investigation-panel"><div class="empty-investigation"><div class="empty-crosshair">⌖</div><h3>Select an alert to investigate</h3><p>Choose an alert from the detection queue to review its details, inspect evidence and make an analyst decision.</p></div></div></div></div>
         <section class="soc-console" aria-label="SOC analyst consoles">
-          <header class="console-heading"><h2 id="lab-console-heading">Investigation tools</h2></header>
+          <header class="console-heading">
+            <h2 id="lab-console-heading">Investigation tools</h2>
+            <button type="button" class="text-link" id="mission-guide-back" hidden>↑ Back to clue question</button>
+          </header>
           <div class="console-tabs" role="tablist" aria-label="Investigation tools">
             <button type="button" role="tab" id="tool-tab-siem" aria-controls="console-siem" aria-selected="true" tabindex="0" class="console-tab active" data-console="siem">⌕ SIEM Search</button><button type="button" role="tab" id="tool-tab-edr" aria-controls="console-edr" aria-selected="false" tabindex="-1" class="console-tab" data-console="edr">▣ EDR Explorer</button><button type="button" role="tab" id="tool-tab-windows" aria-controls="console-windows" aria-selected="false" tabindex="-1" class="console-tab" data-console="windows">▤ Windows Events</button><button type="button" role="tab" id="tool-tab-network" aria-controls="console-network" aria-selected="false" tabindex="-1" class="console-tab" data-console="network">⌁ Network</button><button type="button" role="tab" id="tool-tab-cases" aria-controls="console-cases" aria-selected="false" tabindex="-1" class="console-tab" data-console="cases">▧ Case Management</button><button type="button" role="tab" id="tool-tab-scenario" aria-controls="console-scenario" aria-selected="false" tabindex="-1" class="console-tab" data-console="scenario">⚡ SOAR & Assessment</button>
           </div>
@@ -2010,7 +2030,7 @@ function showPage(name,remember=true){const active=document.querySelector('.page
  button.classList.toggle('active',currentNav);
  if(currentNav)button.setAttribute('aria-current','page');
  else button.removeAttribute('aria-current');
-});document.getElementById('crumb-current').textContent=pageHeaderLabels[name]||name.replaceAll('-',' ');document.getElementById('sidebar').classList.remove('open');if(name==='learning'){renderModules();document.getElementById('lesson-panel').classList.add('hidden')}if(name==='lab'){handleLabEntry();}else{document.getElementById('page-lab').inert=true;hideLabGate();}if(name==='certificate')renderCertificateProgress();window.CyvantaChallenge?.route(name);window.CyvantaInvestigations?.route(name);window.CyvantaMiniCase?.route(name);if(current!==name)window.scrollTo(0,0);}
+});document.getElementById('crumb-current').textContent=pageHeaderLabels[name]||name.replaceAll('-',' ');document.getElementById('sidebar').classList.remove('open');if(name==='learning'){renderModules();document.getElementById('lesson-panel').classList.add('hidden')}if(name==='lab'){handleLabEntry();}else{document.getElementById('page-lab').inert=true;hideLabGate();}if(name==='certificate')renderCertificateProgress();window.CyvantaChallenge?.route(name);window.CyvantaInvestigations?.route(name);window.CyvantaMiniCase?.route(name);window.CyvantaFirstCase?.route(name);if(current!==name)window.scrollTo(0,0);}
 function goBack(){const previous=pageHistory.pop()||'home';showPage(previous,false)}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 (function(){
@@ -2927,6 +2947,7 @@ function renderScenarioPlaybook(){
  target.innerHTML=steps.map(([title,detail])=>`<div class="case-row"><strong>${title}</strong><p>${detail}</p></div>`).join('');
 }
 function renderScenario(){
+ window.CyvantaFirstCase?.reset();
  const s=attackScenarios[activeScenario];
  window.cyvantaActiveScenarioId=s.id;window.cyvantaScenarioTelemetry=activeScenarioTelemetry();
  if(document.getElementById('console-siem')?.classList.contains('active'))runSiem();
@@ -3617,5 +3638,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="assets/investigations.js"></script>
 <script src="assets/mini-case.js"></script>
 <script src="assets/soc-mission.js"></script>
+<script src="assets/soc-first-case.js"></script>
 </body>
 </html>

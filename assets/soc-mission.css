@@ -79,3 +79,75 @@
   #page-lab .mission-steps button span { flex-basis: 16px; height: 20px; }
   #page-lab .mission-catalog { padding: 6px; font-size: 12px; }
 }
+
+#page-lab .mission-guide[hidden],
+#page-lab .mission-guide [hidden],
+#page-lab #mission-guide-back[hidden] { display: none; }
+#page-lab .mission-guide {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: clamp(14px, 2.5vw, 24px);
+  border: 2px solid var(--club-ink);
+  border-left: 7px solid var(--club-purple);
+  border-radius: 8px;
+  color: var(--club-ink);
+  background: var(--club-paper);
+}
+#page-lab .mission-guide h2 {
+  margin: 3px 0 6px;
+  color: var(--club-ink);
+  font-size: clamp(20px, 2.6vw, 28px);
+  line-height: 1.2;
+  scroll-margin-top: 100px;
+}
+#page-lab .mission-guide p { margin: 0; line-height: 1.5; }
+#page-lab .mission-guide .mission-guide-step {
+  color: var(--club-purple);
+  font-size: .85rem;
+  font-weight: 800;
+}
+#page-lab .mission-guide fieldset { min-width: 0; margin: 14px 0 0; padding: 0; border: 0; }
+#page-lab .mission-guide legend { margin-bottom: 6px; padding: 0; font-weight: 700; }
+#page-lab .mission-guide label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px;
+  margin-bottom: 6px;
+  border: 1px solid var(--club-line);
+  border-radius: 6px;
+  cursor: pointer;
+}
+#page-lab .mission-guide label:has(:checked) { background: var(--club-lilac); border-color: var(--club-purple); }
+#page-lab .mission-guide input { margin-top: .25em; accent-color: var(--club-purple); flex-shrink: 0; }
+#page-lab #mission-guide-feedback:not(:empty) {
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 6px;
+  background: var(--club-lilac);
+}
+#page-lab .mission-guide-actions { display: grid; justify-items: start; gap: 10px; }
+#page-lab .mission-guide-actions button,
+#page-lab #mission-guide-back { min-height: 44px; text-align: left; }
+#page-lab .console-heading:has(#mission-guide-back:not([hidden])) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+#page-lab .console-view h3[tabindex="-1"] { scroll-margin-top: 100px; }
+@media (max-width: 650px) {
+  #page-lab .mission-guide { grid-template-columns: minmax(0,1fr); }
+}
+#page-lab .mission-guide-actions .text-link,
+#page-lab #mission-guide-back {
+  color: var(--club-purple);
+  font: 700 .9rem/1.35 var(--font);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
