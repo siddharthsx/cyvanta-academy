@@ -24,7 +24,7 @@
   const ownerPanel = document.createElement("section");
   ownerPanel.className = "referral-payout";
   ownerPanel.hidden = true;
-  ownerPanel.innerHTML = '<div class="payout-heading"><h3>Payout requests</h3><button type="button" class="btn btn-secondary">Refresh</button></div><p role="status"></p><div class="payout-queue"></div>';
+  ownerPanel.innerHTML = '<div class="payout-heading"><h3>Requests</h3><button type="button" class="btn btn-secondary">Refresh</button></div><p role="status"></p><div class="payout-queue"></div>';
   dashboard.after(ownerPanel);
 
   const form = learner.querySelector("form");
@@ -63,8 +63,8 @@
     const count = unread.size;
     navAlert.textContent = count ? String(count) : "";
     navAlert.hidden = !count;
-    nav?.setAttribute("aria-label", count ? `Refer & earn, ${count} unread payout request${count === 1 ? "" : "s"}` : "Refer & earn");
-    ownerTitle.textContent = count ? `Payout requests (${count} new)` : "Payout requests";
+    nav?.setAttribute("aria-label", count ? `Refer & earn, ${count} unread request${count === 1 ? "" : "s"}` : "Refer & earn");
+    ownerTitle.textContent = count ? `Requests (${count} new)` : "Requests";
   }
 
   function renderOwner(items) {
@@ -75,7 +75,11 @@
     if (!items.length) queue.append(element("p", "No requests yet."));
     for (const item of items) {
       const card = document.createElement("details");
-      const summary = element("summary", `${item.promoter || "Referral partner"} · ${formatReferralMoney(item.amount_paise)} · ${states[item.status]}`);
+      const interview = item.kind === "interview";
+      const title = interview ? (item.requester_email || "Learner") + " · Awaiting contact"
+        : `${item.promoter || "Referral partner"} · ${formatReferralMoney(item.amount_paise)} · ${states[item.status]}`;
+      const summary = element("summary", title);
+      summary.prepend(element("span", interview ? "Mock interview" : "Payout", "request-type"), " ");
       card.append(summary);
       if (unread.has(item.id)) {
         const badge = element("span", "New", "payout-alert");
@@ -83,7 +87,8 @@
         card.addEventListener("toggle", async () => {
           if (!card.open || !unread.has(item.id)) return;
           const current = context;
-          const { error } = await current.client.rpc("cyvanta_acknowledge_payout", { p_id: item.id });
+          const rpc = interview ? "cyvanta_admin_update_interview" : "cyvanta_acknowledge_payout";
+          const { error } = await current.client.rpc(rpc, { p_id: item.id });
           if (context !== current) return;
           if (error) { ownerFeedback.textContent = "Could not mark this request as seen."; return; }
           unread.delete(item.id);
@@ -92,6 +97,27 @@
         });
       }
       card.append(element("p", new Date(item.created_at).toLocaleString("en-IN")));
+      if (interview) {
+        card.append(element("p", "Contact the learner at their account email to arrange the session."));
+        const handled = element("button", "Mark handled", "btn btn-secondary");
+        handled.type = "button";
+        handled.addEventListener("click", async () => {
+          const current = context;
+          handled.disabled = true;
+          try {
+            const { error } = await current.client.rpc("cyvanta_admin_update_interview", {p_id:item.id,p_handled:true});
+            if (error) throw error;
+            if (context === current) await refresh(current.client, current.account, true, current.active);
+          } catch {
+            if (context === current) ownerFeedback.textContent = "Could not update the interview request.";
+          } finally {
+            handled.disabled = false;
+          }
+        });
+        card.append(handled);
+        queue.append(card);
+        continue;
+      }
       if (item.promoter_email) card.append(element("p", item.promoter_email, "payout-destination"));
       if (item.referral_code) card.append(element("p", `Referral code · ${item.referral_code}`));
       if (item.upi_id) {
@@ -185,11 +211,21 @@
       learner.hidden = false;
     })());
     if (owner) calls.push((async () => {
-      const { data, error } = await client.rpc("cyvanta_payout_accounts", { p_owner: true });
+      const [payouts, interviews] = await Promise.allSettled([
+        client.rpc("cyvanta_payout_accounts", { p_owner:true }),
+        client.rpc("cyvanta_admin_interview_requests")
+      ]);
       if (ticket !== generation) return;
-      if (error) { queue.replaceChildren(); ownerFeedback.textContent = "Payout requests could not be loaded."; return; }
-      ownerFeedback.textContent = "";
-      renderOwner(data.requests);
+      const payoutData = payouts.status === "fulfilled" && !payouts.value.error ? payouts.value.data : null;
+      const interviewData = interviews.status === "fulfilled" && !interviews.value.error ? interviews.value.data : null;
+      const items = [
+        ...(payoutData?.requests || []),
+        ...(interviewData || []).map(item => ({...item,kind:"interview",status:"requested"}))
+      ].sort((a,b) => Number(b.status === "requested") - Number(a.status === "requested") ||
+        Date.parse(b.created_at) - Date.parse(a.created_at));
+      renderOwner(items);
+      const failures = [!payoutData && "payout", !interviewData && "mock interview"].filter(Boolean);
+      ownerFeedback.textContent = failures.length ? `Couldn’t load ${failures.join(" or ")} requests. Try refreshing.` : "";
     })());
     await Promise.all(calls);
   }

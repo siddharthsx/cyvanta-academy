@@ -85,3 +85,15 @@
 .nav-item[data-page="referrals"] > .payout-alert:not([hidden]) {
   position: absolute; top: .25rem; right: .25rem;
 }
+
+
+.payout-queue .request-type {
+  display: inline-block;
+  padding: 2px 7px;
+  margin-inline: 3px;
+  border-radius: 4px;
+  background: var(--club-lilac);
+  color: var(--club-ink);
+  font-size: .82rem;
+}
+.payout-queue summary { overflow-wrap: anywhere; }
