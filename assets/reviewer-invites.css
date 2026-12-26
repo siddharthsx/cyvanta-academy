@@ -1,14 +1,14 @@
 .review-invites {
   margin-block: 1.25rem;
   padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid #c6d3e2;
+  border: 1px solid #d2c8e0;
   border-radius: 12px;
   background: #fffcf7;
-  color: #172c49;
+  color: #2d1a46;
 }
 .review-invites[hidden], .review-invites [hidden] { display: none !important; }
 .review-invites h2 { margin: 0 0 .45rem; }
-.review-invites p { margin: .5rem 0 1rem; color: #48617e; line-height: 1.5; }
+.review-invites p { margin: .5rem 0 1rem; color: #604c7a; line-height: 1.5; }
 .review-invites [role="status"]:empty, #review-invite-list:empty { display: none; }
 .review-invites :is(form, .review-invite-actions, #review-invite-result, li) {
   display: flex;
@@ -22,19 +22,19 @@
   width: 100%;
   min-height: 42px;
   padding: .55rem .65rem;
-  border: 1px solid #879cb5;
+  border: 1px solid #9b8ab2;
   border-radius: 6px;
-  background: #edf3fa;
-  color: #172c49;
+  background: #f3eef9;
+  color: #2d1a46;
   font: inherit;
 }
-.review-invites input:focus-visible { outline: 2px solid #244f84; outline-offset: 2px; }
+.review-invites input:focus-visible { outline: 2px solid #4e2a7e; outline-offset: 2px; }
 #review-invite-result { margin-top: .75rem; }
 #review-invite-list { list-style: none; margin: 1rem 0 0; padding: 0; }
 #review-invite-list li {
   align-items: center;
   justify-content: space-between;
-  border-top: 1px solid #c6d3e2;
+  border-top: 1px solid #d2c8e0;
   padding: .7rem 0;
   overflow-wrap: anywhere;
 }
