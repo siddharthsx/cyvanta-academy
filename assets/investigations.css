@@ -171,13 +171,14 @@ body {
   border-radius: 12px;
   box-shadow: 0 7px 20px #211a2b10;
 }
-.case-image {
-  aspect-ratio: 2 / 1;
+#page-investigations img.case-image {
+  display: block !important;
+  aspect-ratio: 3 / 2;
   width: 100%;
-  background: #2f263b url("images/investigation-covers.webp") center top / 100% 300% no-repeat;
+  height: auto;
+  object-fit: cover;
+  background: var(--club-lilac);
 }
-.case-image-account { background-position: center center; }
-.case-image-network { background-position: center bottom; }
 .case-card-body { padding: clamp(14px, 2vw, 21px); display: flex; flex-direction: column; flex: 1; }
 .case-card h3 { color: var(--game-ink); font-size: 20px; margin: 6px 0; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .case-card .case-summary { font-size: 14px; line-height: 1.55; color: var(--game-muted); }

@@ -198,13 +198,14 @@
     if (tool === "siem") runSiem();
     if (tool === "windows") renderWindows();
     if (tool === "network") renderNetwork();
-    refresh();
+    window.CyvantaLabMission.refresh();
     action.focus();
   });
 
   window.CyvantaFirstCase = {
     refresh,
     reset,
+    isActive: () => step >= 0,
     start() {
       reset();
       priorFilters = filters.map(input => input.value);

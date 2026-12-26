@@ -38,6 +38,9 @@
   ].map(item => ({...item, scenario:attackScenarios.find(scenario => scenario.id === item.scenarioId)}));
   const cases = [...originalCases, ...cyvantaExtraCaseFiles];
 
+  const findCase = id => cases.find(entry => entry.scenario.id === id);
+  const coverPath = item => `assets/images/case-covers/${item.cover}.webp`;
+
   const catalog = document.getElementById("case-catalog");
   const journal = document.getElementById("case-journal");
   const journalTools = [...journal.querySelectorAll("[data-case-tool]")];
@@ -64,8 +67,13 @@
     const cards = cases.filter(item => level === "all" || item.scenario.difficulty === level).map(item => {
       const card = element("article", "", "case-card");
       card.dataset.caseId = item.scenario.id;
-      const image = element("div", "", `case-image case-image-${item.cover}`);
-      image.setAttribute("aria-hidden", "true");
+      const image = element("img", "", "case-image");
+      image.src = coverPath(item);
+      image.alt = "";
+      image.width = 768;
+      image.height = 512;
+      image.loading = "lazy";
+      image.decoding = "async";
       const content = element("div", "", "case-card-body");
       const top = element("p", `${item.scenario.difficulty.toLowerCase()} · ${item.area}`, "dispatch-kicker");
       const title = element("h3", item.scenario.title);
@@ -133,7 +141,7 @@
   }
 
   function openCase(id, { guided = false } = {}) {
-    const item = cases.find(entry => entry.scenario.id === id);
+    const item = findCase(id);
     if (!item) return;
     queuedCase = { ...item, guided };
     showPage("lab");
@@ -162,6 +170,8 @@
   }
 
   window.CyvantaInvestigations = {
+    findCase,
+    coverPath,
     openCase,
     openQueuedCase,
     hasQueuedCase: () => Boolean(queuedCase),

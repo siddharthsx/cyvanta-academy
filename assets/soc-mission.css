@@ -151,3 +151,67 @@
   text-decoration: underline;
   text-underline-offset: .18em;
 }
+
+#page-lab .mission-art img[hidden],
+#page-lab .evidence-desk[hidden],
+#page-lab[data-case-file] .soc-raw-events { display: none; }
+#page-lab[data-case-file] .mission-board { grid-template-columns: minmax(105px, 18%) minmax(0,1fr) auto; }
+#page-lab[data-case-file] .mission-art {
+  align-self: center;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--club-lilac);
+}
+#page-lab .mission-art img:not([hidden]) { display: block !important; width: 100%; height: auto; }
+#page-lab .evidence-desk {
+  margin: 14px;
+  padding: clamp(14px, 2.5vw, 24px);
+  border: 2px solid var(--club-ink);
+  border-radius: 8px;
+  background: var(--club-paper);
+  color: var(--club-ink);
+}
+#page-lab .evidence-desk header {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+#page-lab .evidence-desk h2 { margin: 0 0 5px; color: var(--club-ink); font-size: clamp(20px, 2vw, 26px); }
+#page-lab .evidence-desk p { margin: 0; line-height: 1.5; }
+#page-lab .evidence-pin-count {
+  border-radius: 5px;
+  background: var(--club-lilac);
+  padding: 3px 9px;
+  font-weight: 750;
+}
+#page-lab .evidence-desk-records { display: grid; gap: 8px; padding: 0; margin: 12px 0 0; list-style: none; }
+#page-lab .evidence-desk-records:empty { margin: 0; }
+#page-lab .evidence-desk-records li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border: 1px solid var(--club-line);
+  border-radius: 6px;
+  padding: 12px;
+}
+#page-lab .evidence-desk-records li > div { flex: 1 1 240px; overflow-wrap: anywhere; }
+#page-lab .evidence-desk-records small { font-weight: 700; color: var(--club-purple); }
+#page-lab .evidence-desk-records h3 { margin: 4px 0; color: var(--club-ink); font-size: 1rem; }
+#page-lab .evidence-desk .evidence-pin {
+  min-height: 44px;
+  min-width: 85px;
+  border: 1px solid var(--club-purple);
+  background: var(--club-paper);
+  color: var(--club-purple);
+  font: 700 .875rem/1.4 var(--font);
+}
+#page-lab .evidence-desk .evidence-pin[aria-pressed="true"] { background: var(--club-yellow); color: var(--club-ink); }
+@media (max-width: 650px) {
+  #page-lab[data-case-file] .mission-board { grid-template-columns: minmax(0, 1fr) auto; }
+  #page-lab[data-case-file] .mission-art { display: block; grid-column: 1 / -1; }
+  #page-lab[data-case-file] .mission-art img { max-height: 145px; object-fit: cover; }
+}
