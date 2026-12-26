@@ -1460,19 +1460,23 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
           <div class="dispatch-copy">
             <p class="dispatch-label"><span aria-hidden="true"></span> Cyvanta Case Club</p>
             <p class="academy-seasonal" id="academy-seasonal" hidden>Merry Christmas from Cyvanta</p>
-            <h1 id="academy-title">Catch the<br><em>phish.</em></h1>
-            <p>Someone wants the office snack fund. Their email smells weird. Spot the clues, make the call, and see what happens.</p>
+            <h1 id="academy-title">Tonight, you’re<br><em>the hero.</em></h1>
+            <p>You’re the city’s night-shift cyber detective. Open a case, follow the clues, and decide who rang the alarm.</p>
             <div class="dispatch-actions">
-              <button type="button" class="dispatch-button" data-page="quickcase">Play the mini-case <span aria-hidden="true">→</span></button>
-              <button type="button" class="dispatch-secondary" data-page="investigations">Browse all cases</button>
+              <button type="button" class="dispatch-button" data-page="investigations">Pick a case <span aria-hidden="true">→</span></button>
+              <button type="button" class="dispatch-secondary" data-page="quickcase">Play the free mini-case</button>
             </div>
-            <p class="dispatch-access">3 clues · Free to play</p>
           </div>
-          <div class="dispatch-image" role="img" aria-label="A raccoon detective investigates a suspicious email"></div>
+          <div class="dispatch-image" role="img" aria-label="A masked detective and raccoon sidekick watch over the city"></div>
+        </section>
+        <section class="homepage-comic-strip" aria-label="How to play">
+          <article><div class="comic-strip-scene comic-strip-pigeon" aria-hidden="true"></div><div><h2>Pick a case.</h2><p>Choose the mystery you want to solve.</p></div></article>
+          <article><div class="comic-strip-scene comic-strip-frog" aria-hidden="true"></div><div><h2>Follow the clues.</h2><p>Open the SOC Lab and see what the records say.</p></div></article>
+          <article><div class="comic-strip-scene comic-strip-opossum" aria-hidden="true"></div><div><h2>Make the call.</h2><p>Decide what happened and get a score.</p></div></article>
         </section>
         <section class="dispatch-feature" aria-labelledby="dispatch-case-title">
           <div><p class="dispatch-kicker">Next case</p><h2 id="dispatch-case-title">The 02:13 sign-in</h2><p>It’s 2 a.m. and somebody just logged into payroll. A night owl or a real incident? You decide.</p></div>
-          <button type="button" class="case-open" data-case-id="CYV-CASE-0213">Read the briefing <span aria-hidden="true">→</span></button>
+          <button type="button" class="case-open" data-case-id="CYV-CASE-0213">Investigate this case <span aria-hidden="true">→</span></button>
         </section>
         <div class="section-heading academy-progress-heading"><h2>Your progress</h2></div>
         <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>LEARNING PROGRESS</span><span class="stat-icon">◴</span></div><strong id="home-progress">0<span>%</span></strong><small>Across your learning path</small><div class="mini-track"><i id="home-progress-bar"></i></div></article><article class="stat-card"><div class="stat-top"><span>LESSONS COMPLETED</span><span class="stat-icon">▤</span></div><strong id="home-lessons">0<span class="stat-unit"> / 36</span></strong><small>Keep building your foundation</small></article><article class="stat-card"><div class="stat-top"><span>LAB INVESTIGATIONS</span><span class="stat-icon">⌘</span></div><strong id="home-investigations">0</strong><small>Incidents you've investigated</small></article><article class="stat-card"><div class="stat-top"><span>KNOWLEDGE SCORE</span><span class="stat-icon">◎</span></div><strong id="home-score">—<span class="stat-unit"> / 100</span></strong><small>Based on your lesson quizzes</small></article></div>
@@ -1534,7 +1538,7 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
           <div>
             <p class="dispatch-label"><span aria-hidden="true"></span> Cyvanta Range</p>
             <h1 id="investigations-title">Case files</h1>
-            <p>Pick a mystery. Follow the clues and see how your decisions score.</p>
+            <p>Pick any case to open its investigation in the SOC Lab.</p>
           </div>
           <dl class="case-progress">
             <div><dt>Cases completed</dt><dd id="case-completed">0 / 3</dd></div>
@@ -1551,16 +1555,8 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
           </div>
         </div>
         <div class="case-catalog" id="case-catalog"></div>
-        <dialog class="case-briefing" id="case-briefing" aria-labelledby="case-briefing-title">
-          <button class="case-close" type="button" aria-label="Close case briefing">×</button>
-          <p class="dispatch-kicker" id="case-briefing-level"></p>
-          <h2 id="case-briefing-title"></h2>
-          <p id="case-briefing-context"></p>
-          <h3>How to close the case</h3>
-          <ol><li>Find the clues in all four SOC tools.</li><li>Decide what happened and pick the clues that back you up.</li><li>Choose how you would respond and submit your case for a score.</li></ol>
-          <button class="dispatch-button" type="button" id="case-launch">Launch investigation <span aria-hidden="true">→</span></button>
-          <p class="case-access-note">Requires SOC Lab access.</p>
-        </dialog>
+        <p class="case-access-note">Cases require SOC Lab access. <button type="button" data-page="quickcase" class="text-link">Try the free mini-case →</button></p>
+
       </section>
 
       <section class="page" id="page-learning">
@@ -1623,6 +1619,25 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
 
       <section class="page" id="page-lab" inert>
         <div class="page-intro lab-intro"><div class="eyebrow"><span class="eyebrow-line"></span> CYVANTA RANGE / SOC ENVIRONMENT</div><h1>SOC <span>Simulation Lab</span></h1><p>Select an alert, trace the evidence across your tools, and record your findings.</p><div class="lab-toolbar"><span class="pill pill-lab"><i class="live-dot"></i> SIMULATION ACTIVE</span><span class="muted-label">ENVIRONMENT: CYVANTA-TRAINING-01</span><label class="console-help lab-difficulty-control" for="scenario-level">DIFFICULTY <select class="console-select" id="scenario-level" aria-label="Choose training alert difficulty"><option value="ALL">Mixed</option><option value="BEGINNER">L1</option><option value="INTERMEDIATE">L2</option><option value="ADVANCED">L3</option></select></label><button class="btn btn-outline" id="generate-alert">＋ Generate new alert</button></div></div>
+        <section class="case-journal" id="case-journal" aria-labelledby="case-journal-title" hidden>
+          <div>
+            <button type="button" class="text-link" data-page="investigations">← Case files</button>
+            <h2 id="case-journal-title" tabindex="-1"></h2>
+            <p id="case-journal-summary"></p>
+            <p class="case-journal-quip" id="case-journal-quip"></p>
+          </div>
+          <div>
+            <p id="case-journal-progress" role="status"></p>
+            <progress id="case-journal-bar" max="4" value="0" aria-label="Evidence sources checked"></progress>
+            <div class="case-journal-tools" aria-label="Case steps">
+              <button type="button" class="btn btn-outline" data-case-tool="siem" data-case-source="SIEM">Alert clues</button>
+              <button type="button" class="btn btn-outline" data-case-tool="edr" data-case-source="EDR">Device clues</button>
+              <button type="button" class="btn btn-outline" data-case-tool="windows" data-case-source="Windows">Windows clues</button>
+              <button type="button" class="btn btn-outline" data-case-tool="network" data-case-source="Network">Network clues</button>
+            </div>
+            <button type="button" class="btn btn-primary" data-case-tool="scenario">Make the call →</button>
+          </div>
+        </section>
         <div class="soc-workstation" aria-label="Unified SOC analyst workstation"><div class="soc-shell"><div class="soc-topline"><div><span class="soc-brand-dot"></span><strong>CYVANTA</strong><small>SECURITY OPERATIONS CENTER</small></div><div class="soc-top-meta"><span>● SIMULATED DATA</span><span id="lab-clock">--:--:--</span></div></div><div class="soc-kpis"><div><small>OPEN ALERTS</small><strong id="open-alerts">3</strong></div><div><small>INVESTIGATED</small><strong id="investigated-count">0</strong></div><div><small>CRITICAL / HIGH</small><strong id="high-alerts">2</strong></div><div><small>ENVIRONMENT</small><strong class="healthy">HEALTHY</strong></div></div><div class="soc-workspace"><div class="alert-column"><div class="panel-title"><div><span class="eyebrow">DETECTION QUEUE</span><h3>Security alerts <span class="count-badge" id="alert-count">3</span></h3></div><button class="filter-button" id="filter-alerts">ALL ▾</button></div><div class="alert-list" id="alert-list"></div><div class="queue-note"><span>ⓘ</span> All alerts are fictional training data.</div></div><div class="investigation-column" id="investigation-panel"><div class="empty-investigation"><div class="empty-crosshair">⌖</div><h3>Select an alert to investigate</h3><p>Choose an alert from the detection queue to review its details, inspect evidence and make an analyst decision.</p></div></div></div></div>
         <section class="soc-console" aria-label="SOC analyst consoles">
           <header class="console-heading"><h2>Investigation tools</h2></header>
@@ -2893,10 +2908,12 @@ function renderScenario(){
  [...new Set(responseChoices)].forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;responseSelect.appendChild(option)});
  document.getElementById('scenario-objectives').innerHTML=scenarioEvidenceOptions().map(o=>`<label class="case-row" style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" class="scenario-objective" value="${o.id}" style="margin-top:3px"><span>${o.label}</span></label>`).join('');
  document.getElementById('scenario-report').disabled=true;
+ window.CyvantaInvestigations?.refreshJournal();
 }
 function collectScenarioSource(source){
  if(!scenarioSources.includes(source)||scenarioDiscovered.includes(source))return;
  scenarioDiscovered.push(source);
+ window.CyvantaInvestigations?.refreshJournal();
  const btn=document.querySelector(`.scenario-stage[data-stage="${source}"]`);
  if(btn){btn.textContent='✓ '+source+' inspected';btn.classList.add('active');}
  activeScenarioSource=source;
@@ -2939,6 +2956,7 @@ function submitScenario(){
  document.getElementById('scenario-report').disabled=false;
  feedback.innerHTML=`<strong>${correct?'Classification correct.':'Classification needs review.'}</strong> Score: ${score}/100.<br><br><strong>Scoring breakdown:</strong> Classification ${classificationScore}/20 · Validated evidence ${evidenceScore}/50 · Four-console coverage ${coverageScore}/10 · Reasoning ${reasoningScore}/10 · Response ${responseScore}/20${evidencePenalty?' · Unsupported selections −'+evidencePenalty:''}.<br><br><strong>Evidence:</strong> ${correctEvidence.length}/${s.objectives.length} supported observations selected.<br>${responseCorrect?'Response choice is appropriate.':'Review the recommended containment strategy.'}<br><br>${s.explain}<br><br><strong>Expected classification:</strong> ${s.expected}<br><strong>Recommended response:</strong> ${s.response}`;
  scenarioAttempt=record;
+ window.CyvantaInvestigations?.refreshJournal();
 }
 function exportScenarioReport(){
  if(!scenarioAttempt)return;
@@ -3381,11 +3399,16 @@ let cyvantaEntitlementRequest = 0;
 let labAccessRequest = 0;
 function showLabGate(message){
  let gate=document.getElementById('lab-access-gate');
- if(!gate){gate=document.createElement('div');gate.id='lab-access-gate';gate.className='lab-gate';gate.innerHTML=`<div class="lab-gate-card"><div class="eyebrow">CYVANTA RANGE / ACCESS</div><h2 id="lab-gate-title">Unlock the SOC Simulation Lab</h2><p id="lab-gate-message"></p><div class="lab-gate-actions"><button class="btn btn-primary" id="lab-gate-unlock">Unlock all access · <span data-button-price>₹499</span></button><button class="btn btn-quiet" id="lab-gate-close">Back to learning</button></div><p class="lab-gate-note">All Access includes the SOC Simulation Lab and premium lessons as they are released.</p></div>`;document.body.appendChild(gate);
+ if(!gate){gate=document.createElement('div');gate.id='lab-access-gate';gate.className='lab-gate';gate.innerHTML=`<div class="lab-gate-card"><div class="eyebrow">CYVANTA RANGE / ACCESS</div><h2 id="lab-gate-title">Unlock the SOC Simulation Lab</h2><p id="lab-gate-message"></p><div class="lab-gate-actions"><button class="btn btn-primary" id="lab-gate-unlock"><span id="lab-gate-purchase">Unlock all access · <span data-button-price>₹499</span></span><span id="lab-gate-signin" hidden>Sign in to continue</span></button><button class="btn btn-quiet" id="lab-gate-close">Back to learning</button></div><p class="lab-gate-note">All Access includes the SOC Simulation Lab and premium lessons as they are released.</p></div>`;document.body.appendChild(gate);
   document.getElementById('lab-gate-unlock').addEventListener('click',buyCyvantaAccess);
-  document.getElementById('lab-gate-close').addEventListener('click',()=>{gate.hidden=true;showPage('learning')});
+  document.getElementById('lab-gate-close').addEventListener('click',()=>{gate.hidden=true;showPage(window.CyvantaInvestigations?.hasQueuedCase()?'investigations':'learning')});
  }
  gate.querySelectorAll('[data-button-price]').forEach(el=>el.textContent=cyvantaCurrentPriceLabel);
+ const forCase=window.CyvantaInvestigations?.hasQueuedCase();
+ document.getElementById('lab-gate-title').textContent=cyvantaUser?'Unlock the SOC Simulation Lab':'Sign in to investigate';
+ document.getElementById('lab-gate-purchase').hidden=!cyvantaUser;
+ document.getElementById('lab-gate-signin').hidden=!!cyvantaUser;
+ document.getElementById('lab-gate-close').textContent=forCase?'Back to case files':'Back to learning';
  gate.hidden=false;document.getElementById('lab-gate-message').textContent=message;
 }
 function hideLabGate(){const g=document.getElementById('lab-access-gate');if(g)g.hidden=true;}
@@ -3449,6 +3472,7 @@ async function handleLabEntry(){
   lab.inert=false;
   hideLabGate();
   if(!window.CyvantaInvestigations?.openQueuedCase())renderAlerts();
+  window.CyvantaInvestigations?.refreshJournal();
  }catch(error){
   if(isCurrent())showLabGate('We couldn’t verify your lab access. Please reopen the lab to try again.');
  }
@@ -3537,6 +3561,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="assets/daily-challenge.js"></script>
 <script src="assets/referral-payouts.js"></script>
 <script src="assets/reviewer-invites.js"></script>
+<script src="assets/case-club-files.js"></script>
 <script src="assets/investigations.js"></script>
 <script src="assets/mini-case.js"></script>
 </body>

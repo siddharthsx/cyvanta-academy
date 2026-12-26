@@ -29,19 +29,20 @@
     explain:"The after-hours rule fired as configured. The approved window, familiar device, local sign-in, regular network, and expected application action support closing the incident as a false positive. Record the evidence and continue routine monitoring."
   };
 
-  attackScenarios.push(signInCase);
+  attackScenarios.push(signInCase, ...cyvantaExtraCaseFiles.map(item => item.scenario));
 
-  const cases = [
+  const originalCases = [
     {scenarioId:signInCase.id, area:"Identity triage", cover:"identity", summary:"A finance account signs in after hours. Is it suspicious activity or expected work?"},
     {scenarioId:"CYV-RANGE-004", area:"Account security", cover:"account", summary:"An employee reports MFA prompts they didn’t initiate. Trace the sign-in and what happened next."},
     {scenarioId:"CYV-RANGE-006", area:"Network investigation", cover:"network", summary:"A workstation sends a burst of unusual DNS traffic. Investigate whether the pattern warrants escalation."}
   ].map(item => ({...item, scenario:attackScenarios.find(scenario => scenario.id === item.scenarioId)}));
+  const cases = [...originalCases, ...cyvantaExtraCaseFiles];
 
   const catalog = document.getElementById("case-catalog");
-  const briefing = document.getElementById("case-briefing");
+  const journal = document.getElementById("case-journal");
+  const journalTools = [...journal.querySelectorAll("[data-case-tool]")];
   const filters = [...document.querySelectorAll("[data-case-level]")];
   let level = "all";
-  let selectedCase;
   let queuedCase;
 
   function element(tag, text, className = "") {
@@ -52,7 +53,7 @@
   }
 
   function refresh() {
-    const attempts = scenarioStore().filter(row => cases.some(item => item.scenarioId === row.scenarioId));
+    const attempts = scenarioStore().filter(row => cases.some(item => item.scenario.id === row.scenarioId));
     const scores = new Map();
     for (const row of attempts) {
       const score = Number(row.score);
@@ -62,6 +63,7 @@
     document.getElementById("case-best").textContent = scores.size ? `${Math.max(...scores.values())} / 100` : "—";
     const cards = cases.filter(item => level === "all" || item.scenario.difficulty === level).map(item => {
       const card = element("article", "", "case-card");
+      card.dataset.caseId = item.scenario.id;
       const image = element("div", "", `case-image case-image-${item.cover}`);
       image.setAttribute("aria-hidden", "true");
       const content = element("div", "", "case-card-body");
@@ -69,11 +71,10 @@
       const title = element("h3", item.scenario.title);
       const summary = element("p", item.summary, "case-summary");
       const footer = element("div", "", "case-card-footer");
-      const open = element("button", "Read briefing →", "case-open");
+      const open = element("button", "Investigate →", "case-open");
       open.type = "button";
-      open.dataset.caseId = item.scenarioId;
-      open.setAttribute("aria-label", `Read briefing for ${item.scenario.title}`);
-      const score = scores.get(item.scenarioId);
+      open.setAttribute("aria-label", `Investigate ${item.scenario.title}`);
+      const score = scores.get(item.scenario.id);
       footer.append(open);
       if (score !== undefined) footer.append(element("span", `Best ${score}/100`, "case-score"));
       content.append(top, title, summary, footer);
@@ -103,28 +104,50 @@
     document.getElementById("filter-alerts").textContent = "ALL ▾";
     selectAlert(id);
     activateConsole("scenario");
+    document.getElementById("scenario-level-help").textContent =
+      "Start with any clue. Check all four sources before making your final call.";
+    refreshJournal();
     return true;
+  }
+
+  function refreshJournal() {
+    const lab = document.getElementById("page-lab");
+    const item = cases.find(entry => entry.scenario.id === selectedAlert && entry.scenario.id === attackScenarios[activeScenario]?.id);
+    journal.hidden = !item || lab.inert || !lab.classList.contains("active");
+    if (journal.hidden) return;
+
+    document.getElementById("case-journal-title").textContent = item.scenario.title;
+    document.getElementById("case-journal-summary").textContent = item.scenario.brief;
+    document.getElementById("case-journal-quip").textContent = item.quip || "The clues are in the records. What do they tell you?";
+    const reviewed = scenarioDiscovered.length;
+    const total = scenarioSources.length;
+    document.getElementById("case-journal-bar").value = reviewed;
+    document.getElementById("case-journal-progress").textContent = scenarioAttempt?.scenarioId === item.scenario.id
+      ? `Assessment submitted · ${scenarioAttempt.score}/100`
+      : `${reviewed} of ${total} evidence sources checked`;
+    for (const tool of journalTools) {
+      if (tool.dataset.caseSource) tool.classList.toggle("clue-checked", scenarioDiscovered.includes(tool.dataset.caseSource));
+    }
   }
 
   document.addEventListener("click", event => {
     const button = event.target.closest("[data-case-id]");
     if (!button) return;
-    const item = cases.find(entry => entry.scenarioId === button.dataset.caseId);
+    const item = cases.find(entry => entry.scenario.id === button.dataset.caseId);
     if (!item) return;
-    if (!document.getElementById("page-investigations").classList.contains("active")) showPage("investigations");
-    selectedCase = item;
-    document.getElementById("case-briefing-level").textContent = `${item.scenario.difficulty.toLowerCase()} · ${item.area}`;
-    document.getElementById("case-briefing-title").textContent = item.scenario.title;
-    document.getElementById("case-briefing-context").textContent = item.scenario.brief;
-    briefing.showModal();
-  });
-  briefing.querySelector(".case-close").addEventListener("click", () => briefing.close());
-  document.getElementById("case-launch").addEventListener("click", () => {
-    if (!selectedCase) return;
-    queuedCase = selectedCase;
-    briefing.close();
+    queuedCase = item;
     showPage("lab");
   });
+  for (const tool of journalTools) {
+    tool.addEventListener("click", () => {
+      const tab = document.getElementById(`tool-tab-${tool.dataset.caseTool}`);
+      if (!tab) return;
+      tab.click();
+      tab.focus({preventScroll:true});
+      tab.scrollIntoView({block:"center"});
+    });
+  }
+
   for (const button of filters) {
     button.addEventListener("click", () => {
       level = button.dataset.caseLevel;
@@ -135,9 +158,14 @@
 
   window.CyvantaInvestigations = {
     openQueuedCase,
+    hasQueuedCase: () => Boolean(queuedCase),
     refresh,
+    refreshJournal,
     route(page) {
-      if (page !== "lab") queuedCase = null;
+      if (page !== "lab") {
+        queuedCase = null;
+        journal.hidden = true;
+      }
       if (page === "investigations") refresh();
     }
   };

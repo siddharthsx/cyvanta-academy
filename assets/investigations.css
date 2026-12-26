@@ -94,7 +94,7 @@ body {
   letter-spacing: .12em;
 }
 .dispatch-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-:is(.dispatch-button, .dispatch-secondary, .case-open, .case-filters button, .case-close) {
+:is(.dispatch-button, .dispatch-secondary, .case-open, .case-filters button) {
   min-height: 44px;
   padding: 10px 14px;
   border: 1px solid transparent;
@@ -119,7 +119,7 @@ body {
   gap: 12px;
   padding: clamp(16px, 2.7vw, 28px);
 }
-.dispatch-feature h2, .case-catalog-heading h2, .case-briefing h2 { color: var(--game-ink); margin: .14rem 0 .4rem; letter-spacing: -.03em; }
+.dispatch-feature h2, .case-catalog-heading h2 { color: var(--game-ink); margin: .14rem 0 .4rem; letter-spacing: -.03em; }
 .dispatch-feature p, .case-card p { margin: 0; }
 .dispatch-kicker {
   color: #443a51;
@@ -183,22 +183,8 @@ body {
 .case-card .case-summary { font-size: 14px; line-height: 1.55; color: var(--game-muted); }
 .case-card-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 14px; margin-top: auto; }
 .case-score { color: #382a4b; font-weight: 700; font-size: 12px; }
-.case-briefing {
-  margin: auto;
-  max-width: min(580px, calc(100% - 28px));
-  padding: clamp(17px, 4vw, 32px);
-  border: 1px solid #aea5b9;
-  border-radius: 14px;
-  background: var(--game-paper);
-  color: var(--game-ink);
-  line-height: 1.6;
-}
-.case-briefing::backdrop { background: #160f20d1; }
-.case-briefing h2, .case-briefing .dispatch-kicker { padding-inline-end: 44px; }
-.case-briefing .case-close { position: absolute; top: 8px; right: 8px; background: #e4ecdf; color: #30273c; min-width: 44px; padding: 5px; font-size: 25px; }
-.case-briefing li { padding-block: 3px; }
-.case-briefing .case-access-note { color: var(--game-muted); margin: .5rem 0 0; font-size: 13px; }
-:is(.dispatch-button, .dispatch-secondary, .case-open, .case-filters button, .case-close):focus-visible { outline: 2px solid #517d37; outline-offset: 3px; }
+.case-access-note { color: var(--game-muted); margin: .5rem 0 0; font-size: 13px; }
+:is(.dispatch-button, .dispatch-secondary, .case-open, .case-filters button):focus-visible { outline: 2px solid #517d37; outline-offset: 3px; }
 #page-lab { --soc-accent: #433457; }
 #page-lab .soc-workstation { border-top: 3px solid #809f65; }
 
