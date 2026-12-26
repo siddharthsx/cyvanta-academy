@@ -1,5 +1,6 @@
 (() => {
   const lab = document.getElementById("page-lab");
+  const cover = document.getElementById("mission-case-cover");
   const title = document.getElementById("mission-title");
   const hint = document.getElementById("mission-hint");
   const progress = document.getElementById("mission-progress");
@@ -16,10 +17,18 @@
   function refresh() {
     const alert = alerts.find(item => item.id === selectedAlert);
     const linkedCase = alert?.scenarioId && alert.scenarioId === attackScenarios[activeScenario]?.id;
+    const files = window.CyvantaInvestigations;
+    const caseFile = linkedCase ? files?.findCase(alert.scenarioId) : null;
+    lab.toggleAttribute("data-case-file", Boolean(caseFile));
+    cover.hidden = !caseFile;
+    if (caseFile) {
+      const path = files.coverPath(caseFile);
+      if (cover.getAttribute("src") !== path) cover.src = path;
+    }
     const inspected = linkedCase ? scenarioDiscovered.length : 0;
     const submitted = linkedCase && scenarioAttempt?.scenarioId === alert.scenarioId;
     title.textContent = alert?.title || "Your next case awaits";
-    hint.textContent = hints[phase];
+    hint.textContent = caseFile && phase === "brief" ? caseFile.summary : hints[phase];
     progress.value = inspected;
     readout.textContent = submitted
       ? `Case submitted · ${scenarioAttempt.score}/100`
@@ -35,6 +44,7 @@
       button.disabled = !linkedCase && button.dataset.missionStep !== "brief";
     }
     window.CyvantaFirstCase?.refresh();
+    window.CyvantaCaseEvidence?.refresh(caseFile, phase);
   }
 
   function setPhase(next) {

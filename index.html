@@ -1559,10 +1559,10 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
           <div>
             <p class="dispatch-label"><span aria-hidden="true"></span> Cyvanta Range</p>
             <h1 id="investigations-title">Case files</h1>
-            <p>Pick any case to open its investigation in the SOC Lab.</p>
+            <p>Open a file, follow the evidence, and decide what really happened.</p>
           </div>
           <dl class="case-progress">
-            <div><dt>Cases completed</dt><dd id="case-completed">0 / 3</dd></div>
+            <div><dt>Cases completed</dt><dd id="case-completed">—</dd></div>
             <div><dt>Personal best</dt><dd id="case-best">—</dd></div>
           </dl>
         </header>
@@ -1641,7 +1641,7 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
       <section class="page" id="page-lab" inert>
         <div class="page-intro lab-intro"><div class="eyebrow"><span class="eyebrow-line"></span> CYVANTA RANGE / SOC ENVIRONMENT</div><h1>SOC <span>Simulation Lab</span></h1><p>Open a case, look for clues, and make the call.</p><div class="lab-toolbar"><span class="pill pill-lab"><i class="live-dot"></i> SIMULATION ACTIVE</span><label class="console-help lab-difficulty-control" for="scenario-level">DIFFICULTY <select class="console-select" id="scenario-level" aria-label="Choose training alert difficulty"><option value="ALL">Mixed</option><option value="BEGINNER">L1</option><option value="INTERMEDIATE">L2</option><option value="ADVANCED">L3</option></select></label><button class="btn btn-outline" id="generate-alert">＋ Draw a case</button></div></div>
         <section class="mission-board" id="mission-board" aria-labelledby="mission-title">
-          <div class="mission-art" aria-hidden="true"></div>
+          <div class="mission-art" aria-hidden="true"><img id="mission-case-cover" alt="" width="768" height="512" hidden></div>
           <div class="mission-copy">
             <h2 id="mission-title">Your next case awaits</h2>
             <p id="mission-hint"></p>
@@ -1700,6 +1700,16 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
           <div class="console-tabs" role="tablist" aria-label="Investigation tools">
             <button type="button" role="tab" id="tool-tab-siem" aria-controls="console-siem" aria-selected="true" tabindex="0" class="console-tab active" data-console="siem">⌕ SIEM Search</button><button type="button" role="tab" id="tool-tab-edr" aria-controls="console-edr" aria-selected="false" tabindex="-1" class="console-tab" data-console="edr">▣ EDR Explorer</button><button type="button" role="tab" id="tool-tab-windows" aria-controls="console-windows" aria-selected="false" tabindex="-1" class="console-tab" data-console="windows">▤ Windows Events</button><button type="button" role="tab" id="tool-tab-network" aria-controls="console-network" aria-selected="false" tabindex="-1" class="console-tab" data-console="network">⌁ Network</button><button type="button" role="tab" id="tool-tab-cases" aria-controls="console-cases" aria-selected="false" tabindex="-1" class="console-tab" data-console="cases">▧ Case Management</button><button type="button" role="tab" id="tool-tab-scenario" aria-controls="console-scenario" aria-selected="false" tabindex="-1" class="console-tab" data-console="scenario">⚡ SOAR & Assessment</button>
           </div>
+          <section class="evidence-desk" id="evidence-desk" aria-labelledby="evidence-desk-title" hidden>
+            <header>
+              <div>
+                <h2 id="evidence-desk-title">Evidence desk</h2>
+                <p id="evidence-desk-help"></p>
+              </div>
+              <p class="evidence-pin-count" id="evidence-pin-count" role="status"></p>
+            </header>
+            <ul class="evidence-desk-records" id="evidence-desk-records"></ul>
+          </section>
           <div class="console-view active" id="console-siem" role="tabpanel" aria-labelledby="tool-tab-siem"><div class="console-grid"><div class="console-card"><h3>SIMULATED SPLUNK-STYLE SEARCH</h3><p>Use the training query language to search the fictional event dataset. This is a teaching parser, not a live Splunk connection.</p><div class="query-hints"><button class="query-chip" data-query="search index=security">All security events</button><button class="query-chip" data-query="search index=security EventCode=4625">Failed logons</button><button class="query-chip" data-query="search index=endpoint powershell">PowerShell activity</button><button class="query-chip" data-query="search index=dns | stats count by host">DNS by host</button></div><form class="query-form" id="siem-query-form"><input class="query-input" id="siem-query" value="search index=security" aria-label="SIEM query"/><button class="btn btn-primary" type="submit">Run search ▶</button></form><div class="query-results" id="siem-results" aria-live="polite"></div></div><aside class="console-card"><h3>QUERY QUICK REFERENCE</h3><p class="console-help"><b>search index=security</b><br/>Filter by data index.</p><p class="console-help"><b>EventCode=4625</b><br/>Match a field value.</p><p class="console-help"><b>| stats count by user</b><br/>Count matching events by field.</p><p class="console-help"><b>| table _time, host, user</b><br/>Choose visible fields.</p><p class="console-help"><b>| head 10</b><br/>Limit the result rows.</p><p class="console-help">Try a query chip above, then change one field to explore how filtering changes the evidence.</p></aside></div></div>
           <div class="console-view" id="console-edr" role="tabpanel" aria-labelledby="tool-tab-edr"><div class="console-stat-row"><div class="console-stat"><small>ENDPOINTS</small><strong>04</strong></div><div class="console-stat"><small>ACTIVE DETECTIONS</small><strong>02</strong></div><div class="console-stat"><small>ISOLATED (SIMULATED)</small><strong id="edr-isolated-count">00</strong></div></div><div class="console-grid"><div class="console-card"><h3>ENDPOINT INVENTORY</h3><div class="endpoint-list" id="endpoint-list"></div></div><div class="console-card"><h3>PROCESS TREE / DEV-WS-15</h3><p>Example endpoint process ancestry. Select an endpoint to load its training process tree.</p><div class="process-tree" id="process-tree"><div class="parent">explorer.exe (PID 4120)</div><div class="child">└─ chrome.exe (PID 5228)</div><div class="grandchild">└─ updater.exe (PID 6092)</div><div class="grandchild suspicious">└─ powershell.exe (PID 7316) [REVIEW]</div></div><div class="console-actions"><button class="console-btn" id="edr-view-events">View related events</button><button class="console-btn danger" id="edr-isolate">Simulate endpoint isolation</button></div><p class="console-help" id="edr-feedback">Isolation is a fictional action recorded only in this browser session.</p></div></div></div>
           <div class="console-view" id="console-windows" role="tabpanel" aria-labelledby="tool-tab-windows"><div class="console-card"><h3>WINDOWS SECURITY & SYSMON EVENT VIEWER</h3><p>Filter common event IDs and inspect the fields an L1 analyst should understand.</p><div class="event-filter"><input id="windows-filter" aria-label="Filter Windows events" placeholder="Filter host, user, process or event ID…"/><select id="windows-event-filter" aria-label="Windows event ID"><option value="ALL">All event IDs</option><option>4624</option><option>4625</option><option>4688</option><option>4104</option><option>7045</option><option>1</option><option>3</option><option>10</option></select></div><div class="query-results" id="windows-results"></div><p class="console-help">Training notes: 4624 = successful logon; 4625 = failed logon; 4688 = process creation (when enabled); 4104 = PowerShell script block logging; Sysmon 1 = process creation, 3 = network connection, 10 = process access. Event meaning depends on audit configuration and context.</p></div></div>
@@ -2937,15 +2947,17 @@ function scenarioEvidenceOptions(){return attackScenarios[activeScenario].object
 function renderScenarioPlaybook(){
  const s=attackScenarios[activeScenario],target=document.getElementById('scenario-playbook-steps');
  if(!target)return;
+ const caseFile=window.CyvantaInvestigations?.findCase(s.id);
  const response=s.response||'Escalate for further investigation';
  const steps=[
   ['01 · Validate scope','Confirm affected user, endpoint, timestamps and related alerts.'],
   ['02 · Preserve evidence','Retain relevant logs, process details, hashes and network indicators before disruptive action.'],
-  ['03 · Execute approved action',`Proposed action: ${response}. Confirm authorisation and impact before execution.`],
+  ['03 · Execute approved action',caseFile?'Use the evidence to choose a response. Confirm authorisation and impact before execution.':`Proposed action: ${response}. Confirm authorisation and impact before execution.`],
   ['04 · Verify and document','Check the simulated action result, record the outcome and escalate unresolved risks.']
  ];
  target.innerHTML=steps.map(([title,detail])=>`<div class="case-row"><strong>${title}</strong><p>${detail}</p></div>`).join('');
 }
+const defaultScenarioResponses=Array.from(document.getElementById('scenario-response').options, option=>option.value).filter(Boolean);
 function renderScenario(){
  window.CyvantaFirstCase?.reset();
  const s=attackScenarios[activeScenario];
@@ -2972,7 +2984,7 @@ function renderScenario(){
  document.getElementById('scenario-notes').value='';
  document.getElementById('scenario-response').value='';
  const responseSelect=document.getElementById('scenario-response');
- const responseChoices=[s.response,...Array.from(responseSelect.options).map(o=>o.value).filter(Boolean)];
+ const responseChoices=s.responses||[...defaultScenarioResponses,s.response];
  responseSelect.innerHTML='<option value="">Select response…</option>';
  [...new Set(responseChoices)].forEach(value=>{const option=document.createElement('option');option.value=value;option.textContent=value;responseSelect.appendChild(option)});
  document.getElementById('scenario-objectives').innerHTML=scenarioEvidenceOptions().map(o=>`<label class="case-row" style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" class="scenario-objective" value="${o.id}" style="margin-top:3px"><span>${o.label}</span></label>`).join('');
@@ -3637,6 +3649,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="assets/case-club-files.js"></script>
 <script src="assets/investigations.js"></script>
 <script src="assets/mini-case.js"></script>
+<script src="assets/case-evidence.js"></script>
 <script src="assets/soc-mission.js"></script>
 <script src="assets/soc-first-case.js"></script>
 </body>

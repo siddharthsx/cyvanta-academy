@@ -356,14 +356,14 @@ body .auth-dialog .auth-submit:hover { background: #4f278e !important; }
 .homepage-comic-strip h2 { margin: 0; font-size: clamp(17px,2.1vw,25px); color: var(--club-ink); }
 .homepage-comic-strip p { margin: 4px 0 0; color: var(--club-muted); line-height: 1.45; font-size: 14px; }
 .comic-strip-scene { aspect-ratio: 2 / 1; border-bottom: 2px solid var(--club-ink); }
-:is(.comic-strip-scene,.case-image-pigeon,.case-image-frog,.case-image-opossum) {
+.comic-strip-scene {
   background-image: url("images/case-club-new-covers.webp");
   background-size: 100% 300%;
   background-repeat: no-repeat;
 }
-:is(.comic-strip-pigeon,.case-image-pigeon) { background-position: center top; }
-:is(.comic-strip-frog,.case-image-frog) { background-position: center center; }
-:is(.comic-strip-opossum,.case-image-opossum) { background-position: center bottom; }
+.comic-strip-pigeon { background-position: center top; }
+.comic-strip-frog { background-position: center center; }
+.comic-strip-opossum { background-position: center bottom; }
 .case-card { cursor: pointer; }
 .case-card:focus-within { outline: 2px solid var(--club-purple); outline-offset: 3px; }
 .case-card:hover { border-color: var(--club-purple); }
