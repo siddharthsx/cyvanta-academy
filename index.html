@@ -1418,6 +1418,7 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
 <link rel="stylesheet" href="assets/reviewer-invites.css">
 <link rel="stylesheet" href="assets/investigations.css">
 <link rel="stylesheet" href="assets/case-club.css">
+<link rel="stylesheet" href="assets/soc-mission.css">
 </head>
 <body>
   <div class="app-shell">
@@ -1638,7 +1639,22 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
       </section>
 
       <section class="page" id="page-lab" inert>
-        <div class="page-intro lab-intro"><div class="eyebrow"><span class="eyebrow-line"></span> CYVANTA RANGE / SOC ENVIRONMENT</div><h1>SOC <span>Simulation Lab</span></h1><p>Select an alert, trace the evidence across your tools, and record your findings.</p><div class="lab-toolbar"><span class="pill pill-lab"><i class="live-dot"></i> SIMULATION ACTIVE</span><span class="muted-label">ENVIRONMENT: CYVANTA-TRAINING-01</span><label class="console-help lab-difficulty-control" for="scenario-level">DIFFICULTY <select class="console-select" id="scenario-level" aria-label="Choose training alert difficulty"><option value="ALL">Mixed</option><option value="BEGINNER">L1</option><option value="INTERMEDIATE">L2</option><option value="ADVANCED">L3</option></select></label><button class="btn btn-outline" id="generate-alert">＋ Generate new alert</button></div></div>
+        <div class="page-intro lab-intro"><div class="eyebrow"><span class="eyebrow-line"></span> CYVANTA RANGE / SOC ENVIRONMENT</div><h1>SOC <span>Simulation Lab</span></h1><p>Open a case, look for clues, and make the call.</p><div class="lab-toolbar"><span class="pill pill-lab"><i class="live-dot"></i> SIMULATION ACTIVE</span><label class="console-help lab-difficulty-control" for="scenario-level">DIFFICULTY <select class="console-select" id="scenario-level" aria-label="Choose training alert difficulty"><option value="ALL">Mixed</option><option value="BEGINNER">L1</option><option value="INTERMEDIATE">L2</option><option value="ADVANCED">L3</option></select></label><button class="btn btn-outline" id="generate-alert">＋ Draw a case</button></div></div>
+        <section class="mission-board" id="mission-board" aria-labelledby="mission-title">
+          <div class="mission-art" aria-hidden="true"></div>
+          <div class="mission-copy">
+            <h2 id="mission-title">Your next case awaits</h2>
+            <p id="mission-hint"></p>
+            <progress id="mission-progress" max="4" value="0" aria-label="Evidence sources checked"></progress>
+            <p id="mission-readout" role="status">0 of 4 clues checked</p>
+          </div>
+          <button type="button" class="case-open mission-catalog" data-page="investigations">Case files →</button>
+        </section>
+        <nav class="mission-steps" aria-label="Investigation steps">
+          <button type="button" data-mission-step="brief" aria-current="step"><span>1</span> Briefing</button>
+          <button type="button" data-mission-step="clues"><span>2</span> Find clues</button>
+          <button type="button" data-mission-step="decision"><span>3</span> Make the call</button>
+        </nav>
         <section class="case-journal" id="case-journal" aria-labelledby="case-journal-title" hidden>
           <div>
             <button type="button" class="text-link" data-page="investigations">← Case files</button>
@@ -1660,7 +1676,7 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
         </section>
         <div class="soc-workstation" aria-label="Unified SOC analyst workstation"><div class="soc-shell"><div class="soc-topline"><div><span class="soc-brand-dot"></span><strong>CYVANTA</strong><small>SECURITY OPERATIONS CENTER</small></div><div class="soc-top-meta"><span>● SIMULATED DATA</span><span id="lab-clock">--:--:--</span></div></div><div class="soc-kpis"><div><small>OPEN ALERTS</small><strong id="open-alerts">3</strong></div><div><small>INVESTIGATED</small><strong id="investigated-count">0</strong></div><div><small>CRITICAL / HIGH</small><strong id="high-alerts">2</strong></div><div><small>ENVIRONMENT</small><strong class="healthy">HEALTHY</strong></div></div><div class="soc-workspace"><div class="alert-column"><div class="panel-title"><div><span class="eyebrow">DETECTION QUEUE</span><h3>Security alerts <span class="count-badge" id="alert-count">3</span></h3></div><button class="filter-button" id="filter-alerts">ALL ▾</button></div><div class="alert-list" id="alert-list"></div><div class="queue-note"><span>ⓘ</span> All alerts are fictional training data.</div></div><div class="investigation-column" id="investigation-panel"><div class="empty-investigation"><div class="empty-crosshair">⌖</div><h3>Select an alert to investigate</h3><p>Choose an alert from the detection queue to review its details, inspect evidence and make an analyst decision.</p></div></div></div></div>
         <section class="soc-console" aria-label="SOC analyst consoles">
-          <header class="console-heading"><h2>Investigation tools</h2></header>
+          <header class="console-heading"><h2 id="lab-console-heading">Investigation tools</h2></header>
           <div class="console-tabs" role="tablist" aria-label="Investigation tools">
             <button type="button" role="tab" id="tool-tab-siem" aria-controls="console-siem" aria-selected="true" tabindex="0" class="console-tab active" data-console="siem">⌕ SIEM Search</button><button type="button" role="tab" id="tool-tab-edr" aria-controls="console-edr" aria-selected="false" tabindex="-1" class="console-tab" data-console="edr">▣ EDR Explorer</button><button type="button" role="tab" id="tool-tab-windows" aria-controls="console-windows" aria-selected="false" tabindex="-1" class="console-tab" data-console="windows">▤ Windows Events</button><button type="button" role="tab" id="tool-tab-network" aria-controls="console-network" aria-selected="false" tabindex="-1" class="console-tab" data-console="network">⌁ Network</button><button type="button" role="tab" id="tool-tab-cases" aria-controls="console-cases" aria-selected="false" tabindex="-1" class="console-tab" data-console="cases">▧ Case Management</button><button type="button" role="tab" id="tool-tab-scenario" aria-controls="console-scenario" aria-selected="false" tabindex="-1" class="console-tab" data-console="scenario">⚡ SOAR & Assessment</button>
           </div>
@@ -1684,11 +1700,13 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
                 <div class="eyebrow" style="margin:14px 0 8px">INVESTIGATION WORKFLOW / PIVOT AND COLLECT EVIDENCE</div>
                 <div id="scenario-stage-buttons" class="event-filter"></div>
                 <div id="scenario-stage-status" class="console-help" aria-live="polite" style="margin:8px 0 12px">Inspect all four consoles to build the incident timeline. Evidence is revealed as you investigate.</div>
+                <details class="mission-evidence"><summary>Review the evidence</summary>
                 <div class="eyebrow" style="margin:14px 0 8px">INCIDENT TIMELINE / SIMULATED UTC</div>
                 <div id="scenario-timeline" class="case-list"></div>
                 <div class="eyebrow" style="margin:16px 0 8px">CORRELATED INCIDENT EVIDENCE</div>
                 <div class="event-filter"><button class="console-btn scenario-source active" data-source="all">All sources</button><button class="console-btn scenario-source" data-source="SIEM">SIEM</button><button class="console-btn scenario-source" data-source="EDR">EDR</button><button class="console-btn scenario-source" data-source="Windows">Windows</button><button class="console-btn scenario-source" data-source="Network">Network</button></div>
                 <div id="scenario-evidence" class="case-list"></div>
+                </details>
               </div>
               <aside class="console-card">
                 <h3>SOAR / RESPONSE PLAYBOOK</h3>
@@ -2748,7 +2766,7 @@ document.getElementById('generate-alert').addEventListener('click',()=>{
      expected:sc.expected||'Needs Further Investigation'
    };
    alerts.unshift(a);selectedAlert=a.id;
-   renderAlerts();renderInvestigation(a.id);
+   renderAlerts();renderInvestigation(a.id);window.CyvantaLabMission?.brief();
    toast('Training incident generated and added to the SOC detection queue.');
  }catch(err){console.error('Training incident generation failed',err);toast('Could not generate a training alert. Check the scenario engine.');}
 });
@@ -2785,7 +2803,7 @@ function activateConsole(name){document.querySelectorAll('.console-tab').forEach
  button.classList.toggle('active',active);
  button.setAttribute('aria-selected',String(active));
  button.tabIndex = active ? 0 : -1;
-});document.querySelectorAll('.console-view').forEach(v=>v.classList.toggle('active',v.id==='console-'+name));if(name==='siem')runSiem();if(name==='edr')renderEndpoint();if(name==='windows')renderWindows();if(name==='network')renderNetwork();if(name==='cases')renderWorkbench();const sourceMap={siem:'SIEM',edr:'EDR',windows:'Windows',network:'Network'};if(sourceMap[name]&&typeof collectScenarioSource==='function')collectScenarioSource(sourceMap[name]);}
+});document.querySelectorAll('.console-view').forEach(v=>v.classList.toggle('active',v.id==='console-'+name));if(name==='siem')runSiem();if(name==='edr')renderEndpoint();if(name==='windows')renderWindows();if(name==='network')renderNetwork();if(name==='cases')renderWorkbench();window.CyvantaLabMission?.tool(name);const sourceMap={siem:'SIEM',edr:'EDR',windows:'Windows',network:'Network'};if(sourceMap[name]&&typeof collectScenarioSource==='function')collectScenarioSource(sourceMap[name]);}
 const investigationTabs = [...document.querySelectorAll('.console-tab')];
 investigationTabs.forEach(button=>button.addEventListener('click',()=>activateConsole(button.dataset.console)));
 document.querySelector('.console-tabs').addEventListener('keydown',event=>{
@@ -2939,11 +2957,13 @@ function renderScenario(){
  document.getElementById('scenario-objectives').innerHTML=scenarioEvidenceOptions().map(o=>`<label class="case-row" style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" class="scenario-objective" value="${o.id}" style="margin-top:3px"><span>${o.label}</span></label>`).join('');
  document.getElementById('scenario-report').disabled=true;
  window.CyvantaInvestigations?.refreshJournal();
+ window.CyvantaLabMission?.refresh();
 }
 function collectScenarioSource(source){
  if(!scenarioSources.includes(source)||scenarioDiscovered.includes(source))return;
  scenarioDiscovered.push(source);
  window.CyvantaInvestigations?.refreshJournal();
+ window.CyvantaLabMission?.refresh();
  const btn=document.querySelector(`.scenario-stage[data-stage="${source}"]`);
  if(btn){btn.textContent='✓ '+source+' inspected';btn.classList.add('active');}
  activeScenarioSource=source;
@@ -2987,6 +3007,7 @@ function submitScenario(){
  feedback.innerHTML=`<strong>${correct?'Classification correct.':'Classification needs review.'}</strong> Score: ${score}/100.<br><br><strong>Scoring breakdown:</strong> Classification ${classificationScore}/20 · Validated evidence ${evidenceScore}/50 · Four-console coverage ${coverageScore}/10 · Reasoning ${reasoningScore}/10 · Response ${responseScore}/20${evidencePenalty?' · Unsupported selections −'+evidencePenalty:''}.<br><br><strong>Evidence:</strong> ${correctEvidence.length}/${s.objectives.length} supported observations selected.<br>${responseCorrect?'Response choice is appropriate.':'Review the recommended containment strategy.'}<br><br>${s.explain}<br><br><strong>Expected classification:</strong> ${s.expected}<br><strong>Recommended response:</strong> ${s.response}`;
  scenarioAttempt=record;
  window.CyvantaInvestigations?.refreshJournal();
+ window.CyvantaLabMission?.refresh();
 }
 function exportScenarioReport(){
  if(!scenarioAttempt)return;
@@ -3503,6 +3524,7 @@ async function handleLabEntry(){
   hideLabGate();
   if(!window.CyvantaInvestigations?.openQueuedCase())renderAlerts();
   window.CyvantaInvestigations?.refreshJournal();
+ window.CyvantaLabMission?.refresh();
  }catch(error){
   if(isCurrent())showLabGate('We couldn’t verify your lab access. Please reopen the lab to try again.');
  }
@@ -3594,5 +3616,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="assets/case-club-files.js"></script>
 <script src="assets/investigations.js"></script>
 <script src="assets/mini-case.js"></script>
+<script src="assets/soc-mission.js"></script>
 </body>
 </html>

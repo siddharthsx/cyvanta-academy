@@ -103,7 +103,8 @@
     alertFilter = "ALL";
     document.getElementById("filter-alerts").textContent = "ALL ▾";
     selectAlert(id);
-    activateConsole("scenario");
+    if (window.CyvantaLabMission) window.CyvantaLabMission.brief();
+    else activateConsole("scenario");
     document.getElementById("scenario-level-help").textContent =
       "Start with any clue. Check all four sources before making your final call.";
     refreshJournal();
