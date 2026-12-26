@@ -7,7 +7,7 @@
  const choose=a=>a[Math.floor(Math.random()*a.length)];
  function generateComposedIncident(){
   const level=$('scenario-level')?.value||'INTERMEDIATE';
-  const base=attackScenarios.filter(s=>!s.generated);
+  const base=attackScenarios.filter(s=>!s.generated&&!s.catalogOnly);
   const seed=`CYV-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,10)}`;
   const graph=engine.create(base,level,seed,proceduralNoise);
   const first=base.find(t=>t.id===graph.stages[0].templateId);
