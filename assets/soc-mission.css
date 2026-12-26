@@ -1,0 +1,81 @@
+/* Keep the existing tools in one workspace and reveal the relevant stage. */
+#page-lab[data-mission-stage="brief"] .soc-console,
+#page-lab[data-mission-stage="clues"] .soc-shell,
+#page-lab[data-mission-stage="decision"] :is(.soc-shell,.console-tabs),
+#page-lab[data-mission-stage] :is(.case-journal,.soc-topline) { display: none; }
+#page-lab:not([data-mission-stage]) :is(.mission-board,.mission-steps) { display: none; }
+#page-lab[data-mission-stage] .soc-workstation { margin-top: 0; }
+#page-lab .mission-board {
+  display: grid;
+  grid-template-columns: 94px minmax(0,1fr) auto;
+  gap: 16px;
+  align-items: center;
+  margin: 0 0 20px;
+  padding: clamp(12px,2vw,21px);
+  border: 2px solid var(--club-ink);
+  border-radius: 11px;
+  box-shadow: 3px 3px 0 var(--club-ink);
+  background: var(--club-lilac);
+  color: var(--club-ink);
+}
+#page-lab .mission-art {
+  align-self: stretch;
+  min-height: 90px;
+  border: 1px solid var(--club-ink);
+  border-radius: 7px;
+  background: #a682e1 url("images/case-club-hero.webp") 38% 44% / 200% auto no-repeat;
+}
+#page-lab .mission-copy h2 {
+  margin: 0;
+  color: var(--club-ink);
+  font: 800 clamp(20px,3vw,35px)/1.15 var(--font);
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+}
+#page-lab .mission-copy p { margin: 5px 0; font-size: 14px; color: var(--game-muted); }
+#page-lab .mission-copy #mission-readout { font-size: 12px; font-weight: 750; }
+#page-lab .mission-copy progress { width: min(100%,300px); accent-color: var(--club-purple); }
+#page-lab .mission-steps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#page-lab .mission-steps button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 46px;
+  text-align: left;
+  padding: 8px 12px;
+  color: var(--club-ink);
+  background: var(--club-paper);
+  border: 1px solid #9d86b5;
+  border-radius: 8px;
+  font: 700 14px/1.25 var(--font);
+}
+#page-lab .mission-steps button span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 23px;
+  height: 23px;
+  border-radius: 5px;
+  background: var(--club-lilac);
+}
+#page-lab .mission-steps button[aria-current] {
+  background: var(--club-yellow);
+  border-color: var(--club-ink);
+  box-shadow: 2px 2px 0 var(--club-ink);
+}
+#page-lab .mission-steps button[aria-current] span { background: var(--club-ink); color: #fff9ec; }
+#page-lab .mission-steps button:disabled { opacity: .65; cursor: not-allowed; }
+#page-lab .mission-evidence summary { cursor: pointer; color: var(--club-purple); font: 700 14px/1.4 var(--font); }
+#page-lab .mission-evidence { margin-top: 12px; border-top: 1px solid var(--club-line); padding-top: 12px; }
+@media (max-width: 650px) {
+  #page-lab .mission-board { grid-template-columns: minmax(0,1fr) auto; gap: 10px; }
+  #page-lab .mission-art { display: none; }
+  #page-lab .mission-steps button { padding: 5px; gap: 4px; font-size: 12px; }
+  #page-lab .mission-steps button span { flex-basis: 16px; height: 20px; }
+  #page-lab .mission-catalog { padding: 6px; font-size: 12px; }
+}
