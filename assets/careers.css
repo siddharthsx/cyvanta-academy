@@ -1,0 +1,67 @@
+#page-interview .careers-hero {
+  margin-bottom: 20px;
+  padding: clamp(22px, 5vw, 58px);
+  border: 2px solid var(--club-ink);
+  border-radius: 12px;
+  background: var(--club-lilac);
+  box-shadow: 3px 3px 0 var(--club-ink);
+  color: var(--club-ink);
+}
+#page-interview .careers-hero h1 {
+  margin: 0 0 12px;
+  color: var(--club-ink);
+  font-size: clamp(30px, 5vw, 62px);
+  letter-spacing: -.05em;
+  line-height: 1.03;
+}
+#page-interview .careers-hero h1 span { color: var(--club-purple); }
+#page-interview .career-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: clamp(18px, 3vw, 28px);
+  margin-bottom: 16px;
+  border: 1.5px solid var(--club-ink);
+  border-radius: 9px;
+  color: var(--club-ink);
+  background: var(--club-paper);
+}
+#page-interview :is(.career-panel h2, .career-panel h3) { margin: 0 0 6px; color: var(--club-ink); }
+#page-interview p { margin: 0; line-height: 1.55; color: var(--club-muted); }
+#page-interview p[role="status"]:not(:empty) { margin-top: 8px; }
+#page-interview .career-jobs { grid-template-columns: minmax(0, 1fr); }
+#page-interview .case-open { min-height: 44px; justify-self: start; }
+#page-interview .case-open[hidden], #page-interview p[role="status"]:empty { display: none; }
+#page-interview .career-jobs-list { margin: 0; padding: 0; list-style: none; }
+#page-interview .career-jobs-list:empty { display: none; }
+#page-interview .career-jobs-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--club-line);
+}
+#page-interview .career-jobs-list p + p { margin-top: 4px; }
+#page-interview .career-jobs-list a { display: inline-flex; align-items: center; text-decoration: none; }
+#page-interview .career-jobs-list small { font-size: .85rem; color: var(--club-muted); }
+@media (max-width: 650px) {
+  #page-interview .career-panel { grid-template-columns: minmax(0, 1fr); }
+}
+#page-interview .career-jobs-list h3 { font-size: 1.05rem; }
+#page-interview .career-jobs-list li > div { flex: 1 1 300px; min-width: 0; }
+#page-interview .career-jobs-list p { overflow-wrap: anywhere; }
+#page-interview .career-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--club-line);
+}
+#page-interview .career-pagination[hidden] { display: none; }
+#page-interview .career-pagination button { min-height: 44px; }
+#page-interview #career-jobs-title { scroll-margin-top: 100px; }
