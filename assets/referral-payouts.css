@@ -1,9 +1,9 @@
 #page-referrals {
-  --ref-ink: #2d1a46;
-  --ref-muted: #604c7a;
-  --ref-line: #d2c8e0;
-  --ref-soft: #f3eef9;
-  --ref-paper: #fffcf7;
+  --ref-ink: var(--club-ink);
+  --ref-muted: var(--muted);
+  --ref-line: var(--club-line);
+  --ref-soft: var(--panel2);
+  --ref-paper: var(--club-paper);
   color: var(--ref-ink);
 }
 #page-referrals :is(.referral-hero, .referral-join, .referral-link-box, .referral-table-wrap, .referral-admin, .referral-terms, .referral-stats article, .referral-payout) {
@@ -16,7 +16,7 @@
   border-color: var(--ref-line);
   min-width: min(190px, 100%);
 }
-#page-referrals :is(.referral-reward strong, .referral-stats strong) { color: #4a2679; }
+#page-referrals :is(.referral-reward strong, .referral-stats strong) { color: #385d67; }
 #page-referrals :is(small, .referral-reward span, .referral-hero p, .referral-join p, .referral-hold-note, .referral-table th, .referral-message, .referral-terms strong) {
   color: var(--ref-muted);
 }
@@ -30,13 +30,13 @@
 #referral-url {
   display: block;
   margin-top: .4rem;
-  color: #4b277b;
+  color: var(--club-purple);
   font-weight: 650;
   text-decoration: underline;
   text-underline-offset: .2em;
   overflow-wrap: anywhere;
 }
-#referral-copy-status { display: block; color: #4e356f; margin-top: .25rem; }
+#referral-copy-status { display: block; color: #415b63; margin-top: .25rem; }
 #page-referrals .referral-payout { margin-top: 1.25rem; padding: clamp(1rem, 3vw, 1.5rem); border-radius: 10px; }
 #page-referrals [hidden] { display: none !important; }
 .payout-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem; }
@@ -57,27 +57,27 @@
 .payout-queue summary { font-weight: 650; cursor: pointer; }
 .payout-destination { overflow-wrap: anywhere; }
 #page-lab :is(.endpoint-row, .process-tree) {
-  color: #2d1a46;
-  background: #f3eef9;
-  border-color: #d2c8e0;
+  color: var(--club-ink);
+  background: var(--panel2);
+  border-color: var(--club-line);
 }
 #page-lab .endpoint-row { font-size: .875rem; cursor: pointer; }
-#page-lab .endpoint-row:hover { background: #ebe3f6; }
-#page-lab .endpoint-row small { color: #604c7a; font-size: .75rem; }
+#page-lab .endpoint-row:hover { background: #e7f2ef; }
+#page-lab .endpoint-row small { color: var(--muted); font-size: .75rem; }
 #page-lab .endpoint-row .status-watch { color: #754a12; }
 #page-lab .endpoint-row .status-bad, #page-lab .process-tree .suspicious { color: #9a2f42; }
 #page-lab .endpoint-row .status-ok { color: #1d644c; }
-#page-lab .process-tree .parent { color: #4b277b; }
+#page-lab .process-tree .parent { color: var(--club-purple); }
 
-#page-referrals .referral-status { background: #efe8f9; color: #4b277b; font-size: .75rem; }
+#page-referrals .referral-status { background: #ecf5f3; color: var(--club-purple); font-size: .75rem; }
 #page-referrals .referral-status.paid { background: #e2f3eb; color: #1a5b42; }
 #page-referrals .referral-status.reversed { background: #fae8e9; color: #842b3c; }
-#page-referrals .referral-action { background: #efe8f9; color: #4b277b; border-color: #b5a1d0; }
-#page-referrals .referral-action:hover { background: #e8def6; }
+#page-referrals .referral-action { background: #ecf5f3; color: var(--club-purple); border-color: #abc0c6; }
+#page-referrals .referral-action:hover { background: #e4f0ed; }
 
 .payout-alert {
   display: inline-block; border-radius: 999px; padding: .125rem .5rem;
-  background: #ebdefd; color: #4b277b; font-size: .75rem; font-weight: 700;
+  background: var(--club-lilac); color: var(--club-purple); font-size: .75rem; font-weight: 700;
 }
 .payout-alert[hidden] { display: none !important; }
 .nav-item[data-page="referrals"] { position: relative; }

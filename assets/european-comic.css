@@ -1,0 +1,126 @@
+/* Typography and panel treatment shared by the academy's different workspaces. */
+.main-area .page h1,
+#page-learning #lesson-content :is(.lesson-head h2, .module-overview-header h2) {
+  font-family: var(--club-display);
+  letter-spacing: -.035em;
+  font-weight: 700;
+}
+.main-area .page :is(.section-heading h2, .reviews-head h2, .case-card h3,
+  .homepage-comic-strip h2, .dispatch-feature h2, .career-panel h2, .challenge-card h2) {
+  font-family: var(--club-display);
+  font-weight: 700;
+  line-height: 1.18;
+}
+.main-area .page :is(.section-heading h2, .reviews-head h2, .challenge-card h2) {
+  color: var(--club-ink);
+}
+.main-area .club-masthead { border-bottom: 1px solid var(--club-line); }
+.club-masthead .masthead-context { background: transparent; border-color: var(--club-line); }
+.club-masthead .masthead-mark { border-radius: 3px; background: var(--club-lilac); }
+.app-shell .chapter-sidebar { border-color: var(--club-line); }
+.app-shell .chapter-sidebar .nav-item { border-color: transparent; }
+.app-shell .chapter-sidebar .nav-item.active {
+  border-color: var(--club-line);
+  border-inline-start: 3px solid var(--club-purple);
+}
+.app-shell .chapter-sidebar .side-progress { border-color: var(--club-line); }
+.dispatch-hero { border-width: 1px; }
+.dispatch-image { border-color: var(--club-ink); border-width: 1px; }
+.dispatch-copy { padding-block: clamp(28px, 5vw, 72px); }
+.dispatch-hero h1 em { font-weight: inherit; }
+.homepage-comic-strip article, .case-card {
+  border-width: 1px;
+  border-radius: 5px;
+}
+.comic-strip-scene { border-bottom-width: 1px; }
+.dispatch-feature, .case-hub-hero, .careers-hero, .mini-case-board, .mini-case-card {
+  border-width: 1px;
+}
+
+#page-learning > .page-intro, #page-certificate > .page-intro {
+  padding: clamp(20px, 3vw, 38px);
+  background: var(--club-lilac);
+  border: 1px solid var(--club-line);
+  border-radius: 5px;
+}
+#page-learning #lesson-content .lesson-head {
+  border-bottom: 1px solid var(--club-ink) !important;
+  background: transparent;
+}
+#page-learning #lesson-content .learning-studio > :is(.course-sidebar,.article-toc) {
+  background: var(--panel2) !important;
+}
+#page-learning .course-lesson-link.active {
+  background: var(--nav-selected);
+  border-color: var(--club-purple);
+}
+#page-learning #lesson-content .article-column :is(.article-note,.lesson-mentor,.mentor-tip) {
+  border-color: var(--club-line);
+}
+#page-learning #lesson-content .article-column :is(h3,h4),
+#page-learning #lesson-content .course-sidebar-title { letter-spacing: -.018em; }
+
+#page-lab :is(.mission-board,.evidence-desk,.mission-guide) {
+  border-width: 1px;
+  border-radius: 6px;
+}
+#page-lab .mission-guide { border-inline-start-width: 4px; }
+#page-lab .mission-steps button[aria-current] { background: var(--club-lilac); }
+#page-lab .mission-steps button span { background: var(--panel2); }
+#page-lab .mission-steps button[aria-current] span { background: var(--club-purple); }
+#page-lab .mission-copy h2 { font-family: var(--club-display); font-weight: 700; }
+#page-lab #evidence-desk-title { font-family: var(--club-display); }
+
+#page-challenge .challenge-hero {
+  background: #26383f;
+  color: var(--club-paper);
+  border-radius: 6px;
+  border: 1px solid #26383f;
+}
+#page-challenge .challenge-hero h1 { color: var(--club-paper); }
+#page-challenge .challenge-hero :is(p,.challenge-prize span) { color: #e4e8e3; }
+#page-challenge .challenge-prize {
+  background: #33494e;
+  border-color: #77908d;
+  color: var(--club-paper);
+}
+#page-referrals .referral-hero { background: var(--club-lilac); }
+#page-interview .careers-hero { border-radius: 5px; border-color: var(--club-line); }
+
+@media (max-width: 520px) {
+  .homepage-comic-strip .comic-strip-scene { border-inline-end: 1px solid var(--club-line); }
+}
+
+@media (min-width: 1101px) {
+  #page-learning > .page-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(165px, .35fr);
+    gap: 8px 24px;
+  }
+  #page-learning > .page-intro > :is(.eyebrow,h1,p) { grid-column: 1; }
+  #page-learning > .page-intro > .path-summary { grid-column: 1 / -1; }
+  #page-learning > .page-intro::after {
+    content: "";
+    grid-area: 1 / 2 / 4 / 3;
+    min-height: 128px;
+    border: 1px solid var(--club-ink);
+    border-radius: 3px;
+    background: var(--panel2) url("images/european-comic/follow-clues.webp") center 55% / cover no-repeat;
+  }
+}
+
+.app-shell .chapter-sidebar .cyvanta-sidebar-toggle,
+.app-shell .chapter-sidebar .cyvanta-sidebar-toggle:hover {
+  background: var(--club-purple);
+  border-color: var(--club-purple);
+  color: var(--club-paper);
+}
+.app-shell .chapter-sidebar .profile-mini .avatar {
+  background: var(--club-lilac);
+  color: var(--club-ink);
+  border: 1px solid var(--club-line);
+}
+body :is(.toast,#toast) {
+  background: #26383f;
+  color: var(--club-paper);
+}

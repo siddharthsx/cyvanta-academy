@@ -14,7 +14,7 @@
   padding: clamp(12px,2vw,21px);
   border: 2px solid var(--club-ink);
   border-radius: 11px;
-  box-shadow: 3px 3px 0 var(--club-ink);
+  box-shadow: var(--club-shadow);
   background: var(--club-lilac);
   color: var(--club-ink);
 }
@@ -23,7 +23,7 @@
   min-height: 90px;
   border: 1px solid var(--club-ink);
   border-radius: 7px;
-  background: #a682e1 url("images/case-club-hero.webp") 38% 44% / 200% auto no-repeat;
+  background: var(--club-lilac) url("images/european-comic/follow-clues.webp") center / cover no-repeat;
 }
 #page-lab .mission-copy h2 {
   margin: 0;
@@ -51,7 +51,7 @@
   padding: 8px 12px;
   color: var(--club-ink);
   background: var(--club-paper);
-  border: 1px solid #9d86b5;
+  border: 1px solid var(--club-line);
   border-radius: 8px;
   font: 700 14px/1.25 var(--font);
 }
@@ -66,9 +66,9 @@
 #page-lab .mission-steps button[aria-current] {
   background: var(--club-yellow);
   border-color: var(--club-ink);
-  box-shadow: 2px 2px 0 var(--club-ink);
+  box-shadow: var(--club-shadow);
 }
-#page-lab .mission-steps button[aria-current] span { background: var(--club-ink); color: #fff9ec; }
+#page-lab .mission-steps button[aria-current] span { background: var(--club-ink); color: var(--club-paper); }
 #page-lab .mission-steps button:disabled { opacity: .65; cursor: not-allowed; }
 #page-lab .mission-evidence summary { cursor: pointer; color: var(--club-purple); font: 700 14px/1.4 var(--font); }
 #page-lab .mission-evidence { margin-top: 12px; border-top: 1px solid var(--club-line); padding-top: 12px; }
