@@ -17,7 +17,7 @@ body {
   border-color: #3c3545;
 }
 .app-shell .sidebar :is(.academy-wordmark, .academy-wordmark strong, .progress-head, .profile-copy strong) { color: #f3f7ed; }
-.app-shell .sidebar :is(.academy-wordmark small, .side-label, .profile-copy small, .side-progress small, .nav-count, .soon) { color: #beb6c8; }
+.app-shell .sidebar :is(.academy-wordmark small, .side-label, .profile-copy small, .side-progress small, .nav-count, .soon) { color: var(--muted); }
 .app-shell .sidebar .brand-mark { background: transparent !important; }
 .app-shell .sidebar .nav-item,
 .app-shell .sidebar .nav-item .nav-icon { color: #d8d3de; }
@@ -30,8 +30,8 @@ body {
 .app-shell .sidebar .progress-track i { background: var(--game-accent); }
 .app-shell .sidebar .investigation-icon { font-weight: 750; font-size: 23px; }
 .main-area .topbar { background: #f9faf5; border-color: var(--game-line); }
-.main-area .topbar #auth-open { background: #2f263b !important; border-color: #2f263b !important; }
-.main-area .topbar #auth-open:hover { background: #443854 !important; }
+.main-area .topbar #auth-open { background: var(--club-purple) !important; border-color: var(--club-purple) !important; }
+.main-area .topbar #auth-open:hover { background: #1c4146 !important; }
 
 .dispatch-hero, .case-hub-hero {
   color: #fafcf5;

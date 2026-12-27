@@ -39,7 +39,7 @@
   const cases = [...originalCases, ...cyvantaExtraCaseFiles];
 
   const findCase = id => cases.find(entry => entry.scenario.id === id);
-  const coverPath = item => `assets/images/case-covers/${item.cover}.webp`;
+  const coverPath = item => `assets/images/european-comic/${item.cover}.webp`;
 
   const catalog = document.getElementById("case-catalog");
   const journal = document.getElementById("case-journal");
