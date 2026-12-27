@@ -26,7 +26,7 @@ The public website still uses its existing one-time checkout. This branch adds a
 ## Unresolved before live rollout
 
 - Razorpay Charge as success returned failure twice in Test Mode. No captured INR 499 renewal or renewal webhook verified. Paid access correctly remains unset.
-- Corrected authentication webhook requires successful delivery/replay verification; reconciliation was independently verified.
+- Corrected authentication webhook retry and cancellation delivery both returned 200 and persisted events. Reconciliation was independently verified.
 - Exact 24-hour cancellation boundary requires elapsed-time testing.
 - First debit is fixed 24 hours after five-minute checkout expiry. Trial starts at verified signup payment time, leaving up to five minutes before debit. Exact debit date displayed before checkout.
 - Expired unpaid checkouts require support reconciliation before another attempt; check provider and payment records before resetting a customer.
@@ -34,3 +34,4 @@ The public website still uses its existing one-time checkout. This branch adds a
 - Live keys, plan, webhook, public pricing replacement, and rollout pending. Do not merge as completed live billing.
 
 Use an isolated learner and documented subscription test cards for continuing tests. Verify successful renewal, failure, webhook replay, cancellation boundary, and expiry before enabling Live Mode.
+
