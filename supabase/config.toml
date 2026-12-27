@@ -11,3 +11,9 @@ verify_jwt = true
 
 [functions.issue-certificate]
 verify_jwt = true
+
+[functions.membership]
+verify_jwt = true
+
+[functions.membership-webhook]
+verify_jwt = false
