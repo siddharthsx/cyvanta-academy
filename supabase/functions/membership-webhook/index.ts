@@ -1,4 +1,4 @@
-import { admin, configured, env, iso, planId } from "../_shared/membership.ts";
+import { admin, configured, env, iso, planId, razorpay } from "../_shared/membership.ts";
 
 Deno.serve(async (req) => {
   if (req.method !== "POST") return new Response(null, { status: 405 });
@@ -18,7 +18,18 @@ Deno.serve(async (req) => {
     if (!kinds.includes(payload.event)) return new Response("ignored");
     const subscription = payload.payload?.subscription?.entity;
     if (!subscription?.id || subscription.plan_id !== planId()) return new Response("ignored");
-    const payment = payload.payload?.payment?.entity;
+    let payment = payload.payload?.payment?.entity;
+    // Authentication events may contain only the subscription. Verify the
+    // signup invoice and captured payment directly with Razorpay in that case.
+    if (payload.event === "subscription.authenticated" && !payment) {
+      const invoices = await razorpay("invoices?subscription_id=" + encodeURIComponent(subscription.id));
+      const invoice = invoices.items?.find((item: any) =>
+        item.subscription_id === subscription.id && item.status === "paid" &&
+        item.amount_paid === 100 && item.currency === "INR" && /^pay_[a-zA-Z0-9]+$/.test(item.payment_id));
+      if (!invoice) return new Response("Signup invoice not verified", { status: 503 });
+      payment = await razorpay("payments/" + invoice.payment_id);
+      if (payment.invoice_id !== invoice.id) return new Response("Signup linkage not verified", { status: 422 });
+    }
     const charged = payload.event === "subscription.charged";
     if (payload.event === "subscription.authenticated" &&
         (!["authorized", "captured"].includes(payment?.status) ||

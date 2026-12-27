@@ -3544,6 +3544,10 @@ async function refreshCyvantaEntitlement(){
    if(error) console.warn('Entitlement lookup failed:',error.message);
    paid=!!data?.active;
    if(!paid){
+     const {data:membershipActive}=await cyvantaSupabase.rpc('cyvanta_has_membership');
+     paid=membershipActive===true;
+   }
+   if(!paid){
      const {data:until,error:reviewError}=await cyvantaSupabase.rpc('cyvanta_review_access_until');
      if(!reviewError&&until) reviewUntil=Date.parse(until);
    }
@@ -3577,7 +3581,9 @@ async function handleLabEntry(){
  if(!userId){showLabGate('Sign in to access your purchase or unlock All Access.');return;}
  showLabGate('Checking your lab access…');
  try{
-  const access=await invokeCyvantaFunction('lab-access');
+  let access;
+  try{access=await invokeCyvantaFunction('membership',{action:'access'});}catch(membershipError){console.warn('Membership access check unavailable');}
+  if(!access?.allowed)access=await invokeCyvantaFunction('lab-access');
   if(!isCurrent())return;
   if(access.allowed!==true||(access.paid!==true&&access.review!==true)){
    showLabGate('The SOC Simulation Lab requires All Access.');
@@ -3683,5 +3689,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="assets/case-evidence.js"></script>
 <script src="assets/soc-mission.js"></script>
 <script src="assets/soc-first-case.js"></script>
+<script src="assets/membership.js"></script>
 </body>
 </html>

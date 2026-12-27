@@ -1,4 +1,4 @@
-import { admin, client, configured, env, iso, planId, razorpay, testKey } from "../_shared/membership.ts";
+import { admin, client, configured, env, iso, planId, razorpay, testKey, verifiedSignup } from "../_shared/membership.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -24,6 +24,22 @@ Deno.serve(async (req) => {
     if (lookup) throw lookup;
     if (action === "status") return json({ enabled: configured(), membership: existing });
     if (!configured()) return json({ error: "Membership test mode is unavailable." }, 503);
+    if (action === "reconcile") {
+      if (!existing?.provider_id || existing.cancelled) return json({ verified: false });
+      if (existing.trial_until || existing.paid_until) return json({ verified: true });
+      const provider = await razorpay("subscriptions/" + existing.provider_id);
+      if (provider.plan_id !== planId() || !["authenticated", "active"].includes(provider.status)) {
+        return json({ verified: false });
+      }
+      const signup = await verifiedSignup(existing.provider_id);
+      if (!signup) return json({ verified: false });
+      const { data, error: recordError } = await db.rpc("cyvanta_record_membership_event", {
+        event_id: "signup:" + existing.provider_id, subscription_id: existing.provider_id,
+        event_kind: "subscription.authenticated", occurred_at: iso(signup.paid_at), access_until: null,
+      });
+      if (recordError || !data) throw recordError || new Error("Signup not persisted");
+      return json({ verified: true });
+    }
     if (action === "access") {
       const until = Math.max(...[existing?.trial_until, existing?.paid_until]
         .map((date) => Date.parse(date || "")).filter(Number.isFinite));

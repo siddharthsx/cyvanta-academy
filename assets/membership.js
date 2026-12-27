@@ -2,11 +2,11 @@
   if (new URLSearchParams(location.search).get('membership_preview') !== 'test') return;
 
   const panel = document.createElement('section');
-  panel.className = 'premium-card cyvanta-membership';
+  panel.className = 'cyvanta-membership';
   const style = document.createElement('style');
   style.textContent = '.cyvanta-membership [hidden]{display:none!important}';
   document.head.append(style);
-  panel.style.cssText = 'position:static;margin:16px 0;padding:20px';
+  panel.style.cssText = 'position:static;margin:16px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)';
   panel.innerHTML = `
     <h3>Cyvanta membership · Test Mode</h3>
     <p>₹1 at signup. ₹499 per month after your first scheduled debit. Cancel within 24 hours of confirmed signup to avoid the first monthly charge.</p>
@@ -57,7 +57,10 @@
       }
     });
   }
-  on(check, refresh);
+  on(check, async () => {
+    await invokeCyvantaFunction('membership', { action: 'reconcile' });
+    await refresh();
+  });
   on(prepare, async () => {
     pay.hidden = true;
     checkoutDetails = await invokeCyvantaFunction('membership', { action: 'start' });
@@ -75,6 +78,7 @@
         pay.hidden = true;
         status.textContent = 'Confirming your payment and access…';
         try {
+          await invokeCyvantaFunction('membership', { action: 'reconcile' });
           for (let attempt = 0; attempt < 12; attempt++) {
             const membership = await refresh();
             if (membership?.trial_until || membership?.paid_until) {

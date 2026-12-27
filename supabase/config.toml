@@ -13,7 +13,7 @@ verify_jwt = true
 verify_jwt = true
 
 [functions.membership]
-verify_jwt = true
+verify_jwt = false
 
 [functions.membership-webhook]
 verify_jwt = false

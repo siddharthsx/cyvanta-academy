@@ -25,3 +25,16 @@ export async function razorpay(path: string, body?: object) {
 }
 
 export const iso = (seconds: number) => new Date(seconds * 1000).toISOString();
+
+export async function verifiedSignup(subscriptionId: string) {
+  const invoices = await razorpay("invoices?subscription_id=" + encodeURIComponent(subscriptionId));
+  const invoice = invoices.items?.find((item: any) =>
+    item.subscription_id === subscriptionId && item.status === "paid" &&
+    item.amount_paid === 100 && item.currency === "INR" &&
+    Number.isInteger(item.paid_at) && /^pay_[a-zA-Z0-9]+$/.test(item.payment_id));
+  if (!invoice) return null;
+  const payment = await razorpay("payments/" + invoice.payment_id);
+  if (payment.invoice_id !== invoice.id || payment.status !== "captured" ||
+      payment.amount !== 100 || payment.currency !== "INR") return null;
+  return { payment, paid_at: invoice.paid_at };
+}
