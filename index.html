@@ -1420,6 +1420,7 @@ html,body{width:100%;max-width:100%;min-width:0;margin:0;overflow-x:clip}
 <link rel="stylesheet" href="assets/case-club.css">
 <link rel="stylesheet" href="assets/soc-mission.css">
 <link rel="stylesheet" href="assets/careers.css">
+<link rel="stylesheet" href="assets/comic-lessons.css">
 </head>
 <body>
   <div class="app-shell">
@@ -2673,6 +2674,7 @@ function openLesson(title,moduleIndex){
  content += `<div class="lesson-bottom-nav"><button id="lesson-prev" type="button" class="btn btn-quiet" ${lessonIndex<=0?'disabled':''}>← Previous lesson</button><button id="mark-coming" type="button" class="btn btn-primary">${state.completed.includes(title)?'Completed ✓':'Mark lesson complete'}</button><button id="lesson-next" type="button" class="btn btn-quiet" ${lessonIndex>=m.lessons.length-1?'disabled':''}>Next lesson →</button></div>`;
  // Module 01 uses individually authored lesson records; legacy generic overrides disabled.
  document.getElementById('lesson-content').innerHTML=`<div class="learning-studio gfg-article-layout"><aside class="learning-rail course-sidebar"><div class="rail-label">MODULE ${String(moduleIndex+1).padStart(2,'0')} · COURSE CONTENT</div><div class="course-sidebar-title">${safe(m.title)}</div>${nav||'<div class="rail-link">Lesson overview</div>'}<div class="course-sidebar-progress"><span>MODULE PROGRESS</span><b>${state.completed.filter(x=>m.lessons.includes(x)).length}/${m.lessons.length}</b></div></aside><main class="learning-main article-column"><button type="button" class="classroom-back" id="back-to-module">← Back to module</button><div class="lesson-head"><div class="lesson-kicker">CYVANTA ACADEMY / MODULE ${String(moduleIndex+1).padStart(2,'0')} · LESSON ${String(lessonIndex+1).padStart(2,'0')}</div><h2>${safe(title)}</h2><p>${safe(data?.deck||'Build the knowledge, then apply it to a realistic security operations example.')}</p></div>${content}</main><aside class="learning-guide article-toc"><div class="rail-label">ON THIS PAGE</div><nav class="article-toc-nav">${toc}</nav><div class="toc-divider"></div><div class="rail-label">LEARNING PROGRESS</div><div class="guide-progress"><i style="width:${Math.round(state.completed.filter(x=>m.lessons.includes(x)).length/m.lessons.length*100)}%"></i></div><p>${state.completed.filter(x=>m.lessons.includes(x)).length} of ${m.lessons.length} lessons completed</p><div class="toc-mentor"><b>Need a hint?</b><p>Use the mentor prompt when you want help reasoning through the concept.</p><button type="button" id="cyv-guide-hint">Ask Cyv ✦</button></div></aside></div>`;
+ window.CyvantaComicLessons?.illustrate(moduleIndex,lessonIndex);
  document.querySelectorAll('#lesson-content .article-table').forEach(table=>{
   const headers=Array.from(table.tHead?.rows[0]?.cells||[]);
   if(!headers.length)return;
@@ -3683,5 +3685,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 <script src="assets/case-evidence.js"></script>
 <script src="assets/soc-mission.js"></script>
 <script src="assets/soc-first-case.js"></script>
+<script src="assets/comic-lessons.js"></script>
 </body>
 </html>
