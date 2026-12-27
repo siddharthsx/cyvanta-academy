@@ -8,15 +8,16 @@
   document.head.append(style);
   panel.style.cssText = 'position:static;margin:16px 0;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--panel)';
   panel.innerHTML = `
-    <h3>Cyvanta membership · Test Mode</h3>
-    <p>₹1 at signup. ₹499 per month after your first scheduled debit. Cancel within 24 hours of confirmed signup to avoid the first monthly charge.</p>
-    <p>Trial access lasts 24 hours. Monthly access resumes after the first successful monthly payment.</p>
-    <p>This checkout is for testing with Razorpay test payment details.</p>
-    <p role="status"></p>
+    <h2>Subscribe for ₹1</h2>
+    <p><strong>₹1 will be charged today. Unless you cancel within 24 hours of confirmed signup, ₹499 will be charged on the first scheduled debit date, then ₹499 every month until you cancel.</strong></p>
+    <p>Your ₹1 signup includes 24 hours of access. Each successful ₹499 monthly payment gives you access for the paid billing period. If a renewal fails, access ends when your current access expires.</p>
+    <p>Cancel future payments here at any time. Cancellation preserves access until the end of your current trial or paid period.</p>
+    <p role="status">Sign in to view or manage your membership.</p>
     <button type="button" class="btn">Check membership</button>
-    <button type="button" class="btn" hidden>Prepare checkout</button>
-    <button type="button" class="btn" hidden>Open Razorpay test checkout</button>
+    <button type="button" class="btn" hidden>Subscribe for ₹1</button>
+    <button type="button" class="btn" hidden>Pay ₹1 &amp; authorize autopay</button>
     <button type="button" class="btn" hidden>Cancel future payments</button>
+    <p class="fine-print">Test Mode preview: no live billing is enabled. Use Razorpay test payment details only. Your exact first debit date and mandate duration appear before authorization. Trial expiry and scheduled debit can be up to five minutes apart.</p>
   `;
   const [check, prepare, pay, cancel] = panel.querySelectorAll('button');
   const status = panel.querySelector('[role=status]');
@@ -33,8 +34,12 @@
     cancel.hidden = !enabled || !membership?.provider_id || membership.cancelled;
     if (!enabled) status.textContent = 'Razorpay Test Mode setup is pending.';
     else if (!membership) status.textContent = 'No membership yet.';
-    else if (membership.cancelled) status.textContent = 'Future payments cancelled.' +
-      (membership.paid_until ? ' Paid access through ' + format(membership.paid_until) + '.' : '');
+    else if (membership.cancelled) {
+      const until = Math.max(...[membership.trial_until, membership.paid_until]
+        .map((value) => Date.parse(value || '')).filter(Number.isFinite));
+      status.textContent = 'Future payments cancelled.' +
+        (until > Date.now() ? ' Access remains available through ' + format(until) + '.' : '');
+    }
     else if (membership.paid_until) status.textContent = 'Paid access through ' + format(membership.paid_until) + '.';
     else if (membership.trial_until) status.textContent = 'Trial access and cancellation window end ' +
       format(membership.trial_until) + '. First scheduled debit ' + format(membership.first_charge_at) + '.';
@@ -103,6 +108,32 @@
     pay.hidden = true;
     await refresh();
   });
-  document.querySelector('#page-learning .learning-layout')?.before(panel);
+  const paymentPage = document.querySelector('#page-pricing .info-wrap');
+  if (!paymentPage) return;
+  paymentPage.innerHTML = `<button class="info-back" type="button" onclick="goBack()" aria-label="Go back to previous page">← Back</button>
+    <div class="eyebrow">ACCOUNT & BILLING</div><h1>Payment <span>settings.</span></h1>
+    <p class="info-lead">Subscribe, check your access, and manage future payments in one place.</p>`;
+  paymentPage.append(panel);
+  // Learning Path stays focused on lessons; all billing controls live here.
+  document.querySelector('#page-learning .learning-layout > .premium-card')?.remove();
+  const learningLayout = document.querySelector('#page-learning .learning-layout');
+  if (learningLayout) learningLayout.style.gridTemplateColumns = 'minmax(0, 1fr)';
+  const navigation = document.querySelector('.main-nav');
+  if (navigation) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'nav-item';
+    button.dataset.page = 'pricing';
+    button.textContent = 'Payment settings';
+    button.addEventListener('click', () => showPage('pricing'));
+    navigation.append(button);
+  }
+  document.querySelectorAll('[data-page="pricing"]').forEach((button) => {
+    button.textContent = 'Payment settings';
+    button.addEventListener('click', async () => {
+      if (!cyvantaUser) return;
+      try { await refresh(); } catch { status.textContent = 'Could not load membership. Use Check membership to retry.'; }
+    });
+  });
 })();
 

@@ -34,4 +34,3 @@ The public website still uses its existing one-time checkout. This branch adds a
 - Live keys, plan, webhook, public pricing replacement, and rollout pending. Do not merge as completed live billing.
 
 Use an isolated learner and documented subscription test cards for continuing tests. Verify successful renewal, failure, webhook replay, cancellation boundary, and expiry before enabling Live Mode.
-
