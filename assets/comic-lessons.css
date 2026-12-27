@@ -1,0 +1,61 @@
+/* The comic framing is local to the learning path. */
+#page-learning > .page-intro {
+  padding: clamp(20px, 4vw, 46px);
+  border: 2px solid var(--club-ink);
+  border-radius: 9px;
+  background: var(--club-lilac);
+  box-shadow: 4px 4px 0 var(--club-ink);
+}
+#page-learning > .page-intro .path-summary { background: var(--club-paper); }
+#page-learning #module-list > .module-card {
+  border: 1px solid var(--club-ink);
+  border-inline-start: 4px solid var(--club-purple);
+  border-radius: 8px;
+  background: var(--club-paper);
+}
+#page-learning #module-list > .module-card:is(:hover,:focus-visible) { background: var(--club-lilac); }
+#page-learning #module-list > .module-card.unlocked .module-number {
+  background: var(--club-yellow);
+  color: var(--club-ink);
+  border-color: var(--club-ink);
+}
+#page-learning .module-overview-header {
+  background: var(--club-lilac);
+  border-bottom: 2px solid var(--club-ink);
+}
+#page-learning #lesson-content .article-column .lesson-head {
+  border-bottom: 2px solid var(--club-ink) !important;
+}
+#page-learning #lesson-content .article-column .lesson-head h2 {
+  line-height: 1.06;
+  overflow-wrap: anywhere;
+}
+#page-learning #lesson-content .course-lesson-link.active {
+  color: var(--club-ink);
+  background: var(--club-yellow);
+  border-color: var(--club-ink);
+}
+#page-learning .lesson-character-copy { display: flow-root; }
+#page-learning #lesson-content img.lesson-character {
+  display: block !important;
+  width: clamp(76px, 9vw, 132px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  shape-outside: margin-box;
+  margin-block: 0 3px;
+}
+#page-learning .lesson-character-end {
+  float: inline-end;
+  margin-inline-start: clamp(8px, 1.2vw, 18px);
+}
+#page-learning .lesson-character-start {
+  float: inline-start;
+  margin-inline-end: clamp(8px, 1.2vw, 18px);
+}
+@media (max-width: 460px) {
+  #page-learning #lesson-content img.lesson-character {
+    width: 23%;
+    max-width: 82px;
+  }
+}
