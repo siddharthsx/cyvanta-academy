@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cyvanta-academy.pages.dev/sitemap.xml
