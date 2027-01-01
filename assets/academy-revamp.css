@@ -737,3 +737,16 @@ body .page .certificate-progress strong { color: var(--blue); }
 #page-learning .price-line > .old-price { grid-area: regular; margin: 0; }
 #page-learning .price-line > [data-discount] { grid-area: saving; justify-self: start; margin: 0; }
 #page-learning .price-line > span:last-child { grid-area: period; line-height: 1.4; }
+
+@container academy-main (max-width: 960px) {
+  #page-learning .page-intro { margin-bottom: 12px !important; }
+  #page-learning .learning-layout { gap: 12px !important; }
+  #page-learning .premium-card { padding: 15px !important; }
+  #page-learning .premium-symbol { margin-bottom: 8px !important; }
+  #page-learning .premium-card h3 { margin: 8px 0 6px !important; line-height: 1.2 !important; }
+  #page-learning .premium-card > p { line-height: 1.5 !important; }
+  #page-learning .price-line { margin: 10px 0 8px !important; padding: 9px 11px !important; }
+  #page-learning .premium-card ul { margin: 8px 0 10px !important; line-height: 1.5 !important; }
+  #page-learning .premium-card li { padding: 1px 0 !important; }
+  #page-learning .premium-card .fine-print { margin-top: 6px !important; }
+}
