@@ -691,3 +691,62 @@ body .page .certificate-progress strong { color: var(--blue); }
 
 #page-pricing .info-price > div > span:not(.price-saving),
 #page-referrals .referral-hero p { color: var(--muted); }
+
+/* Keep the Learning Path purchase panel aligned to the actual content width.
+   Viewport breakpoints alone miss embedded/mobile canvases with desktop sizing. */
+.main-area { container: academy-main / inline-size; }
+@container academy-main (max-width: 960px) {
+  #page-learning .learning-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+  #page-learning .premium-card {
+    position: static !important;
+    order: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  #page-learning .module-list {
+    order: 1 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Give the price one clear reading order at every card width. */
+#page-learning .price-line {
+  display: grid !important;
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+  grid-template-areas:
+    "current regular saving"
+    "period period period";
+  align-items: baseline;
+  justify-content: start;
+  gap: 4px 10px !important;
+  min-width: 0;
+}
+#page-learning .price-line > strong { grid-area: current; }
+#page-learning .price-line > .old-price { grid-area: regular; margin: 0; }
+#page-learning .price-line > [data-discount] { grid-area: saving; justify-self: start; margin: 0; }
+#page-learning .price-line > span:last-child { grid-area: period; line-height: 1.4; }
+
+@container academy-main (max-width: 960px) {
+  #page-learning .page-intro { margin-bottom: 12px !important; }
+  #page-learning .learning-layout { gap: 12px !important; }
+  #page-learning .premium-card { padding: 15px !important; }
+  #page-learning .premium-symbol { margin-bottom: 8px !important; }
+  #page-learning .premium-card h3 { margin: 8px 0 6px !important; line-height: 1.2 !important; }
+  #page-learning .premium-card > p { line-height: 1.5 !important; }
+  #page-learning .price-line { margin: 10px 0 8px !important; padding: 9px 11px !important; }
+  #page-learning .premium-card ul { margin: 8px 0 10px !important; line-height: 1.5 !important; }
+  #page-learning .premium-card li { padding: 1px 0 !important; }
+  #page-learning .premium-card .fine-print { margin-top: 6px !important; }
+}
